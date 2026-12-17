@@ -52,6 +52,8 @@ h2{font:700 clamp(24px,3vw,30px)/1.1 "Source Serif 4",Georgia,serif;margin:0 0 6
 .notes p{max-width:70ch;color:var(--mute);margin:0 0 10px;font-size:15px}
 .notes a{color:inherit}
 #occ{display:block}
+html,body{overflow-x:clip}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
 .hkey{display:flex;gap:18px;font-size:14px;color:var(--mute);margin:4px 0 10px}.hkey i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .o9{background:#fff;border:2px solid #9a9a9a}.o24{background:#d7263d}
 .hist{display:grid;gap:2px}
@@ -346,7 +348,7 @@ function draw(){
  const small=W<600,f1=small?10:12,f2=small?12:15;
  for(const z of zones){const i=CI[z.c],col=CATS[i][2],pc=Math.round(cnt[i]/tot*100);z.rd+=(z.rc-z.rd)*.08;
   let x,y,al;
-  if(z.ang===null){x=z.cx;y=z.cy-z.rd-U*6-f2-f1-4;al='center'}
+  if(z.ang===null||(small&&Math.abs(Math.sin(z.ang))<.6)){x=z.cx;y=z.cy-z.rd-U*6-f2-f1-4;al='center'}
   else{const c=Math.cos(z.ang),s=Math.sin(z.ang),d=z.rd+U*4+6;x=z.cx+c*d;y=z.cy+s*d+(s<-.3?-(f1+f2+4):s>.3?U*2:-(f1+f2)/2);al=c>.3?'left':c<-.3?'right':'center'}
   cx.textAlign=al;cx.textBaseline='top';
   const tw=Math.max(cx.measureText(CATS[i][1]).width,60);
@@ -488,7 +490,7 @@ function renderSex(){
  const mm=ci=>Math.round(M.s.reduce((a,r)=>a+r[ci],0)*20/1000),hh=ci=>Math.round(Hh.s.reduce((a,r)=>a+r[ci],0)*20/1000);
  {const r=mm(CI.h)/Math.max(1,hh(CI.h));$('sxh').textContent=r>=1.9&&r<=2.1?'Ellas, el doble de tiempo en las tareas del hogar':r>1.05?`Ellas, ${r.toFixed(1).replace('.',',')} veces más tiempo en las tareas del hogar`:'Tareas del hogar: casi el mismo tiempo ellas que ellos';}
  const rows=CATS.map((c,i)=>[c,mm(i)-hh(i)]).sort((a,b)=>b[1]-a[1]),mx=Math.max(...rows.map(r=>Math.abs(r[1])))||1;
- $('sxd').innerHTML=rows.map(([c,d])=>{const p=Math.abs(d)/mx*85;return`<div class="dr"><div class="l" style="--w:${d<0?p:0}%">${d<0?`<i style="width:${p}%;background:${c[2]}"></i><b>${Math.abs(d)} min</b>`:''}</div><span>${esc(c[1])}</span><div class="r" style="--w:${d>0?p:0}%">${d>0?`<i style="width:${p}%;background:${c[2]}"></i><b>${d} min</b>`:''}</div></div>`}).join('');
+ $('sxd').innerHTML=rows.map(([c,d])=>{const p=Math.abs(d)/mx*(innerWidth<600?62:85);return`<div class="dr"><div class="l" style="--w:${d<0?p:0}%">${d<0?`<i style="width:${p}%;background:${c[2]}"></i><b>${Math.abs(d)} min</b>`:''}</div><span>${esc(c[1])}</span><div class="r" style="--w:${d>0?p:0}%">${d>0?`<i style="width:${p}%;background:${c[2]}"></i><b>${d} min</b>`:''}</div></div>`}).join('');
 }
 function sexCursor(){for(const id of ['sxm','sxh2']){const sv=$(id),l=sv.querySelector('.cur');if(!l)continue;const x=(t/144*(sv.clientWidth||600)).toFixed(1);l.setAttribute('x1',x);l.setAttribute('x2',x);}}
 $('sxag').addEventListener('change',renderSex);
