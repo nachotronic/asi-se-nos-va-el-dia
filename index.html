@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Así se nos va el día</title>
+<meta name="claude:search" content="Pieza de periodismo de datos sobre el uso del tiempo en España: mil personajitos, cada uno un diario real de la Encuesta de Empleo del Tiempo 2024-2025 del INE, se mueven cada diez minutos entre actividades dispuestas en un óvalo, con los trayectos en el centro. Incluye una simulación por ocupación (trabajando, durmiendo, otras cosas) y gráficos del día medio por situación laboral, ocupación, jornada, tipo de empleo y teletrabajo. Estilo de gráfico de periódico sobre fondo blanco.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--mute:#5a5a5a;--line:#e3e3e3;--acc:#d7263d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{padding-top:clamp(14px,2vw,24px);border-top:6px solid var(--ink)}
+h1{font:700 clamp(28px,3.6vw,44px)/1.05 "Source Serif 4",Georgia,serif;margin:0 0 12px;letter-spacing:-.015em}
+.lead{padding-block:6px 26px}.dek{max-width:66ch;margin:0;font:400 19px/1.5 "Source Serif 4",Georgia,serif}
+.bar{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.seg{display:flex;flex-wrap:wrap;gap:0 16px}
+.seg button,.btn,select{font:500 15px "Libre Franklin",sans-serif;color:var(--ink);background:transparent;border:0;border-radius:0;min-height:44px;padding:0 2px;cursor:pointer}
+.seg button{color:var(--mute);border-bottom:3px solid transparent}
+.seg button[aria-pressed=true]{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
+.btn{background:var(--ink);color:#fff;width:44px;border-radius:50%;padding:0;font-size:13px}
+select{font-size:16px;border-bottom:1px solid var(--ink);min-height:40px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.clock{display:flex;align-items:baseline;gap:10px;margin-left:auto}
+.clock b{font:600 clamp(30px,4vw,42px)/1 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums lining-nums}
+.clock span{color:var(--mute);font-size:14px}
+.time{display:flex;align-items:center;gap:10px;padding-top:6px}
+.time input{flex:1;accent-color:var(--ink);height:28px}
+.ticks{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin:-6px 0 0;padding:0 2px 4px}
+#stage{display:block;width:100%;touch-action:manipulation;cursor:pointer}
+#follow{padding-block:10px 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#follow p{margin:0 0 8px;color:var(--mute);font-size:15px}
+#follow strong{color:var(--ink)}
+.strip{position:relative;display:flex;height:18px}
+.strip i{display:block;height:100%}
+.strip u{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+.sticks{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;padding-top:4px}
+section{padding-block:clamp(28px,4vw,52px)}
+h2{font:700 clamp(24px,3vw,30px)/1.1 "Source Serif 4",Georgia,serif;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 20px;max-width:70ch}
+.rows{display:grid;gap:7px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 6.5em;gap:12px;align-items:center;font-size:15px}
+.row .t{height:16px;background:#f1f1f1}
+.row .t i{display:block;height:100%}
+.row em{font-style:normal;font-variant-numeric:tabular-nums;text-align:right;font-weight:700}
+.cmp{color:var(--mute);font-size:13px;display:block;font-weight:400}
+.notes{border-top:1px solid var(--line)}
+.notes p{max-width:70ch;color:var(--mute);margin:0 0 10px;font-size:15px}
+.notes a{color:inherit}
+#occ{display:block}
+.hkey{display:flex;gap:18px;font-size:14px;color:var(--mute);margin:4px 0 10px}.hkey i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.o9{background:#fff;border:2px solid #9a9a9a}.o24{background:#d7263d}
+.hist{display:grid;gap:2px}
+.hr{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 8.5em;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ht{position:relative;height:18px}.ht s{position:absolute;top:8px;height:2px;background:#bbb;text-decoration:none}
+.ht b{position:absolute;top:2px;width:14px;height:14px;border-radius:50%;margin-left:-7px}
+.ht .a{background:#fff;border:2px solid #9a9a9a}.ht .c{background:#d7263d}
+.hr em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-size:14px}.hr em small{color:var(--mute)}
+@media(max-width:600px){.hr{grid-template-columns:minmax(0,1fr) 7.5em}.ht{grid-column:1/3;grid-row:2}}
+.mapc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px;font-size:15px}
+.mapc select{font:600 16px "Libre Franklin",sans-serif;border-bottom:1px solid var(--ink);min-height:40px}
+.mapc b{margin-left:auto;font:600 24px "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums lining-nums}
+.mapg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+#map{width:100%;height:auto;display:block}
+#map path{stroke:#fff;stroke-width:1.2;transition:fill .5s}
+.mlist{list-style:none;margin:0;padding:0;font-size:14px;columns:1}
+.mlist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:3px 0;border-bottom:1px solid var(--line)}
+.mlist li span:first-child{display:flex;align-items:center;gap:7px}.mlist i{width:10px;height:10px;display:inline-block;flex:none}
+.mlist em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--mute)}
+@media(max-width:760px){.mapg{grid-template-columns:minmax(0,1fr)}.mlist{columns:2;column-gap:18px}}
+.entr{max-width:62ch;margin:-4px 0 10px;font:400 17px/1.45 "Source Serif 4",Georgia,serif;color:#333}
+.story{max-width:66ch}.story p{font:400 18px/1.6 "Source Serif 4",Georgia,serif;margin:0 0 14px}.story a{color:inherit}
+.story+.sxg,.story+.obar,.story+.seg{margin-top:12px}
+.kick{color:var(--mute);margin:0 0 6px;font-size:15px}
+@media(max-width:600px){.entr{font-size:15px}.story p{font-size:17px}}
+.obar{position:sticky;top:0;z-index:4;background:#fff;display:flex;align-items:center;gap:14px;min-height:58px;border-bottom:1px solid var(--ink);margin-bottom:6px}
+.obar b{font:600 26px/1 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums lining-nums}
+.obar select{font-size:15px;border-bottom:1px solid var(--ink)}
+.obar input{flex:1;accent-color:var(--ink);height:28px}
+.sxg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.sxg h3,.dh{font:700 15px "Libre Franklin",sans-serif;margin:0 0 6px}
+.sxg svg{display:block;width:100%;height:282px}
+.ticks2{display:none}
+#sxag{font:600 16px "Libre Franklin",sans-serif;border-bottom:1px solid var(--ink);min-height:36px}
+.dh{margin-top:28px;color:var(--mute);font-weight:500}
+.dv{display:grid;gap:5px;margin-top:10px}
+.dr{display:grid;grid-template-columns:minmax(0,1fr) 11em minmax(0,1fr);align-items:center;gap:8px;font-size:14px}
+.dr span{text-align:center}
+.dr .l,.dr .r{height:16px;position:relative}
+.dr .l i{position:absolute;right:0;top:0;bottom:0}.dr .r i{position:absolute;left:0;top:0;bottom:0}
+.dr b{position:absolute;top:-1px;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dr .l b{right:calc(var(--w) + 6px)}.dr .r b{left:calc(var(--w) + 6px)}
+@media(max-width:700px){.sxg{grid-template-columns:minmax(0,1fr)}.sxg svg{height:222px}.dr{grid-template-columns:minmax(0,1fr) 7.5em minmax(0,1fr);font-size:13px}}
+#mini{position:fixed;top:0;left:0;right:0;z-index:5;background:#fff;border-bottom:1px solid var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.06)}
+#mini .in{display:flex;align-items:center;gap:14px;min-height:56px}
+#mini b{font:600 26px/1 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums lining-nums}
+#mini span{color:var(--mute);font-size:14px}
+#mini input{flex:1;accent-color:var(--ink);height:28px}
+@media(max-width:600px){#mini span{display:none}}
+.sent{font:400 clamp(19px,2.2vw,24px)/1.6 "Source Serif 4",Georgia,serif;margin:0 0 18px;max-width:none}
+.sent select{font:600 inherit;font-family:"Source Serif 4",Georgia,serif;font-size:inherit;border-bottom:2px solid var(--ink);min-height:40px;padding:0 2px}
+.nax{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);border-bottom:1px solid var(--ink);padding-bottom:2px;margin-bottom:6px}
+.nbars{position:relative}
+.nb{position:absolute;left:0;right:0;height:30px;background:#f1f1f1;transition:top .6s ease}
+.nb i{position:absolute;left:0;top:0;bottom:0;transition:width .6s ease}
+.nb span{position:absolute;left:10px;top:0;line-height:30px;font-size:15px;white-space:nowrap}
+.nb b{position:absolute;right:10px;top:0;line-height:30px;font-size:15px;font-variant-numeric:tabular-nums}
+.note{color:var(--mute);font-size:13px;margin:10px 0 0}
+@media(prefers-reduced-motion:reduce){.nb,.nb i{transition:none}}
+.tabs{margin:0 0 14px;border-bottom:1px solid var(--line)}
+.gkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin:0 0 16px}
+.gkey i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+.grow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) minmax(0,9em) 7.5em;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.gl{font-weight:500;font-size:15px;line-height:1.25}.gl small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.gb{display:flex;height:22px}.gb i{display:block;height:100%}
+.gs svg{display:block;width:100%;height:34px;border-bottom:1px solid #ccc}
+.gw{font-size:13px;color:var(--mute);text-align:right}.gw b{display:block;color:var(--ink);font-size:15px}
+@media(max-width:700px){.grow{grid-template-columns:minmax(0,1fr) 7em}.gb,.gs{grid-column:1/3}}
+#load{color:var(--mute);padding:40px 0;text-align:center}
+@media(max-width:600px){.clock{margin-left:0;width:100%}.row{grid-template-columns:minmax(0,1fr) 5.6em}.row .t{grid-column:1/3;grid-row:2}.dek{font-size:17px}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="in">
+  <h1>Así se nos va el día</h1>
+  <p class="entr">Cada personajito es una persona real que apuntó, cada diez minutos, qué hacía durante un día. Dale al play y mira cómo se reparte España entre la cama, el trabajo, la cocina y las pantallas.</p>
+  <div class="bar">
+   <div class="seg" id="days" role="group" aria-label="Día de la semana">
+    <button data-d="1" aria-pressed="true">Lunes a jueves</button><button data-d="2" aria-pressed="false">Viernes</button><button data-d="3" aria-pressed="false">Sábado</button><button data-d="4" aria-pressed="false">Domingo</button>
+   </div>
+   <button class="btn" id="play" aria-label="Pausa">❚❚</button>
+   <select id="speed" aria-label="Velocidad"><option value="0.6">Lento</option><option value="1.6" selected>Normal</option><option value="4">Rápido</option></select>
+   <select id="who" aria-label="Destacar grupo"><option value="all">Destacar: todos</option><option value="m">Mujeres</option><option value="h">Hombres</option><option value="y">De 10 a 24 años</option><option value="a">De 25 a 64 años</option><option value="o">65 años o más</option><optgroup label="Trabajo"><option value="sit:ocu">Ocupados</option><option value="sit:par">Parados</option><option value="sit:est">Estudiantes</option><option value="sit:jub">Jubilados</option><option value="jor:comp">Jornada completa</option><option value="jor:parc">Jornada parcial</option><option value="emp:pub">Sector público</option><option value="emp:priv">Sector privado</option><option value="emp:aut">Autónomos</option><option value="tel:si">Teletrabajan</option></optgroup></select>
+   <div class="clock"><b id="clk">04:00</b><span id="clkd">lunes a jueves</span></div>
+  </div>
+  <div class="time"><input type="range" id="t" min="0" max="143.99" step="0.01" value="0" aria-label="Hora del día"></div>
+  <div class="ticks"><span>4:00</span><span>8:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>0:00</span><span>4:00</span></div>
+ </div>
+</header>
+<div id="mini" class="band" hidden><div class="in"><button class="btn" id="mplay" aria-label="Pausa">❚❚</button><b id="mclk">04:00</b><span id="mday">lunes a jueves</span><input type="range" id="mt" min="0" max="143.99" step="0.01" value="0" aria-label="Hora del día"></div></div>
+<div id="stagewrap" class="band"><div class="in"><div id="load">Cargando los diarios…</div><canvas id="stage" aria-label="Simulación: personajitos moviéndose entre zonas de actividad a lo largo del día"></canvas></div></div>
+<div id="follow" class="band"><div class="in" id="fol"><p>Toca un personajito para seguir su día.</p></div></div>
+<div class="band lead"><div class="in"><div class="story">
+ <p class="dek">España se despierta tarde, come tarde y se acuesta tarde. Los 34.319 diarios de la <strong>Encuesta de Empleo del Tiempo 2024-2025</strong>, que el INE publicó el 16 de diciembre, dibujan un día laborable en el que la mitad de la población de 10 años o más ya está en pie a las 7:40 y no vuelve a estar mayoritariamente dormida hasta las 23:20. Entre medias, dos picos de mesa: a las 14:40 come uno de cada tres y a las 21:00 cena otro tanto.</p>
+ <p>La noche es de las pantallas. A las 22:20, el 43% está viendo la televisión, una serie o vídeos en internet, el momento de mayor audiencia del día. El INE lo resume en su <a href="https://www.ine.es/dyngs/Prensa/EET2025.htm">nota de prensa</a>: el tiempo dedicado a los medios de comunicación alcanzó las 2 horas y 40 minutos diarios, «el mayor valor registrado desde que se elabora esta encuesta».</p>
+ <p>El sueño también ha cambiado. En 2013 la investigadora Amparo González Ferrer escribía en <a href="https://www.eldiario.es/piedrasdepapel/desiguales-durmiendo_132_5629668.html">elDiario.es</a> que «España es prácticamente el único caso en que las mujeres duermen menos que los hombres de su misma edad». En los diarios de 2024-2025 ya no ocurre: entre los 35 y los 44 años, ellas duermen 13 minutos más que ellos en un día laborable.</p>
+</div></div></div>
+<section class="band"><div class="in">
+ <p class="kick">Elige una hora y un grupo para ver qué hace cada uno en ese momento.</p>
+ <p class="sent">Un <span id="nday">día de lunes a jueves</span>, <select id="nt" aria-label="Hora"><option value="now">ahora mismo</option><option value="0">a las 4:00</option><option value="3">a las 5:00</option><option value="6">a las 6:00</option><option value="9">a las 7:00</option><option value="12">a las 8:00</option><option value="15">a las 9:00</option><option value="18">a las 10:00</option><option value="21">a las 11:00</option><option value="24">a las 12:00</option><option value="27">a las 13:00</option><option value="30">a las 14:00</option><option value="33">a las 15:00</option><option value="36">a las 16:00</option><option value="39">a las 17:00</option><option value="42">a las 18:00</option><option value="45">a las 19:00</option><option value="48">a las 20:00</option><option value="51">a las 21:00</option><option value="54">a las 22:00</option><option value="57">a las 23:00</option><option value="60">a las 0:00</option><option value="63">a las 1:00</option><option value="66">a las 2:00</option><option value="69">a las 3:00</option></select>, este porcentaje de <select id="nsx" aria-label="Sexo"><option value="all">personas</option><option value="m">mujeres</option><option value="h">hombres</option></select> de <select id="nag" aria-label="Edad"><option value="all">todas las edades</option><option value="10">10 a 14 años</option><option value="15">15 a 24 años</option><option value="25">25 a 34 años</option><option value="35">35 a 44 años</option><option value="45">45 a 54 años</option><option value="55">55 a 64 años</option><option value="65">65 a 74 años</option><option value="75">75 años o más</option></select> estaba haciendo esto:</p>
+ <div class="nax"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+ <div id="nbars" class="nbars"></div>
+ <p class="note" id="nn"></p>
+</div></section>
+<section class="band"><div class="in">
+ <h2 id="avgh">El día medio, de lunes a jueves</h2>
+ <p class="sub" id="avgs">Minutos al día que dedica de media a cada actividad principal la población de 10 años o más. Calculado con todos los diarios y su factor de elevación.</p>
+ <div class="rows" id="avg"></div>
+</div></section>
+<section class="band"><div class="in">
+ <h2 id="sxh">Ellas, el doble de tiempo en las tareas del hogar</h2>
+ <p class="sub">Qué parte de las mujeres y de los hombres hace cada actividad a cada hora, <span id="sxday">de lunes a jueves</span>, de <select id="sxag" aria-label="Edad"><option value="all">todas las edades</option><option value="15">15 a 24 años</option><option value="25">25 a 34 años</option><option value="35">35 a 44 años</option><option value="45">45 a 54 años</option><option value="55">55 a 64 años</option><option value="65">65 a 74 años</option><option value="75">75 años o más</option></select>. La línea vertical marca la hora del reloj.</p>
+ <div class="story">
+ <p>Los dos gráficos se parecen hasta media mañana. Luego el rojo del trabajo engorda en el de los hombres y el morado de la casa en el de las mujeres. Según el <a href="https://www.ine.es/dyngs/Prensa/EET2025.htm">INE</a>, ellas dedicaron «una hora y 15 minutos diarios más que ellos» a las actividades del hogar y la familia. Con nuestra agrupación, de lunes a jueves, son 73 minutos más de tareas domésticas y 17 más de cuidados, mientras ellos suman 76 minutos más de trabajo pagado.</p>
+ <p>La brecha se abre con la crianza. Entre los 35 y los 44 años, las mujeres pasan 2 h 29 min en tareas del hogar frente a 1 h 17 min de los hombres, y 87 minutos cuidando a otras personas frente a 54. «El hueco que hemos dejado en los cuidados no lo han ocupado los varones», explicaba en 2018 la socióloga del CSIC María Ángeles Durán en una <a href="https://www.eldiario.es/economia/maria-Angeles-Duren_0_753124791.html">entrevista con elDiario.es</a>. Y no se cierra con la jubilación: a partir de los 75 años, ellas siguen haciendo el doble de tareas domésticas.</p>
+ </div>
+ <div class="sxg"><div><h3>Mujeres</h3><svg id="sxm"></svg></div><div><h3>Hombres</h3><svg id="sxh2"></svg></div></div>
+ <div class="ticks2"><span>4:00</span><span>8:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>0:00</span><span>4:00</span></div>
+ <h3 class="dh">Diferencia al día: minutos de más que dedican ellas (derecha) o ellos (izquierda)</h3>
+ <div id="sxd" class="dv"></div>
+</div></section>
+<section class="band"><div class="in">
+ <h2>Un día por ocupación</h2>
+ <p class="sub">Cada columna es un gran grupo de ocupación con sesenta personajitos, sacados al azar de los diarios de personas ocupadas. Tiene su propio reloj: dale al botón o mueve la hora. Solo cuentan tres estados: trabajando, otras cosas o durmiendo.</p>
+ <div class="story">
+ <p>A media mañana de un día laborable casi todos los grupos están en su puesto, pero no a la misma hora ni durante el mismo tiempo. Directivos y trabajadores de la construcción y la industria suman más de 7 horas de trabajo de media, y los de servicios y comercio o las ocupaciones elementales, unas 5 h 30 min: en esos dos grupos más de uno de cada cinco trabaja a tiempo parcial. Por la tarde, servicios y comercio es el último grupo en vaciar la fila de trabajo: a las 19:00 todavía trabaja casi un tercio.</p>
+ <p>A las horas de trabajo se suma lo que rodea la jornada: casi hora y media de trayectos al día para un ocupado. «Nos han hecho creer que trabajar 8 horas y estar 12 fuera de casa es algo normal», resumía la abogada laboralista Virginia López Bello en <a href="https://www.articulo14.es/economia/una-abogada-laboral-acaba-con-el-fraude-de-la-jornada-partida-nos-han-hecho-creer-que-trabajar-8-horas-y-estar-12-fuera-de-casa-es-algo-normal-20260727.html">Artículo 14</a>.</p>
+ </div>
+ <div class="obar" id="obar"><button class="btn" id="oplay" aria-label="Reproducir">▶</button><b id="oclk">10:00</b><select id="oday" aria-label="Día de la semana"><option value="1">Lunes a jueves</option><option value="2">Viernes</option><option value="3">Sábado</option><option value="4">Domingo</option></select><input type="range" id="otr" min="0" max="143.99" step="0.01" value="36" aria-label="Hora del día, ocupaciones"></div>
+ <div class="scroll"><canvas id="occ" aria-label="Simulación por ocupación: trabajando, durmiendo u otras cosas"></canvas></div>
+</div></section>
+<section class="band"><div class="in">
+ <h2>Quince años después: más gimnasio, menos madrugadas</h2>
+ <div class="story">
+ <p>Los microdatos de la edición anterior, de 2009-2010, permiten ver cuánto ha cambiado el día en España. El cambio más llamativo está en el gimnasio: en un día cualquiera, el 11% de la población de 10 años o más hace gimnasia o fitness, frente al 4% de hace quince años. Entre los jóvenes de 15 a 29 años, la proporción se ha casi triplicado, del 6% al 17%. Pasear, en cambio, ha caído del 30% al 23%.</p>
+ <p>La madrugada del sábado se ha vaciado. Entre la 1:00 y las 3:00, el 19% de los jóvenes de 15 a 29 años estaba en 2009-2010 de fiesta, con amigos o de ocio. Ahora es el 10%. La encuesta no tiene un código para la discoteca, que va dentro de la vida social y la diversión, pero el desplome nocturno es claro. Las fiestas y celebraciones, en cambio, se mantienen en torno al 1,5% de la población cada día, y el cine ha pasado del 1% al 0,4%.</p>
+ <p>En casa, la brecha entre mujeres y hombres se ha estrechado, aunque no por la vía que se esperaría. Ellas han pasado de 3 h 17 min diarios de tareas del hogar a 2 h 44 min, mientras que ellos siguen prácticamente igual, en torno a hora y media. La diferencia baja de 108 a 73 minutos casi solo porque ellas hacen menos. Es lo que María Ángeles Durán describía en 2018: «el hueco que hemos dejado en los cuidados no lo han ocupado los varones» (<a href="https://www.eldiario.es/economia/maria-Angeles-Duren_0_753124791.html">elDiario.es</a>). Mientras, dormimos 19 minutos más que entonces y los jóvenes dedican 30 minutos al día a juegos y videojuegos, casi el doble que en 2009-2010.</p>
+  <p>El trabajo pagado apenas se ha movido: un tercio de la población trabaja en un día cualquiera y la media sigue en torno a 2 h 30 min, aunque las mujeres han ganado nueve minutos. Lo que sí ha encogido es el tiempo en la mesa, de 1 h 58 min a 1 h 40 min, y las compras y gestiones: en 2009-2010 las hacía cada día el 40% de la población y ahora el 23%. También pasamos siete minutos menos en trayectos.</p>
+  <p>Las pantallas no han crecido en el diario, y eso dice tanto de la encuesta como de nosotros. Solo se cuenta lo que cada persona anota como actividad principal, y el móvil suele quedar como algo que se hace a la vez que otra cosa o se esconde dentro de lo que se hace con él: hablar, leer, comprar. Aun así, la tele se mantiene en 2 h 18 min de media, y entre los jóvenes la suma de televisión, ordenador y videojuegos como actividad principal ha bajado de 2 h 46 min a 2 h 7 min.</p>
+ </div>
+ <div class="mapc"><label for="hgrp">Ver</label> <select id="hgrp"><option value="all">toda la población</option><option value="m">mujeres</option><option value="h">hombres</option><option value="j">jóvenes de 15 a 29 años</option></select> <label for="hmet">medido en</label> <select id="hmet"><option value="1">% que lo hace en un día</option><option value="0">minutos al día de media</option></select></div>
+ <div class="hkey"><span><i class="o9"></i>2009-2010</span><span><i class="o24"></i>2024-2025</span></div>
+ <div id="hist" class="hist"></div>
+ <p class="note">Media de todos los días de la semana, con los diarios ponderados de cada edición. «De fiesta la madrugada del sábado» es el porcentaje de tiempo entre la 1:00 y las 3:00 del sábado al domingo dedicado a vida social o diversión, sin contar llamadas ni mensajes. Algunos códigos cambiaron entre ediciones: en 2024-2025 «televisión y vídeo» incluye las plataformas de series.</p>
+</div></section>
+<section class="band"><div class="in">
+ <h2>El oeste se levanta más tarde</h2>
+ <div class="story">
+ <p>Todas las comunidades viven en la misma hora oficial, pero no al mismo ritmo. En un día laborable, en Aragón, Baleares, Cataluña, la Comunitat Valenciana, Murcia, Navarra y La Rioja la mitad de la población ya se ha levantado a las 7:20. En Galicia, Asturias, Cantabria, Castilla y León y Extremadura no ocurre hasta las 8:00. Es el mismo orden en el que sale el sol, de este a oeste, y Castilla y León y Extremadura son también las últimas en irse a dormir: hasta las 23:40 no está acostada la mayoría.</p>
+ <p>Extremadura es la comunidad más reunida a la mesa, con un 43% comiendo a las 14:40, y la que más mira pantallas por la noche: a las 22:40 lo hace la mitad de su población. A las 11:20, el 40% de los madrileños está trabajando, frente a menos del 30% en Castilla y León y el 25% en Ceuta, diferencias en las que pesan la edad y el empleo de cada territorio.</p>
+ </div>
+ <p class="kick">El mapa tiene su propio reloj: dale al play o arrastra la barra. Cada comunidad toma el color de lo que más gente hace a esa hora o, si eliges una actividad, se oscurece según el porcentaje que la está haciendo.</p>
+ <div class="obar" id="mbar"><button class="btn" id="mpl" aria-label="Reproducir">▶</button><b id="mclk2">7:20</b><select id="mday2" aria-label="Día de la semana, mapa"><option value="1">Lunes a jueves</option><option value="2">Viernes</option><option value="3">Sábado</option><option value="4">Domingo</option></select><input type="range" id="mtr" min="0" max="143.99" step="0.01" value="20" aria-label="Hora del día, mapa"></div>
+ <div class="mapc"><label for="mmode">Colorear por</label> <select id="mmode"><option value="top">Actividad más frecuente</option><option value="0">Dormir</option><option value="1">Comer</option><option value="2">Aseo y salud</option><option value="3">Trabajo</option><option value="4">Estudios</option><option value="5">Tareas del hogar</option><option value="6">Compras y gestiones</option><option value="7">Cuidar a otros</option><option value="8">Vida social</option><option value="9">Deporte y paseo</option><option value="10">Pantallas</option><option value="11">Ocio y cultura</option><option value="12">Trayectos</option></select></div>
+ <div class="mapg"><svg id="map" role="img" aria-label="Mapa de comunidades autónomas coloreado por actividad"></svg><ol id="mlist" class="mlist"></ol></div>
+ <p class="note">Franjas de 20 minutos, todos los diarios ponderados de cada comunidad. La hora indica el inicio de la franja. Canarias, desplazada.</p>
+</div></section>
+<section class="band"><div class="in">
+ <h2>A qué dedica el día cada grupo y cada lugar</h2>
+ <p class="sub">Reparto medio de las 24 horas <span id="gday">de lunes a jueves</span>, con todos los diarios y su factor de elevación. La curva roja es el porcentaje del grupo que está trabajando a cada hora, de 4:00 a 4:00.</p>
+ <div class="story">
+ <p>La situación laboral lo cambia todo. Los jubilados pasan 4 h 20 min al día frente a una pantalla y los parados, 3 horas en tareas del hogar. Quien trabaja a jornada parcial (tres de cada cuatro son mujeres) dedica unas 3 horas menos al empleo que quien trabaja a jornada completa, pero 38 minutos más a la casa y 12 más a cuidar. «El cuidado consume un tiempo que es incompatible con la generación de rentas», advertía en 2018 <a href="https://www.eldiario.es/economia/maria-Angeles-Duren_0_753124791.html">Durán</a>.</p>
+ <p>El teletrabajo ahorra desplazamientos: quien teletrabaja todos los días dedica 53 minutos a trayectos, frente a 81 de quien no teletrabaja. Pero ese tiempo no se va al ocio, porque trabaja 48 minutos más. Ya en 2022 la profesora de la UOC Ana Isabel Jiménez Zarco alertaba de que con el teletrabajo podía ocurrir que «desaparece la conciliación laboral y que el número de horas de trabajo es cada vez mayor» (<a href="https://www.uoc.edu/portal/es/news/actualitat/2022/035-teletrabajo-crece-brecha-salarial-hombres-mujeres.html">UOC</a>).</p>
+ <p>El territorio también deja huella, aunque menor y mezclada con la edad y el empleo de cada lugar. De lunes a jueves, Baleares y Madrid son las comunidades donde más se trabaja de media (4 h 4 min y 3 h 45 min). Madrid es además donde más tiempo se va en trayectos (1 h 21 min) y menos en la casa. En los municipios de menos de 10.000 habitantes se dedican 27 minutos más a las tareas del hogar que en las capitales y 16 minutos menos a desplazarse. Las pestañas «Comunidad» y «Tamaño de municipio» lo muestran; las comunidades van ordenadas por tiempo de trabajo.</p>
+ </div>
+ <div class="seg tabs" id="gtabs" role="group" aria-label="Agrupar por"></div>
+ <div class="gkey" id="gkey"></div>
+ <div id="grows"></div>
+</div></section>
+<section class="band notes"><div class="in">
+ <h2>Cómo está hecho</h2>
+ <p>La comparación con 2009-2010 usa los microdatos de esa edición (diarios de 6:00 a 6:00) y los mismos códigos de actividad cuando existen en ambas.</p>
+ <p>Fuentes de las citas: <a href="https://www.ine.es/dyngs/Prensa/EET2025.htm">nota de prensa del INE</a> (16 de diciembre de 2026); María Ángeles Durán en <a href="https://www.eldiario.es/economia/maria-Angeles-Duren_0_753124791.html">elDiario.es</a> (2018); Amparo González Ferrer en <a href="https://www.eldiario.es/piedrasdepapel/desiguales-durmiendo_132_5629668.html">elDiario.es, Piedras de papel</a> (2013); Virginia López Bello en <a href="https://www.articulo14.es/economia/una-abogada-laboral-acaba-con-el-fraude-de-la-jornada-partida-nos-han-hecho-creer-que-trabajar-8-horas-y-estar-12-fuera-de-casa-es-algo-normal-20260727.html">Artículo 14</a> (2026); Ana Isabel Jiménez Zarco en <a href="https://www.uoc.edu/portal/es/news/actualitat/2022/035-teletrabajo-crece-brecha-salarial-hombres-mujeres.html">UOC</a> (2022). Las cifras propias salen de los microdatos y pueden diferir de las publicadas por el INE, que agrupa las actividades de otra forma.</p>
+ <p>Los datos son los microdatos de la <a href="https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176815&menu=resultados&idp=1254735976608">Encuesta de Empleo del Tiempo 2024-2025 del INE</a>: 34.319 diarios de personas de 10 años o más, cada uno con 144 franjas de diez minutos. Para cada tipo de día se eligen 1.000 diarios al azar con probabilidad proporcional a su factor de elevación, así que la multitud representa a la población; en pantallas pequeñas se muestran 500. Los porcentajes cuentan los personajitos en pantalla y pueden diferir en uno o dos puntos de la estimación oficial. Las barras del día medio usan todos los diarios.</p>
+ <p>Solo se usa la actividad principal. Las 121 actividades de la encuesta se agrupan en 13: doce en el anillo y los trayectos en el centro; «pantallas» reúne televisión, series, vídeos por internet, videojuegos e informática, y «vida social» incluye mensajería y redes sociales. El sexo, la edad y la ropa del color de la actividad salen de cada diario; peinado y tono de piel son decorativos.</p>
+ <p>Los grupos de empleo salen del cuestionario individual: situación autodeclarada, ocupación en grandes grupos de la clasificación internacional ISCO-08, tipo de jornada, situación profesional y frecuencia de teletrabajo. Los minutos medios incluyen a quien estaba de vacaciones o de baja el día del diario.</p>
+</div></section>
+<script>
+{
+const CATS=[
+ ['d','Dormir','#3d4db7'],['c','Comer','#e98a00'],['a','Aseo y salud','#17a2b8'],['t','Trabajo','#d7263d'],['e','Estudios','#d4a900'],['h','Tareas del hogar','#8e44ad'],['p','Compras y gestiones','#e0559a'],['f','Cuidar a otros','#b5541c'],['s','Vida social','#0f9b6c'],['x','Deporte y paseo','#6aa621'],['v','Pantallas','#1f6fd6'],['o','Ocio y cultura','#9a8a55'],['y','Trayectos','#6b717c']];
+const CI={};CATS.forEach((c,i)=>CI[c[0]]=i);
+const RING=['d','a','c','h','f','p','t','e','x','s','o','v'];
+const DAYN={1:'lunes a jueves',2:'viernes',3:'sábado',4:'domingo'};
+const SKIN=['#f0c9a8','#d29c72','#9c6440'],HAIR=['#2b1d14','#6b4226','#c8a165','#1a1a1a'];
+const cv=document.getElementById('stage'),cx=cv.getContext('2d');
+const $=i=>document.getElementById(i);
+let DATA,N=1000,SP=10,R=300,RX=300,RY=300,MX=0,MY=0,day='1',people=[],zones=[],W=0,H=0,U=3,cols=4,t=0,slot=-1,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,speed=1.6,who='all',sel=null,last=0;
+const fmt=s=>{const m=(240+Math.floor(s)*10)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const hm=m=>{const h=Math.floor(m/60),r=m%60;return h?(h+' h'+(r?' '+r+' min':'')):r+' min'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+// sprites
+const cache=new Map();
+function sprite(ci,type,skin,hair,frame,lying,uu=U){
+ const dpr=Math.min(devicePixelRatio||1,2),k=ci+'|'+type+'|'+skin+'|'+hair+'|'+frame+'|'+lying+'|'+uu+'|'+dpr;
+ let c=cache.get(k);if(c)return c;
+ const u=uu*(type==='k'?0.78:1),w=Math.ceil(u*4+4),h=Math.ceil(u*6.4+4);
+ c=document.createElement('canvas');const L=lying;c.width=(L?h:w)*dpr;c.height=(L?w:h)*dpr;
+ const g=c.getContext('2d');g.scale(dpr,dpr);
+ if(L){g.translate(h-2,w/2);g.rotate(-Math.PI/2);}else g.translate(w/2,h-2);
+ const shirt=CATS[ci][2],sk=SKIN[skin],hc=type==='o'?'#d8d8de':HAIR[hair];
+ // legs
+ g.strokeStyle='#2b2b2b';g.lineWidth=u*.75;g.lineCap='round';
+ const st=frame===0?[-.45,.45]:frame===1?[-.95,.35]:[.95,-.35];
+ g.beginPath();g.moveTo(-.4*u,-1.7*u);g.lineTo(st[0]*u,-.3*u);g.moveTo(.4*u,-1.7*u);g.lineTo(st[1]*u,-.3*u);g.stroke();
+ // arms
+ g.strokeStyle=shirt;g.lineWidth=u*.6;
+ const sw=frame===0?.15:frame===1?.6:-.6;
+ g.beginPath();g.moveTo(-.85*u,-3.2*u);g.lineTo((-1.15-sw*.3)*u,(-2+sw*.2)*u);g.moveTo(.85*u,-3.2*u);g.lineTo((1.15-sw*.3)*u,(-2-sw*.2)*u);g.stroke();
+ // body
+ g.fillStyle=shirt;g.beginPath();g.roundRect(-.95*u,-3.6*u,1.9*u,2.1*u,[.7*u,.7*u,.35*u,.35*u]);g.fill();
+ g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.roundRect(.25*u,-3.6*u,.7*u,2.1*u,[0,.7*u,.35*u,0]);g.fill();
+ // head
+ g.fillStyle=sk;g.beginPath();g.arc(0,-4.65*u,1.05*u,0,7);g.fill();g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=Math.max(.5,u*.18);g.stroke();
+ // hair
+ g.fillStyle=hc;g.beginPath();
+ if(type==='m'||(type!=='h'&&hair%2)){g.arc(0,-4.75*u,1.2*u,Math.PI*1.02,Math.PI*1.98);g.lineTo(1.2*u,-4*u);g.lineTo(.8*u,-4.3*u);g.lineTo(.75*u,-4.9*u);g.lineTo(-.75*u,-4.9*u);g.lineTo(-.8*u,-4.3*u);g.lineTo(-1.2*u,-4*u);}
+ else{g.arc(0,-4.75*u,1.12*u,Math.PI*1.05,Math.PI*1.95);g.lineTo(.9*u,-5*u);g.lineTo(-.9*u,-5*u);}
+ g.closePath();g.fill();
+ if(L){g.fillStyle=shirt;g.globalAlpha=.85;g.beginPath();g.roundRect(-1.3*u,-3.9*u,2.6*u,3.9*u,.6*u);g.fill();}
+ cache.set(k,c);return c;
+}
+
+function layout(){
+ const r=cv.parentElement.getBoundingClientRect();W=Math.round(r.width);
+ N=W<600?500:1000;
+ const avail=innerHeight-document.querySelector('header').offsetHeight-54;
+ H=Math.round(Math.max(340,avail));const S=Math.min(W,H,1000);
+ const lw=W<600?56:120;RX=Math.max(W/2-lw,S*.4);RY=H/2-(W<600?40:46);R=Math.min(RX,RY);MX=W/2;MY=H/2;const mx=MX,my=MY;
+ // fixed spacing between personajitos, like a real crowd: groups grow and shrink
+ SP=S*.0115*Math.sqrt(1000/N);U=Math.max(1.6,Math.min(3.2,SP/3.7));
+ zones=CATS.map(()=>null);
+ zones[CI.y]={c:'y',cx:mx,cy:my,ang:null};
+ RING.forEach((c,i)=>{const a=-Math.PI/2+i/RING.length*Math.PI*2;zones[CI[c]]={c,cx:mx+RX*Math.cos(a),cy:my+RY*Math.sin(a),ang:a}});
+ for(const z of zones){z.n=0;z.rd=0;}
+ const dpr=Math.min(devicePixelRatio||1,2);cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+'px';cx.setTransform(dpr,0,0,dpr,0,0);
+ cache.clear();
+}
+
+function rle(s){const o=[];for(const m of s.matchAll(/([a-z])(\d+)/g))for(let i=0;i<+m[2];i++)o.push(CI[m[1]]);return o}
+function grp(p){if(who.includes(':')){const [k,v]=who.split(':'),a=p.at[k];return k==='emp'&&v==='aut'?a==='acem'||a==='asin':k==='tel'&&v==='si'?!!a&&a!=='no':a===v}return who==='all'||(who==='m'&&p.sx==='m')||(who==='h'&&p.sx==='h')||(who==='y'&&p.age<25)||(who==='a'&&p.age>=25&&p.age<65)||(who==='o'&&p.age>=65)}
+
+function load(d){
+ day=d;sel=null;renderFollow();
+ const D=DATA.days[d];
+ people=D.people.slice(0,N).map((r,i)=>{const sx=r[0],age=r[1];return{i,sx,age,at:r[3]||{},seq:rle(r[2]),type:age<15?'k':age>=65?'o':sx,skin:(i*7)%3,hair:(i*5)%4,z:-1,x:0,y:0,go:0,ph:0,walk:false,mv:0}});
+ reset();
+ renderAvg();renderGroups();if(!occP.length)loadOcc();renderNow();renderSex();
+ document.querySelectorAll('#days button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===d));
+ $('clkd').textContent=$('mday').textContent=DAYN[d];
+}
+
+// put everyone straight into a packed cluster (on load / resize)
+function reset(){
+ slot=-1;for(const p of people)p.z=-1;
+ setSlot(Math.floor(t),true);
+ const k=new Array(13).fill(0);
+ for(const p of people){const z=zones[p.z],j=k[p.z]++,r=SP*Math.sqrt(j+.5)*.6,th=j*2.39996;
+  p.x=z.cx+r*Math.cos(th);p.y=z.cy+r*Math.sin(th);p.walk=false;}
+ for(const z of zones)z.rd=z.rc;
+}
+
+function setSlot(s,inst){
+ if(s===slot)return;slot=s;const now=performance.now();
+ for(const p of people){const c=p.seq[s];if(c===p.z)continue;
+  p.z=c;p.walk=!inst;p.go=inst?0:now+Math.random()*450/Math.max(speed,.6);}
+ for(const z of zones)z.n=0;
+ for(const p of people)zones[p.z].n++;
+ for(const z of zones){z.rc=SP*Math.sqrt(z.n)*.6;if(z.ang!==null){z.cx=MX+(RX-z.rc*1.05)*Math.cos(z.ang);z.cy=MY+(RY-z.rc*.7)*Math.sin(z.ang);}}
+ $('clk').textContent=$('mclk').textContent=fmt(s);
+ if($('nt').value==='now'&&s%2===0)renderNow();
+ sexCursor();
+ if(sel)moveCursor();
+}
+
+function bgCol(tt=t){const m=(240+tt*10)%1440/60;const day=m>7&&m<21?Math.min(1,(m-7)/2,(21-m)/2):0;const a=[236,238,243],b=[255,255,255];return`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*day)).join(',')})`}
+
+function draw(){
+ const bg=bgCol();cx.fillStyle=bg;cx.fillRect(0,0,W,H);
+ const tot=people.filter(grp).length||1,cnt=new Array(13).fill(0);
+ for(const p of people)if(grp(p))cnt[p.z]++;
+ const ord=people.slice().sort((a,b)=>a.y-b.y);
+ for(const p of ord){const on=grp(p);cx.globalAlpha=on?1:.16;
+  const walking=p.walk||p.mv>U*.12,ly=p.z===0&&!p.walk&&p.mv<U*.2;
+  const sp=sprite(p.z,p.type,p.skin,p.hair,walking?1+(Math.floor(p.ph)%2):0,ly,U),w=sp.width/Math.min(devicePixelRatio||1,2),h=sp.height/Math.min(devicePixelRatio||1,2);
+  cx.drawImage(sp,p.x-w/2,p.y-h+2,w,h);
+  if(p===sel){cx.globalAlpha=1;cx.strokeStyle='#111';cx.lineWidth=1.5;cx.beginPath();cx.arc(p.x,p.y-h/2,Math.max(w,h)*.8,0,7);cx.stroke();}}
+ cx.globalAlpha=1;
+ // labels sit just outside each group and follow it as it grows
+ const small=W<600,f1=small?10:12,f2=small?12:15;
+ for(const z of zones){const i=CI[z.c],col=CATS[i][2],pc=Math.round(cnt[i]/tot*100);z.rd+=(z.rc-z.rd)*.08;
+  let x,y,al;
+  if(z.ang===null){x=z.cx;y=z.cy-z.rd-U*6-f2-f1-4;al='center'}
+  else{const c=Math.cos(z.ang),s=Math.sin(z.ang),d=z.rd+U*4+6;x=z.cx+c*d;y=z.cy+s*d+(s<-.3?-(f1+f2+4):s>.3?U*2:-(f1+f2)/2);al=c>.3?'left':c<-.3?'right':'center'}
+  cx.textAlign=al;cx.textBaseline='top';
+  const tw=Math.max(cx.measureText(CATS[i][1]).width,60);
+  x=al==='left'?Math.min(x,W-tw-4):al==='right'?Math.max(x,tw+4):Math.max(tw/2+4,Math.min(W-tw/2-4,x));
+  y=Math.max(4,Math.min(H-f1-f2-6,y));
+  cx.font=`500 ${f1}px "Libre Franklin",sans-serif`;cx.fillStyle=col;cx.fillText(CATS[i][1],x,y);
+  cx.font=`700 ${f2}px "Libre Franklin",sans-serif`;cx.fillStyle=pc?'#111':'#11111155';cx.fillText(pc+'%',x,y+f1+3);}
+}
+
+function frame(ts){
+ const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;
+ if(playing&&DATA){t+=dt*speed;if(t>=144)t-=144;$('t').value=$('mt').value=t.toFixed(2);setSlot(Math.floor(t));if(sel)moveCursor();}
+ const v=Math.max(H*.32,90)*Math.max(1,Math.sqrt(speed/1.6));
+ physics(people,zones,SP,U,v,dt,ts,W,H,2.6);
+ if(occOn&&oplay&&occP.length){ot+=dt*speed;if(ot>=144)ot-=144;$('otr').value=ot.toFixed(2);const os=Math.floor(ot);if(os!==oslot)occSlot(os);}
+ if(mapOn&&mplay&&GEO){mt2+=dt*speed;if(mt2>=144)mt2-=144;$('mtr').value=mt2.toFixed(2);renderMap();}
+ if(occOn&&occP.length){physics(occP,occZ,OSP,OU,Math.max(140,OW*.25),dt,ts,OW,OH,2.2);drawOcc();}
+ if(DATA)draw();requestAnimationFrame(frame);
+}
+
+// shared crowd physics: walkers head for their group; settled people are pulled to its centre and push each other apart
+function physics(P,Z,sp,u,v,dt,ts,w,h,gap){
+ for(const p of P){p.ox=p.x;p.oy=p.y;}
+ for(const p of P){if(ts<p.go)continue;const z=Z[p.z],dx=z.cx-p.x,dy=z.cy-p.y,d=Math.hypot(dx,dy);
+  if(p.walk){if(d<z.rc+sp)p.walk=false;else{const st=Math.min(d,v*dt);p.x+=dx/d*st;p.y+=dy/d*st;}}
+  else{const g=Math.min(1,2.2*dt)*.1;p.x+=dx*g;p.y+=dy*g;}}
+ const cs=sp*gap,grid=new Map();
+ for(const p of P){if(p.walk)continue;const k=Math.floor(p.x/cs)*4096+Math.floor(p.y/cs);let a=grid.get(k);if(!a)grid.set(k,a=[]);a.push(p);}
+ for(let it=0;it<3;it++)for(const p of P){if(p.walk)continue;const gx=Math.floor(p.x/cs),gy=Math.floor(p.y/cs);
+  for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const a=grid.get((gx+i)*4096+gy+j);if(!a)continue;
+   for(const q of a){if(q.i<=p.i)continue;let dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy);const s=q.z===p.z?sp:sp*gap;
+    if(d>=s)continue;if(d<.01){dx=Math.random()-.5;dy=Math.random()-.5;d=Math.hypot(dx,dy);}
+    const f=(s-d)/d*.4;p.x-=dx*f;p.y-=dy*f;q.x+=dx*f;q.y+=dy*f;}}}
+ for(const p of P){p.x=Math.max(u*2,Math.min(w-u*2,p.x));p.y=Math.max(u*7,Math.min(h-2,p.y));const mv=Math.hypot(p.x-p.ox,p.y-p.oy);p.mv=p.mv*.8+mv*.2;p.ph+=mv/(u*1.7);}
+}
+
+// ---- one small simulation per occupation: working / sleeping / anything else
+const OCC=[['1','Directivos y gerentes'],['2','Profesionales científicos e intelectuales'],['3','Técnicos y profesionales de apoyo'],['4','Empleados administrativos'],['5','Servicios, comercio y protección'],['6','Agricultura, ganadería y pesca'],['7','Construcción, industria y artesanía'],['8','Operadores de máquinas y conductores'],['9','Ocupaciones elementales']];
+const OST=[['Trabajando',CI.t],['Otras cosas',CI.y],['Durmiendo',CI.d]];
+const OSH=['Directivos y gerentes','Profesionales e intelectuales','Técnicos','Administrativos','Servicios y comercio','Agricultura y pesca','Construcción e industria','Operadores y conductores','Ocupaciones elementales'];
+const ocv=$('occ'),ocx=ocv.getContext('2d');
+let occP=[],occZ=[],OW=0,OH=0,OU=2,OSP=8,occOn=false,pan=[];
+let OLW=0,OHD=70,OPH=110,ot=36.01,oslot=36,oplay=false,oday='1';
+$('oplay').addEventListener('click',()=>{oplay=!oplay;$('oplay').textContent=oplay?'❚❚':'▶';$('oplay').setAttribute('aria-label',oplay?'Pausa':'Reproducir')});
+$('otr').addEventListener('input',e=>{ot=+e.target.value;occSlot(Math.floor(ot))});
+$('oday').addEventListener('change',e=>{oday=e.target.value;loadOcc()});
+// columns = occupations, rows = working / something else / sleeping
+function layoutOcc(){
+ OW=Math.max(880,Math.round(ocv.parentElement.getBoundingClientRect().width));
+ OLW=96;OHD=74;OPH=128;OU=2.2;OSP=OU*4;OH=OHD+3*OPH;
+ const cw=(OW-OLW)/OCC.length;
+ pan=OCC.map((o,i)=>({x:OLW+i*cw,y:0,w:cw,h:OH}));
+ occZ=[];pan.forEach(P=>[0,1,2].forEach(j=>occZ.push({cx:P.x+P.w/2,cy:OHD+j*OPH+OPH/2+8,n:0,rc:0})));
+ const dpr=Math.min(devicePixelRatio||1,2);ocv.width=OW*dpr;ocv.height=OH*dpr;ocv.style.width=OW+'px';ocv.style.height=OH+'px';ocx.setTransform(dpr,0,0,dpr,0,0);
+}
+function loadOcc(){
+ const D=DATA.days[oday].occ;let i=0;occP=[];
+ OCC.forEach(([o],k)=>{for(const r of D[o]||[]){const sq=[];for(const m of r[2].matchAll(/([a-z])(\d+)/g))for(let j=0;j<+m[2];j++)sq.push(m[1]==='t'?0:m[1]==='o'?1:2);
+  occP.push({i:i++,pn:k,sx:r[0],age:r[1],seq:sq,type:r[1]>=65?'o':r[0],skin:(i*7)%3,hair:(i*5)%4,z:-1,x:0,y:0,go:0,ph:0,walk:false,mv:0})}});
+ layoutOcc();occSlot(Math.floor(ot),true,true);
+ const k=new Array(occZ.length).fill(0);
+ for(const p of occP){const z=occZ[p.z],j=k[p.z]++,r=OSP*Math.sqrt(j+.5)*.6,th=j*2.39996;p.x=z.cx+r*Math.cos(th);p.y=z.cy+r*Math.sin(th);p.walk=false;}
+}
+function occSlot(s,inst,force){
+ oslot=s;$('oclk').textContent=fmt(s);if(!occP.length)return;const now=performance.now();
+ for(const p of occP){const z=p.pn*3+p.seq[s];if(z===p.z&&!force)continue;if(z!==p.z){p.walk=!inst;p.go=inst?0:now+Math.random()*450/Math.max(speed,.6);}p.z=z;}
+ for(const z of occZ)z.n=0;for(const p of occP)occZ[p.z].n++;for(const z of occZ)z.rc=OSP*Math.sqrt(z.n)*.6;
+}
+function wrap(g,txt,w){const out=[];let line='';for(const wd of txt.split(' ')){const t2=line?line+' '+wd:wd;if(g.measureText(t2).width>w&&line){out.push(line);line=wd}else line=t2}out.push(line);return out}
+function drawOcc(){
+ ocx.fillStyle=bgCol(ot);ocx.fillRect(0,0,OW,OH);
+ ocx.textBaseline='top';
+ OST.forEach(([l,ci],j)=>{const y=OHD+j*OPH+OPH/2;ocx.fillStyle=CATS[ci][2];ocx.font='700 14px "Libre Franklin",sans-serif';ocx.textAlign='left';ocx.fillText(l,0,y);
+  if(j){ocx.strokeStyle='#e3e3e3';ocx.lineWidth=1;ocx.beginPath();ocx.moveTo(0,OHD+j*OPH+.5);ocx.lineTo(OW,OHD+j*OPH+.5);ocx.stroke();}});
+ pan.forEach((P,k)=>{ocx.textAlign='center';ocx.fillStyle='#111';ocx.font='500 13px "Libre Franklin",sans-serif';
+  const ls=wrap(ocx,OSH[k],P.w-10);ls.forEach((l,i)=>ocx.fillText(l,P.x+P.w/2,4+i*16));
+  const tot=occZ[k*3].n+occZ[k*3+1].n+occZ[k*3+2].n||1;
+  ocx.font='700 15px "Libre Franklin",sans-serif';ocx.fillStyle=CATS[CI.t][2];ocx.fillText(Math.round(occZ[k*3].n/tot*100)+'%'+(k?'':' trabajando'),P.x+P.w/2,40);});
+ ocx.strokeStyle='#111';ocx.beginPath();ocx.moveTo(0,OHD-.5);ocx.lineTo(OW,OHD-.5);ocx.stroke();
+ const ord=occP.slice().sort((a,b)=>a.y-b.y);
+ for(const p of ord){const st=p.seq[oslot],walking=p.walk||p.mv>OU*.12,ly=st===2&&!p.walk&&p.mv<OU*.2;
+  const sp=sprite(OST[st][1],p.type,p.skin,p.hair,walking?1+(Math.floor(p.ph)%2):0,ly,OU),dp=Math.min(devicePixelRatio||1,2),w=sp.width/dp,h=sp.height/dp;
+  ocx.drawImage(sp,p.x-w/2,p.y-h+2,w,h);}
+}
+new IntersectionObserver(e=>{occOn=e[0].isIntersecting}).observe(ocv);
+
+// ---- charts by employment group
+const GRP={sit:['Situación',[['ocu','Ocupados'],['par','Parados'],['est','Estudiantes'],['jub','Jubilados'],['hog','Dedicados al hogar'],['men','De 10 a 14 años'],['otr','Otra situación']]],
+ occ:['Ocupación',OCC],
+ jor:['Jornada',[['comp','Jornada completa'],['parc','Jornada parcial']]],
+ emp:['Tipo de empleo',[['priv','Asalariados del sector privado'],['pub','Asalariados del sector público'],['asin','Autónomos sin empleados'],['acem','Autónomos con empleados']]],
+ tel:['Teletrabajo',[['no','No teletrabajan'],['t1','Teletrabajan menos de 1,5 días'],['t2','Teletrabajan 1,5 o 2 días'],['t3','Teletrabajan 3 o 4 días'],['t4','Teletrabajan todos los días']]],
+ ccaa:['Comunidad',[['01','Andalucía'],['02','Aragón'],['03','Asturias'],['04','Baleares'],['05','Canarias'],['06','Cantabria'],['07','Castilla y León'],['08','Castilla-La Mancha'],['09','Cataluña'],['10','C. Valenciana'],['11','Extremadura'],['12','Galicia'],['13','Madrid'],['14','Murcia'],['15','Navarra'],['16','País Vasco'],['17','La Rioja'],['18','Ceuta'],['19','Melilla']]],
+ mun:['Tamaño de municipio',[['1','Capitales y más de 100.000 hab.'],['2','De 50.000 a 100.000 hab.'],['3','De 20.000 a 50.000 hab.'],['4','De 10.000 a 20.000 hab.'],['5','Menos de 10.000 hab.']]]};
+let gsel='sit';
+function renderGroups(){
+ $('gtabs').innerHTML=Object.entries(GRP).map(([k,[l]])=>`<button data-g="${k}" aria-pressed="${k===gsel}">${l}</button>`).join('');
+ const G=DATA.days[day].grp,rows=GRP[gsel][1].map(([k,l])=>[l,G[gsel+':'+k]]).filter(r=>r[1]&&r[1].n>=40);if(gsel==='ccaa')rows.sort((a,b)=>b[1].m[CI.t]-a[1].m[CI.t]);
+ const sp=wk=>{const w=200,h=34,pts=wk.map((v,i)=>`${(i/(wk.length-1)*w).toFixed(1)},${(h-v/100*h).toFixed(1)}`).join(' ');return`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,${h} ${pts} ${w},${h}" fill="#d7263d22"/><polyline points="${pts}" fill="none" stroke="#d7263d" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`};
+ $('grows').innerHTML=rows.map(([l,g])=>`<div class="grow"><div class="gl">${esc(l)}<small>${g.n.toLocaleString('es-ES')} diarios${g.n<150?' · muestra pequeña':''}</small></div><div class="gb">${g.m.map((v,i)=>v?`<i title="${esc(CATS[i][1])}: ${hm(v)}" style="width:${v/14.4}%;background:${CATS[i][2]}"></i>`:'').join('')}</div><div class="gs">${sp(g.wk)}</div><div class="gw"><b>${hm(g.m[CI.t])}</b> trabajando</div></div>`).join('');
+ $('gkey').innerHTML=CATS.map(c=>`<span><i style="background:${c[2]}"></i>${esc(c[1])}</span>`).join('');
+ $('gday').textContent=day==='1'?'de lunes a jueves':DAYN[day];
+}
+$('gtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){gsel=b.dataset.g;renderGroups()}});
+
+// ---- "right now" bars by sex and age
+let SH=null;
+function initNow(){
+ $('nbars').innerHTML=CATS.map((c,i)=>`<div class="nb" id="nb${i}"><i style="background:${c[2]}40;border-left:3px solid ${c[2]}"></i><span>${esc(c[1])}</span><b></b></div>`).join('');
+ $('nbars').style.height=(CATS.length*34)+'px';
+ for(const id of ['nt','nsx','nag'])$(id).addEventListener('change',renderNow);
+}
+function renderNow(){
+ if(!SH)return;const tv=$('nt').value,idx=tv==='now'?Math.floor(Math.max(slot,0)/2):+tv,G=SH[day][$('nsx').value+'|'+$('nag').value];
+ if(!G)return;const v=G.s[idx],ord=v.map((x,i)=>i).sort((a,b)=>v[b]-v[a]);
+ ord.forEach((ci,r)=>{const e=$('nb'+ci);e.style.top=(r*34)+'px';e.querySelector('i').style.width=(v[ci]/10)+'%';e.querySelector('b').textContent=(v[ci]/10).toFixed(v[ci]<10?1:0).replace('.',',')+'%';});
+ $('nday').textContent=day==='1'?'día de lunes a jueves':DAYN[day];
+ const m=240+idx*20;$('nn').textContent=`Franja de ${fmt2(m)} a ${fmt2(m+20)}. ${G.n.toLocaleString('es-ES')} diarios, ponderados.`;
+}
+const fmt2=m=>{m%=1440;return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')};
+initNow();
+
+// ---- women vs men, stacked areas
+const STK=['d','a','c','h','f','p','t','e','y','x','s','o','v'].map(c=>CI[c]);
+function stack(svg,S){
+ const w=svg.clientWidth||600,h=innerWidth<700?200:260,n=S.length,X=i=>i/(n-1)*w,lay=[];
+ let base=new Array(n).fill(0);
+ const paths=STK.map(ci=>{const top=base.map((b,i)=>b+S[i][ci]/1000);const d='M'+top.map((v,i)=>`${X(i).toFixed(1)},${(h-v*h).toFixed(1)}`).join('L')+'L'+base.map((v,i)=>[i,v]).reverse().map(([i,v])=>`${X(i).toFixed(1)},${(h-v*h).toFixed(1)}`).join('L')+'Z';
+  let bi=0,bt=0;top.forEach((v,i)=>{const th=v-base[i];if(th>bt&&i>3&&i<n-4){bt=th;bi=i}});
+  if(bt*h>15)lay.push([X(bi),h-(base[bi]+bt/2)*h,CATS[ci][1]]);base=top;return`<path d="${d}" fill="${CATS[ci][2]}" stroke="#fff" stroke-width=".6"/>`});
+ const ticks=[0,12,24,36,48,60,72].map(k=>{const x=k/72*w;return`<line x1="${x}" x2="${x}" y1="${h}" y2="${h+5}" stroke="#111"/><text x="${Math.min(w-16,Math.max(14,x))}" y="${h+18}" text-anchor="middle" font-size="12" fill="#5a5a5a">${(4+k/3)%24}:00</text>`}).join('');
+ svg.setAttribute('viewBox',`0 0 ${w} ${h+22}`);svg.style.height=(h+22)+'px';svg.dataset.h=h;
+ svg.innerHTML=paths.join('')+lay.map(([x,y,l])=>`<text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="600" fill="#fff" style="paint-order:stroke" stroke="rgba(0,0,0,.25)" stroke-width="2">${esc(l)}</text>`).join('')+ticks+`<line class="cur" y1="0" y2="${h}" stroke="#111" stroke-width="1.5"/>`;
+}
+function renderSex(){
+ if(!SH)return;const ag=$('sxag').value,M=SH[day]['m|'+ag],Hh=SH[day]['h|'+ag];if(!M||!Hh)return;
+ stack($('sxm'),M.s);stack($('sxh2'),Hh.s);sexCursor();
+ $('sxday').textContent=day==='1'?'de lunes a jueves':'en '+DAYN[day];
+ const mm=ci=>Math.round(M.s.reduce((a,r)=>a+r[ci],0)*20/1000),hh=ci=>Math.round(Hh.s.reduce((a,r)=>a+r[ci],0)*20/1000);
+ {const r=mm(CI.h)/Math.max(1,hh(CI.h));$('sxh').textContent=r>=1.9&&r<=2.1?'Ellas, el doble de tiempo en las tareas del hogar':r>1.05?`Ellas, ${r.toFixed(1).replace('.',',')} veces más tiempo en las tareas del hogar`:'Tareas del hogar: casi el mismo tiempo ellas que ellos';}
+ const rows=CATS.map((c,i)=>[c,mm(i)-hh(i)]).sort((a,b)=>b[1]-a[1]),mx=Math.max(...rows.map(r=>Math.abs(r[1])))||1;
+ $('sxd').innerHTML=rows.map(([c,d])=>{const p=Math.abs(d)/mx*85;return`<div class="dr"><div class="l" style="--w:${d<0?p:0}%">${d<0?`<i style="width:${p}%;background:${c[2]}"></i><b>${Math.abs(d)} min</b>`:''}</div><span>${esc(c[1])}</span><div class="r" style="--w:${d>0?p:0}%">${d>0?`<i style="width:${p}%;background:${c[2]}"></i><b>${d} min</b>`:''}</div></div>`}).join('');
+}
+function sexCursor(){for(const id of ['sxm','sxh2']){const sv=$(id),l=sv.querySelector('.cur');if(!l)continue;const x=(t/144*(sv.clientWidth||600)).toFixed(1);l.setAttribute('x1',x);l.setAttribute('x2',x);}}
+$('sxag').addEventListener('change',renderSex);
+const sxro=new ResizeObserver(()=>renderSex());sxro.observe($('sxm'));
+
+// ---- map of autonomous communities
+const CCN={'01':'Andalucía','02':'Aragón','03':'Asturias','04':'Baleares','05':'Canarias','06':'Cantabria','07':'Castilla y León','08':'Castilla-La Mancha','09':'Cataluña','10':'C. Valenciana','11':'Extremadura','12':'Galicia','13':'Madrid','14':'Murcia','15':'Navarra','16':'País Vasco','17':'La Rioja','18':'Ceuta','19':'Melilla'};
+let GEO=null,mlast=-1,mt2=20.01,mplay=false,mday='1',mapOn=false;
+$('mpl').addEventListener('click',()=>{mplay=!mplay;$('mpl').textContent=mplay?'❚❚':'▶';$('mpl').setAttribute('aria-label',mplay?'Pausa':'Reproducir')});
+$('mtr').addEventListener('input',e=>{mt2=+e.target.value;renderMap()});
+$('mday2').addEventListener('change',e=>{mday=e.target.value;renderMap(true)});
+new IntersectionObserver(e=>{mapOn=e[0].isIntersecting}).observe($('map'));
+function initMap(g){GEO=g;const [w,h]=g._vb,svg=$('map');svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ svg.innerHTML=Object.keys(CCN).map(c=>`<path id="cc${c}" d="${g[c]||''}"><title></title></path>`).join('')
+  +['18','19'].map(c=>g[c+'c']?`<circle id="cx${c}" cx="${g[c+'c'][0]}" cy="${g[c+'c'][1]}" r="9" fill="none" stroke="#111" stroke-width="1.2"/>`:'').join('')
+  +`<rect x="2" y="${h*0.74}" width="${w*0.27}" height="${h*0.25}" fill="none" stroke="#bbb" stroke-dasharray="4 3"/>`;
+ renderMap(true);$('mmode').addEventListener('change',()=>renderMap(true));}
+function renderMap(force){
+ if(!GEO||!SH||!SH.ccaa)return;const i=Math.floor(Math.max(0,Math.floor(mt2))/2);if(i===mlast&&!force)return;mlast=i;
+ const D=SH.ccaa[mday],mode=$('mmode').value,rows=[];
+ for(const c in CCN){const v=D[c]&&D[c][i];if(!v)continue;let top=0;v.forEach((x,k)=>{if(x>v[top])top=k});
+  const k=mode==='top'?top:+mode,pct=v[k]/10;rows.push([c,k,pct]);
+  const p=$('cc'+c);if(!p)continue;
+  if(mode==='top'){p.style.fill=CATS[top][2];p.style.fillOpacity=.35+.65*Math.min(1,v[top]/700)}else{p.style.fill=CATS[k][2];p.style.fillOpacity=Math.max(.06,Math.min(1,pct/Math.max(5,...Object.values(D).map(a=>a[i][k]/10))))}
+  const ci=$('cx'+c);if(ci){ci.setAttribute('fill',p.style.fill);ci.setAttribute('fill-opacity',p.style.fillOpacity)}
+  p.querySelector('title').textContent=`${CCN[c]}: ${CATS[k][1]} ${pct.toFixed(0)}%`;}
+ rows.sort((a,b)=>b[2]-a[2]);
+ $('mlist').innerHTML=rows.map(([c,k,p])=>`<li><span><i style="background:${CATS[k][2]}"></i>${esc(CCN[c])}</span><em>${mode==='top'?esc(CATS[k][1])+' ':''}${p.toFixed(0)}%</em></li>`).join('');
+ $('mclk2').textContent=fmt2(240+i*20);
+}
+fetch('ccaa_geo.json').then(r=>r.json()).then(initMap).catch(()=>{});
+
+// ---- 2009-2010 vs 2024-2025
+const HIST={"2009":{"all":{"dormir":[519.1,100.0],"hogar":[144.0,80.9],"cuidados":[27.9,22.2],"trabajo":[148.1,33.3],"tv":[136.1,84.0],"gimnasia":[3.1,4.4],"deporte":[43.6,39.4],"andar":[31.8,29.9],"fiestas":[2.4,1.5],"social":[38.9,39.8],"cine":[1.2,1.0],"lectura":[15.3,21.4],"juegos":[12.6,10.4],"estudio":[38.9,12.6],"comer":[118.0,99.9],"aseo":[50.6,97.4],"trayectos":[69.9,84.2],"compras":[25.9,39.5],"voluntariado":[14.4,12.1],"ordenador":[21.2,22.1],"musica":[3.5,5.2],"pantallas":[168.7,89.4],"noche":5.5},"m":{"dormir":[516.8,100.0],"hogar":[197.0,90.8],"cuidados":[35.4,25.5],"trabajo":[113.6,28.2],"tv":[131.2,84.1],"gimnasia":[2.6,3.9],"deporte":[36.5,36.7],"andar":[28.3,29.7],"fiestas":[2.1,1.5],"social":[37.2,40.6],"cine":[1.3,1.1],"lectura":[15.0,21.9],"juegos":[7.7,7.1],"estudio":[38.6,12.7],"comer":[114.7,99.9],"aseo":[52.6,97.9],"trayectos":[66.3,81.6],"compras":[31.4,47.1],"voluntariado":[16.4,14.8],"ordenador":[15.8,18.6],"musica":[2.5,4.2],"pantallas":[153.8,88.6],"noche":4.4},"h":{"dormir":[521.3,100.0],"hogar":[89.2,70.7],"cuidados":[20.2,18.8],"trabajo":[184.0,38.7],"tv":[141.2,83.9],"gimnasia":[3.7,4.9],"deporte":[50.8,42.2],"andar":[35.4,30.1],"fiestas":[2.7,1.6],"social":[40.8,38.9],"cine":[1.2,1.0],"lectura":[15.7,20.8],"juegos":[17.6,13.8],"estudio":[39.3,12.5],"comer":[121.4,99.9],"aseo":[48.5,96.9],"trayectos":[73.6,86.8],"compras":[20.1,31.7],"voluntariado":[12.2,9.4],"ordenador":[26.9,25.7],"musica":[4.5,6.2],"pantallas":[184.2,90.3],"noche":6.6},"j":{"dormir":[525.8,100.0],"hogar":[77.1,69.2],"cuidados":[18.4,12.6],"trabajo":[127.8,30.4],"tv":[102.6,75.6],"gimnasia":[5.7,6.3],"deporte":[43.5,37.4],"andar":[22.1,21.2],"fiestas":[4.3,2.3],"social":[62.8,47.5],"cine":[2.3,1.8],"lectura":[7.4,11.9],"juegos":[17.4,14.2],"estudio":[115.2,33.6],"comer":[119.2,100.0],"aseo":[51.6,96.5],"trayectos":[78.6,88.0],"compras":[16.7,25.3],"voluntariado":[8.6,6.3],"ordenador":[46.1,40.6],"musica":[4.8,6.2],"pantallas":[166.3,88.0],"noche":18.8}},"2024":{"all":{"dormir":[538.0,100.0],"hogar":[128.6,75.0],"cuidados":[22.3,15.0],"trabajo":[151.7,33.7],"tv":[138.6,73.9],"gimnasia":[9.4,11.1],"deporte":[46.0,38.1],"andar":[27.2,22.8],"fiestas":[2.7,1.5],"social":[59.6,39.1],"cine":[0.6,0.4],"lectura":[15.0,15.8],"juegos":[15.1,10.0],"estudio":[48.2,14.4],"comer":[99.9,99.0],"aseo":[53.1,97.5],"trayectos":[63.3,78.9],"compras":[14.5,23.0],"voluntariado":[10.7,8.0],"ordenador":[11.5,10.5],"musica":[2.5,2.6],"pantallas":[164.2,80.6],"noche":3.3},"m":{"dormir":[541.0,100.0],"hogar":[164.4,82.2],"cuidados":[27.1,17.3],"trabajo":[122.4,29.0],"tv":[137.0,73.9],"gimnasia":[7.9,9.9],"deporte":[37.6,34.0],"andar":[24.0,22.0],"fiestas":[3.0,1.7],"social":[60.1,39.1],"cine":[0.6,0.5],"lectura":[15.9,16.8],"juegos":[8.2,6.5],"estudio":[49.4,14.9],"comer":[98.7,99.0],"aseo":[56.6,97.7],"trayectos":[60.7,76.9],"compras":[16.4,25.7],"voluntariado":[13.1,9.4],"ordenador":[10.8,10.1],"musica":[1.7,1.9],"pantallas":[152.8,78.4],"noche":3.0},"h":{"dormir":[534.9,100.0],"hogar":[91.2,67.5],"cuidados":[17.2,12.5],"trabajo":[182.3,38.7],"tv":[140.3,73.8],"gimnasia":[11.0,12.3],"deporte":[54.9,42.4],"andar":[30.5,23.7],"fiestas":[2.3,1.3],"social":[59.1,39.0],"cine":[0.6,0.4],"lectura":[14.0,14.6],"juegos":[22.2,13.7],"estudio":[46.9,13.9],"comer":[101.2,98.9],"aseo":[49.5,97.2],"trayectos":[66.1,81.0],"compras":[12.4,20.1],"voluntariado":[8.2,6.6],"ordenador":[12.2,10.9],"musica":[3.5,3.3],"pantallas":[176.0,82.9],"noche":3.5},"j":{"dormir":[550.9,100.0],"hogar":[59.4,57.4],"cuidados":[10.0,6.1],"trabajo":[123.4,29.1],"tv":[77.4,55.2],"gimnasia":[16.6,17.2],"deporte":[47.6,37.2],"andar":[16.0,12.1],"fiestas":[2.5,1.6],"social":[75.2,42.3],"cine":[0.6,0.4],"lectura":[7.2,8.6],"juegos":[30.4,17.9],"estudio":[158.0,43.2],"comer":[94.6,98.8],"aseo":[55.8,97.8],"trayectos":[72.0,83.9],"compras":[6.7,10.8],"voluntariado":[4.4,4.5],"ordenador":[15.2,13.0],"musica":[1.6,2.0],"pantallas":[126.6,71.2],"noche":9.8}}};
+const HL=[['trabajo','Trabajo pagado'],['estudio','Estudios'],['trayectos','Trayectos'],['hogar','Tareas del hogar'],['compras','Compras y gestiones'],['cuidados','Cuidar a otros'],['voluntariado','Voluntariado y ayuda a otros'],['dormir','Dormir'],['comer','Comer'],['aseo','Aseo y cuidado personal'],['pantallas','Pantallas (TV, ordenador, juegos)'],['tv','Televisión y vídeo'],['ordenador','Ordenador e internet'],['juegos','Juegos y videojuegos'],['gimnasia','Gimnasio y fitness'],['deporte','Ejercicio físico (todo)'],['andar','Pasear'],['social','Vida social'],['noche','De fiesta la madrugada del sábado'],['fiestas','Fiestas y celebraciones'],['cine','Ir al cine'],['lectura','Leer'],['musica','Escuchar música o radio']];
+function renderHist(){
+ const g=$('hgrp').value,mt=+$('hmet').value,A=HIST['2009'][g],B=HIST['2024'][g];
+ const rows=HL.map(([k,l])=>{const pc=k==='noche'||mt===1;return[l,k==='noche'?A[k]:A[k][mt],k==='noche'?B[k]:B[k][mt],pc,k]}).filter(r=>!(r[4]==='dormir'&&r[3])&&!(r[4]==='noche'&&mt===0));
+ $('hist').innerHTML=rows.map(([l,a,b,pc])=>{const mx=Math.max(a,b)*1.15||1,fa=a/mx*100,fb=b/mx*100,u=pc?'%':' min',d=b-a,f=v=>pc?v.toFixed(1).replace('.',','):String(Math.round(v));
+  return`<div class="hr"><span>${esc(l)}</span><div class="ht"><s style="left:${Math.min(fa,fb)}%;width:${Math.abs(fb-fa)}%"></s><b class="a" style="left:${fa}%"></b><b class="c" style="left:${fb}%"></b></div><em>${f(a)} → <strong>${f(b)}${u}</strong><br><small>${d>=0?'+':'−'}${f(Math.abs(d))}${pc?' puntos':' min'}</small></em></div>`}).join('');
+}
+$('hgrp').addEventListener('change',renderHist);$('hmet').addEventListener('change',renderHist);renderHist();
+
+function renderAvg(){
+ const m=DATA.days[day].mins,base=DATA.days['1'].mins;
+ const rows=CATS.map((c,i)=>[c,m[c[0]],base[c[0]]]).sort((a,b)=>b[1]-a[1]);
+ const mx=rows[0][1];
+ $('avg').innerHTML=rows.map(([c,v,b])=>`<div class="row"><span>${esc(c[1])}</span><div class="t"><i style="width:${v/mx*100}%;background:${c[2]}"></i></div><em>${hm(v)}${day!=='1'?`<span class="cmp">${v-b>=0?'+':'−'}${Math.abs(v-b)} min vs. L-J</span>`:''}</em></div>`).join('');
+ $('avgh').textContent='El día medio, '+(day==='1'?'de lunes a jueves':'en '+DAYN[day]);
+}
+
+function renderFollow(){
+ if(!sel){$('fol').innerHTML='<p>Toca un personajito para seguir su día.</p>';return}
+ const p=sel,runs=[];let i=0;while(i<144){let j=i;while(j<144&&p.seq[j]===p.seq[i])j++;runs.push([p.seq[i],i,j]);i=j}
+ $('fol').innerHTML=`<p><strong>${p.sx==='m'?'Mujer':'Hombre'}, ${p.age} años</strong> · ${esc(DAYN[day])} · ahora: <strong id="fnow"></strong></p><div class="strip">${runs.map(([c,a,b])=>`<i title="${fmt(a)}–${fmt(b)} ${esc(CATS[c][1])}" style="width:${(b-a)/1.44}%;background:${CATS[c][2]}"></i>`).join('')}<u id="fcur"></u></div><div class="sticks"><span>4:00</span><span>10:00</span><span>16:00</span><span>22:00</span><span>4:00</span></div>`;
+ moveCursor();
+}
+function moveCursor(){const c=$('fcur');if(!c)return;c.style.left=`calc(${t/1.44}% - 1px)`;$('fnow').textContent=CATS[sel.seq[Math.floor(t)]][1]}
+
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=(U*6)**2;
+ for(const p of people){const d=(p.x-x)**2+(p.y-U*3-y)**2;if(d<bd){bd=d;best=p}}sel=best===sel?null:best;renderFollow();});
+document.querySelectorAll('#days button').forEach(b=>b.addEventListener('click',()=>load(b.dataset.d)));
+$('play').addEventListener('click',()=>{playing=!playing;upd()});
+function upd(){for(const id of ['play','mplay']){$(id).textContent=playing?'❚❚':'▶';$(id).setAttribute('aria-label',playing?'Pausa':'Reproducir')}}
+$('mplay').addEventListener('click',()=>{playing=!playing;upd()});
+$('mt').addEventListener('input',e=>{t=+e.target.value;$('t').value=t;setSlot(Math.floor(t));if(sel)moveCursor()});
+let mainVis=true,occVis=false,mapVis=false;const mv=()=>{$('mini').hidden=mainVis||occVis||mapVis};
+new IntersectionObserver(e=>{mapVis=e[0].isIntersecting;mv()}).observe($('map').closest('section'));
+new IntersectionObserver(e=>{mainVis=e[0].isIntersecting;mv()}).observe(cv);
+new IntersectionObserver(e=>{occVis=e[0].isIntersecting;mv()}).observe($('occ').closest('section'));
+$('speed').addEventListener('change',e=>speed=+e.target.value);
+$('who').addEventListener('change',e=>who=e.target.value);
+$('t').addEventListener('input',e=>{t=+e.target.value;$('mt').value=t;setSlot(Math.floor(t));if(sel)moveCursor()});
+let lastH=innerHeight;const fit=()=>{if(!DATA)return;const w=Math.round(cv.parentElement.getBoundingClientRect().width);if(w===W&&Math.abs(innerHeight-lastH)<80)return;lastH=innerHeight;layout();reset();loadOcc()};const ro=new ResizeObserver(fit);addEventListener('resize',fit);
+ro.observe(cv.parentElement);
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({day,t,speed,who,playing}));
+function start(s){
+ fetch('shares.json').then(r=>r.json()).then(d=>{SH=d;renderNow();renderSex();renderMap(true)}).catch(()=>{});
+ fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;$('load').remove();
+  if(s&&s.day){t=s.t||0;speed=s.speed||1.6;who=s.who||'all';playing=s.playing!==false;$('speed').value=speed;$('who').value=who}
+  else t=6*6+0.01;
+  upd();layout();load(s?.day||'1');$('t').value=t;requestAnimationFrame(frame);
+ }).catch(()=>{$('load').textContent='No se pudieron cargar los datos.'});
+}
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
