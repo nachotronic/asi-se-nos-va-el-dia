@@ -228,7 +228,7 @@ html,body{overflow-x:clip}
  <h2>Cómo está hecho</h2>
  <p>La comparación con 2009-2010 usa los microdatos de esa edición (diarios de 6:00 a 6:00) y los mismos códigos de actividad cuando existen en ambas.</p>
  <p>Fuentes de las citas: <a href="https://www.ine.es/dyngs/Prensa/EET2025.htm">nota de prensa del INE</a> (16 de diciembre de 2026); María Ángeles Durán en <a href="https://www.eldiario.es/economia/maria-Angeles-Duren_0_753124791.html">elDiario.es</a> (2018); Amparo González Ferrer en <a href="https://www.eldiario.es/piedrasdepapel/desiguales-durmiendo_132_5629668.html">elDiario.es, Piedras de papel</a> (2013); Virginia López Bello en <a href="https://www.articulo14.es/economia/una-abogada-laboral-acaba-con-el-fraude-de-la-jornada-partida-nos-han-hecho-creer-que-trabajar-8-horas-y-estar-12-fuera-de-casa-es-algo-normal-20260727.html">Artículo 14</a> (2026); Ana Isabel Jiménez Zarco en <a href="https://www.uoc.edu/portal/es/news/actualitat/2022/035-teletrabajo-crece-brecha-salarial-hombres-mujeres.html">UOC</a> (2022). Las cifras propias salen de los microdatos y pueden diferir de las publicadas por el INE, que agrupa las actividades de otra forma.</p>
- <p>Los datos son los microdatos de la <a href="https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176815&menu=resultados&idp=1254735976608">Encuesta de Empleo del Tiempo 2024-2025 del INE</a>: 34.319 diarios de personas de 10 años o más, cada uno con 144 franjas de diez minutos. Para cada tipo de día se eligen 1.000 diarios al azar con probabilidad proporcional a su factor de elevación, así que la multitud representa a la población; en pantallas pequeñas se muestran 500. Los porcentajes cuentan los personajitos en pantalla y pueden diferir en uno o dos puntos de la estimación oficial. Las barras del día medio usan todos los diarios.</p>
+ <p>Los datos son los microdatos de la <a href="https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176815&menu=resultados&idp=1254735976608">Encuesta de Empleo del Tiempo 2024-2025 del INE</a>: 34.319 diarios de personas de 10 años o más, cada uno con 144 franjas de diez minutos. Para cada tipo de día se eligen 1.000 diarios al azar con probabilidad proporcional a su factor de elevación, así que la multitud representa a la población; en pantallas pequeñas se muestran 360. Los porcentajes cuentan los personajitos en pantalla y pueden diferir en uno o dos puntos de la estimación oficial. Las barras del día medio usan todos los diarios.</p>
  <p>Solo se usa la actividad principal. Las 121 actividades de la encuesta se agrupan en 13: doce en el anillo y los trayectos en el centro; «pantallas» reúne televisión, series, vídeos por internet, videojuegos e informática, y «vida social» incluye mensajería y redes sociales. El sexo, la edad y la ropa del color de la actividad salen de cada diario; peinado y tono de piel son decorativos.</p>
  <p>Los grupos de empleo salen del cuestionario individual: situación autodeclarada, ocupación en grandes grupos de la clasificación internacional ISCO-08, tipo de jornada, situación profesional y frecuencia de teletrabajo. Los minutos medios incluyen a quien estaba de vacaciones o de baja el día del diario.</p>
 </div></section>
@@ -281,12 +281,12 @@ function sprite(ci,type,skin,hair,frame,lying,uu=U){
 
 function layout(){
  const r=cv.parentElement.getBoundingClientRect();W=Math.round(r.width);
- N=W<600?500:1000;
+ N=W<600?360:1000;
  const avail=innerHeight-document.querySelector('header').offsetHeight-54;
- H=Math.round(Math.max(340,avail));const S=Math.min(W,H,1000);
+ H=Math.round(Math.max(W<600?Math.min(560,W*1.3):340,avail));const S=Math.min(W,H,1000);
  const lw=W<600?56:120;RX=Math.max(W/2-lw,S*.4);RY=H/2-(W<600?40:46);R=Math.min(RX,RY);MX=W/2;MY=H/2;const mx=MX,my=MY;
  // fixed spacing between personajitos, like a real crowd: groups grow and shrink
- SP=S*.0115*Math.sqrt(1000/N);U=Math.max(1.6,Math.min(3.2,SP/3.7));
+ SP=W<600?S*.0115*1.3:S*.0115*Math.sqrt(1000/N);U=Math.max(1.6,Math.min(3.2,SP/3.7));
  zones=CATS.map(()=>null);
  zones[CI.y]={c:'y',cx:mx,cy:my,ang:null};
  RING.forEach((c,i)=>{const a=-Math.PI/2+i/RING.length*Math.PI*2;zones[CI[c]]={c,cx:mx+RX*Math.cos(a),cy:my+RY*Math.sin(a),ang:a}});
@@ -324,13 +324,13 @@ function setSlot(s,inst){
   p.z=c;p.walk=!inst;p.go=inst?0:now+Math.random()*450/Math.max(speed,.6);}
  for(const z of zones)z.n=0;
  for(const p of people)zones[p.z].n++;
- for(const z of zones){z.rc=SP*Math.sqrt(z.n)*.6;if(z.ang!==null){z.cx=MX+(RX-z.rc*1.05)*Math.cos(z.ang);z.cy=MY+(RY-z.rc*.7)*Math.sin(z.ang);}}
- // keep big groups from running into their neighbours: relax overlapping circles apart, inside the canvas
- {const g=W<600?38:34;for(let it=0;it<40;it++){let moved=false;
+ for(const z of zones){z.rc=SP*Math.sqrt(z.n)*(W<600?.78:.6);if(z.ang!==null){z.cx=MX+(RX-z.rc*1.05)*Math.cos(z.ang);z.cy=MY+(RY-z.rc*.7)*Math.sin(z.ang);}}
+ // keep big groups (and, on phones, the label on top of each) from running into their neighbours
+ {const sm=W<600,L=sm?30:0,g=sm?SP*2.6+4:34;for(let it=0;it<60;it++){let moved=false;
   for(let i=0;i<zones.length;i++)for(let j=i+1;j<zones.length;j++){const A=zones[i],B=zones[j];if(!A.n||!B.n)continue;
-   let dx=B.cx-A.cx,dy=B.cy-A.cy,d=Math.hypot(dx,dy)||1,m=A.rc+B.rc+g;if(d>=m)continue;
+   let dx=B.cx-A.cx,dy=B.cy-A.cy,d=Math.hypot(dx,dy)||1,m=A.rc+B.rc+L+g;if(d>=m)continue;
    const k=(m-d)/d*.5,wa=B.rc/(A.rc+B.rc),wb=1-wa;A.cx-=dx*k*wa;A.cy-=dy*k*wa;B.cx+=dx*k*wb;B.cy+=dy*k*wb;moved=true}
-  for(const z of zones){z.cx=Math.max(z.rc+6,Math.min(W-z.rc-6,z.cx));z.cy=Math.max(z.rc+30,Math.min(H-z.rc-6,z.cy))}
+  for(const z of zones){z.cx=Math.max(z.rc+6,Math.min(W-z.rc-6,z.cx));z.cy=Math.max(z.rc+(sm?L+8:30),Math.min(H-z.rc-6,z.cy))}
   if(!moved)break}}
  $('clk').textContent=$('mclk').textContent=fmt(s);
  if($('nt').value==='now'&&s%2===0)renderNow();
@@ -345,6 +345,7 @@ function draw(){
  const tot=people.filter(grp).length||1,cnt=new Array(13).fill(0);
  for(const p of people)if(grp(p))cnt[p.z]++;
  const ord=people.slice().sort((a,b)=>a.y-b.y);
+ const top=new Array(13).fill(1e9);for(const p of people){if(p.walk)continue;const z=zones[p.z];if(Math.hypot(p.x-z.cx,p.y-z.cy)<z.rc*1.8+SP*2)top[p.z]=Math.min(top[p.z],p.y-U*7);}
  for(const p of ord){const on=grp(p);cx.globalAlpha=on?1:.16;
   const walking=p.walk||p.mv>U*.12,ly=p.z===0&&!p.walk&&p.mv<U*.2;
   const sp=sprite(p.z,p.type,p.skin,p.hair,walking?1+(Math.floor(p.ph)%2):0,ly,U),w=sp.width/Math.min(devicePixelRatio||1,2),h=sp.height/Math.min(devicePixelRatio||1,2);
@@ -355,14 +356,16 @@ function draw(){
  const small=W<600,f1=small?10:12,f2=small?12:15;
  for(const z of zones){const i=CI[z.c],col=CATS[i][2],pc=Math.round(cnt[i]/tot*100);z.rd+=(z.rc-z.rd)*.08;
   let x,y,al;
-  if(z.ang===null||(small&&Math.abs(Math.sin(z.ang))<.6)){x=z.cx;y=z.cy-z.rd-U*6-f2-f1-4;al='center'}
+  if(small){const ty=top[i]<1e9?Math.min(z.cy-z.rd-U*6,top[i]-4):z.cy-z.rd-U*6;z.ly=z.ly==null?ty:z.ly+(ty-z.ly)*.15;x=z.cx;y=z.ly-f2-f1-4;al='center'}
+  else if(z.ang===null){x=z.cx;y=z.cy-z.rd-U*6-f2-f1-4;al='center'}
   else{const c=Math.cos(z.ang),s=Math.sin(z.ang),d=z.rd+U*4+6;x=z.cx+c*d;y=z.cy+s*d+(s<-.3?-(f1+f2+4):s>.3?U*2:-(f1+f2)/2);al=c>.3?'left':c<-.3?'right':'center'}
   cx.textAlign=al;cx.textBaseline='top';
   const tw=Math.max(cx.measureText(CATS[i][1]).width,60);
   x=al==='left'?Math.min(x,W-tw-4):al==='right'?Math.max(x,tw+4):Math.max(tw/2+4,Math.min(W-tw/2-4,x));
   y=Math.max(4,Math.min(H-f1-f2-6,y));
-  cx.font=`500 ${f1}px "Libre Franklin",sans-serif`;cx.fillStyle=col;cx.fillText(CATS[i][1],x,y);
-  cx.font=`700 ${f2}px "Libre Franklin",sans-serif`;cx.fillStyle=pc?'#111':'#11111155';cx.fillText(pc+'%',x,y+f1+3);}
+  cx.lineJoin='round';cx.lineWidth=small?3:0;cx.strokeStyle=bg;
+  cx.font=`500 ${f1}px "Libre Franklin",sans-serif`;if(small)cx.strokeText(CATS[i][1],x,y);cx.fillStyle=col;cx.fillText(CATS[i][1],x,y);
+  cx.font=`700 ${f2}px "Libre Franklin",sans-serif`;if(small)cx.strokeText(pc+'%',x,y+f1+3);cx.fillStyle=pc?'#111':'#11111155';cx.fillText(pc+'%',x,y+f1+3);}
 }
 
 function frame(ts){
@@ -381,7 +384,7 @@ function physics(P,Z,sp,u,v,dt,ts,w,h,gap){
  for(const p of P){p.ox=p.x;p.oy=p.y;}
  for(const p of P){if(ts<p.go)continue;const z=Z[p.z],dx=z.cx-p.x,dy=z.cy-p.y,d=Math.hypot(dx,dy);
   if(p.walk){if(d<z.rc+sp)p.walk=false;else{const st=Math.min(d,v*dt);p.x+=dx/d*st;p.y+=dy/d*st;}}
-  else{const g=Math.min(1,2.2*dt)*.1;p.x+=dx*g;p.y+=dy*g;}}
+  else{const g=Math.min(1,2.2*dt)*(w<600?.25:.1);p.x+=dx*g;p.y+=dy*g;}}
  const cs=sp*gap,grid=new Map();
  for(const p of P){if(p.walk)continue;const k=Math.floor(p.x/cs)*4096+Math.floor(p.y/cs);let a=grid.get(k);if(!a)grid.set(k,a=[]);a.push(p);}
  for(let it=0;it<3;it++)for(const p of P){if(p.walk)continue;const gx=Math.floor(p.x/cs),gy=Math.floor(p.y/cs);
