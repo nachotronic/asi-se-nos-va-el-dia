@@ -325,6 +325,13 @@ function setSlot(s,inst){
  for(const z of zones)z.n=0;
  for(const p of people)zones[p.z].n++;
  for(const z of zones){z.rc=SP*Math.sqrt(z.n)*.6;if(z.ang!==null){z.cx=MX+(RX-z.rc*1.05)*Math.cos(z.ang);z.cy=MY+(RY-z.rc*.7)*Math.sin(z.ang);}}
+ // keep big groups from running into their neighbours: relax overlapping circles apart, inside the canvas
+ {const g=W<600?38:34;for(let it=0;it<40;it++){let moved=false;
+  for(let i=0;i<zones.length;i++)for(let j=i+1;j<zones.length;j++){const A=zones[i],B=zones[j];if(!A.n||!B.n)continue;
+   let dx=B.cx-A.cx,dy=B.cy-A.cy,d=Math.hypot(dx,dy)||1,m=A.rc+B.rc+g;if(d>=m)continue;
+   const k=(m-d)/d*.5,wa=B.rc/(A.rc+B.rc),wb=1-wa;A.cx-=dx*k*wa;A.cy-=dy*k*wa;B.cx+=dx*k*wb;B.cy+=dy*k*wb;moved=true}
+  for(const z of zones){z.cx=Math.max(z.rc+6,Math.min(W-z.rc-6,z.cx));z.cy=Math.max(z.rc+30,Math.min(H-z.rc-6,z.cy))}
+  if(!moved)break}}
  $('clk').textContent=$('mclk').textContent=fmt(s);
  if($('nt').value==='now'&&s%2===0)renderNow();
  sexCursor();
