@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Las que nunca llegan a todo</title>
+<meta name="claude:search" content="Reportaje de datos sobre quién se siente agobiado por falta de tiempo en España, con la Encuesta de Empleo del Tiempo 2024-2025 del INE. Abre con el día real de una pareja y sigue con gráficos por sexo, edad, hijos, horas de trabajo y conciliación. Estilo de periódico, texto narrativo con gráficos intercalados sobre fondo blanco.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#5a5a5a;--line:#e3e3e3;--acc:#d7263d;--men:#8a8a8a;--sf:"Source Serif 4",Georgia,serif;--ss:"Libre Franklin",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--ss);overflow-x:clip}
+.w{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+.col{max-width:640px;margin:0 auto}
+header .col{max-width:980px}
+header{border-top:6px solid var(--ink);padding-top:22px}
+.kick{font:700 13px var(--ss);color:var(--acc);margin:0 0 10px}
+h1{font:700 clamp(34px,5.4vw,58px)/1.03 var(--sf);letter-spacing:-.02em;margin:0 0 16px;max-width:17ch}
+.dek{font:400 clamp(19px,2.2vw,23px)/1.4 var(--sf);color:#333;margin:0 0 18px;max-width:40ch}
+.by{font:13px var(--ss);color:var(--mute);border-top:1px solid var(--line);padding-top:10px;margin:0}
+.by a{color:inherit}
+.story p{font:400 19px/1.65 var(--sf);margin:0 0 1.15em}
+.story p.first::first-letter{float:left;font:700 4.1em/.82 var(--sf);margin:.06em .08em 0 0}
+.story a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+h2{font:700 clamp(25px,3vw,32px)/1.12 var(--sf);margin:56px 0 18px;letter-spacing:-.01em}
+blockquote{margin:34px 0;padding:0;border:0;font:italic 400 clamp(24px,3vw,30px)/1.3 var(--sf)}
+blockquote cite{display:block;font:normal 500 14px/1.4 var(--ss);color:var(--mute);margin-top:10px}
+figure{margin:34px 0 40px}
+figure.col{margin:34px auto 44px}
+figure.wide{max-width:980px;margin-left:auto;margin-right:auto}
+.ch{font:700 17px/1.3 var(--ss);margin:0 0 4px}
+.cs{font:14px/1.45 var(--ss);color:var(--mute);margin:0 0 14px}
+figcaption{font:12.5px/1.45 var(--ss);color:var(--mute);margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;font:13px var(--ss);color:var(--mute);margin:0 0 10px}
+.lg i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+svg{display:block;width:100%;overflow:visible}
+svg text{font:12.5px var(--ss);fill:var(--mute)}
+svg .lab{font-weight:700;font-size:13.5px}
+/* hero strips */
+.hero{margin:30px auto 10px}
+.strip{margin:0 0 22px}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline;margin-bottom:6px}
+.sh b{font:700 16px var(--ss)}.sh span{font:14px var(--ss);color:var(--mute)}
+.sh em{font:italic 600 17px var(--sf);color:var(--acc)}
+.bar{display:flex;height:54px;border-radius:2px;overflow:hidden}
+.bar div{height:100%;position:relative;font:600 11.5px/1.15 var(--ss);color:#fff;padding:5px 4px;overflow:hidden;white-space:nowrap;border-right:1px solid #fff}
+.tk{display:flex;justify-content:space-between;font:12px var(--ss);color:var(--mute);margin-top:4px}
+.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:10px 0 0}
+.tot div{border-top:2px solid var(--ink);padding-top:6px;font:13.5px/1.35 var(--ss);color:var(--mute)}
+.tot b{display:block;font:700 26px/1.1 var(--sf);color:var(--ink)}
+.tot div.a b{color:var(--acc)}
+/* rows */
+.rows{display:grid;gap:8px}
+.r{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr);gap:12px;align-items:center;font:14px var(--ss)}
+.r>span{text-align:right;line-height:1.2}
+.trk{position:relative;height:30px}
+.stk{display:flex;height:30px}
+.stk div{height:100%;font:600 12px/30px var(--ss);color:#fff;padding-left:5px;overflow:hidden;white-space:nowrap;border-right:1px solid #fff}
+.dot{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid #fff}
+.ln{position:absolute;top:50%;height:2px;background:#ccc;transform:translateY(-50%)}
+.dl{position:absolute;top:50%;transform:translateY(-50%);font:600 12.5px var(--ss);white-space:nowrap}
+.hb{height:24px;background:var(--ink);border-radius:0 2px 2px 0}
+.hv{font:600 13px var(--ss);white-space:nowrap}
+.hr{display:flex;align-items:center;gap:8px}
+.ax{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr);gap:12px;font:12px var(--ss);color:var(--mute)}
+.ax div{display:flex;justify-content:space-between}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 36px}
+.method{font:13.5px/1.55 var(--ss);color:#333;border-top:2px solid var(--ink);padding-top:12px;margin:60px auto 0}
+.method p{margin:0 0 10px}
+.method a{color:inherit}
+footer{height:70px}
+@media(max-width:600px){.story p{font-size:18px}.bar{height:46px}.bar div{font-size:10px}.r,.ax{grid-template-columns:minmax(80px,110px) minmax(0,1fr);gap:8px}.r{font-size:13px}}
+</style>
+</head>
+<body>
+<header class="w">
+ <div class="col">
+  <p class="kick">Uso del tiempo</p>
+  <h1>Las que nunca llegan a todo</h1>
+  <p class="dek">Una de cada cinco personas en España dice que le faltan horas para hacer lo que tiene que hacer. Entre las madres que trabajan y tienen hijos pequeños es la mitad, aunque sus parejas cargan con las mismas horas de obligaciones.</p>
+  <p class="by">Datos: Encuesta de Empleo del Tiempo 2024-2025, INE · 18 de diciembre de 2026 · Pieza complementaria de <a href="https://claude.ai/artifact/UzwKRSgo1od7dkKtPTdxBi">Así se nos va el día</a></p>
+ </div>
+</header>
+
+<main>
+<div class="w">
+ <figure class="wide hero">
+  <p class="ch">Un día laborable en un mismo hogar</p>
+  <p class="cs">Diarios reales de una pareja con hijos de la encuesta del INE. Cada bloque es lo que hacía cada uno, de 4:00 a 4:00.</p>
+  <div class="lg" id="hlg"></div>
+  <div class="strip"><div class="sh"><span><b>Ella, 45 años</b> · operaria, media jornada</span><em>«Siempre» me falta tiempo</em></div><div class="bar" id="bm"></div></div>
+  <div class="strip"><div class="sh"><span><b>Él, 48 años</b> · operario, jornada completa</span><em style="color:var(--ink)">«Nunca» me falta tiempo</em></div><div class="bar" id="bh"></div></div>
+  <div class="tk"><span>4:00</span><span>8:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>0:00</span><span>4:00</span></div>
+  <div class="tot">
+   <div class="a"><b>11 h 40 min</b>de obligaciones para ella: trabajo, casa, niños y trayectos</div>
+   <div><b>11 h 30 min</b>de obligaciones para él</div>
+   <div class="a"><b>0 min</b>de ocio para ella</div>
+   <div><b>4 h 50 min</b>de ocio para él</div>
+  </div>
+ </figure>
+</div>
+
+<div class="w"><div class="col story">
+ <p class="first">Ella se levantó a las 6:30 y a las 6:30 ya estaba en la cocina. Preparó comida, desayunó, se arregló, volvió a la cocina y a las 8:00 se puso con los niños. A las 9:30 entró a trabajar. Salió a las 15:30, comió, se aseó, cocinó otra vez y a las 18:00 se sentó de nuevo a la mesa. Después, los niños: cuidarlos y, a las 20:00, una hora de enseñarles. A las 21:00 se fue a dormir. En todo el día no anotó un solo minuto de ocio.</p>
+ <p>Su pareja empezó a trabajar a las 6:00 y salió a las 14:00. Recogió a los niños, hizo la comida, fregó, fue a la compra. No fue una tarde de sofá. Pero a las 18:00 se marchó a jugar a la pelota dos horas y media, y después de cenar vio series hasta las once.</p>
+ <p>Sumando trabajo pagado, casa, cuidados y trayectos, ella acumuló 11 horas y 40 minutos de obligaciones. Él, 11 horas y 30. Cuando el Instituto Nacional de Estadística les preguntó con qué frecuencia se sentían estresados por no tener horas para hacer todo lo que tenían que hacer, ella contestó «siempre». Él, «nunca».</p>
+ <p>Es solo uno de los más de 34.000 diarios de la <a href="https://www.ine.es/dyngs/Prensa/EET2025.htm">Encuesta de Empleo del Tiempo 2024-2025</a>, que el INE publicó el 16 de diciembre. Pero su día resume lo que dicen los demás. La sensación de que el tiempo no alcanza no reparte por igual, y no depende solo de cuántas horas se trabaja.</p>
+
+ <h2>Uno de cada cinco, y más ellas</h2>
+ <p>El 21% de la población de 15 años o más dice sentirse estresada por falta de tiempo siempre o con frecuencia. Entre las mujeres es el 25%; entre los hombres, el 17%. En el otro extremo, el 39% de los hombres responde que nunca le pasa, frente al 32% de las mujeres.</p>
+</div></div>
+
+<div class="w"><figure class="col">
+ <p class="ch">¿Con qué frecuencia se siente estresado por falta de horas?</p>
+ <p class="cs">Porcentaje de la población de 15 años o más.</p>
+ <div class="lg" id="dlg"></div>
+ <div class="rows" id="dist"></div>
+</figure></div>
+
+<div class="w"><div class="col story">
+ <p>A lo largo del resto de este texto, «agobiado» significa haber respondido «siempre» o «frecuentemente».</p>
+ <h2>La brecha empieza antes de los hijos</h2>
+ <p>El agobio sigue la curva de la vida activa. Sube desde la adolescencia, toca techo entre los 35 y los 44 años y se desploma con la jubilación: a partir de los 65, menos de una de cada diez personas lo siente.</p>
+ <p>Lo llamativo es dónde empieza la distancia entre ellas y ellos. Entre los 15 y los 19 años, cuando casi nadie tiene hijos ni hipoteca, el 26% de las chicas ya se siente agobiado por falta de tiempo. Entre los chicos, el 10%. Entre los menores de 25 años, ellas dedican de media tres cuartos de hora más que ellos a estudiar y una hora menos al ocio.</p>
+</div></div>
+
+<div class="w"><figure class="col">
+ <p class="ch">El agobio, por edad</p>
+ <p class="cs">Porcentaje que se siente estresado por falta de tiempo siempre o con frecuencia, por grupos de edad de cinco años.</p>
+ <svg id="age" height="300" role="img" aria-label="Gráfico de líneas: porcentaje de agobiados por edad, mujeres y hombres"></svg>
+</figure></div>
+
+<div class="w"><div class="col story">
+ <h2>Un bebé en casa</h2>
+ <p>Con los hijos, la distancia se ensancha. Casi la mitad de las madres cuyo hijo más pequeño tiene menos de tres años se siente agobiada por falta de tiempo, el 46,5%. Entre los padres en la misma situación, el 35%. Cuando el pequeño tiene entre tres y cinco años, ellos se relajan, 24%, y ellas apenas: 42%.</p>
+</div></div>
+
+<div class="w"><figure class="col">
+ <p class="ch">Según la edad del hijo más pequeño</p>
+ <p class="cs">Porcentaje de agobiados entre las personas de referencia del hogar y sus parejas, según la edad del hijo menor que vive con ellos.</p>
+ <div class="lg"><span><i style="background:var(--acc)"></i>Madres</span><span><i style="background:var(--men)"></i>Padres</span></div>
+ <div class="rows" id="kids"></div>
+ <div class="ax" id="kax"></div>
+</figure></div>
+
+<div class="w"><div class="col story">
+ <h2>Las mismas horas, otra jornada</h2>
+ <p>La explicación más sencilla sería que ellas trabajan más. Los diarios dicen que no exactamente. Un día de lunes a jueves, los padres y las madres con empleo e hijos menores de 12 años suman prácticamente las mismas obligaciones: unas 11 horas y cuarto entre trabajo pagado, casa, cuidados y trayectos.</p>
+ <p>Cambia el reparto. Ellos dedican 7 horas al empleo y 2 horas y 42 minutos a la casa y los niños. Ellas, 5 horas y 22 minutos al empleo y 4 horas y 18 minutos a la casa y los niños. Ni siquiera descansan menos de forma clara: duermen un cuarto de hora más y tienen un cuarto de hora menos de ocio. Y aun así, la mitad de ellas se siente agobiada, frente a tres de cada diez padres.</p>
+</div></div>
+
+<div class="w"><figure class="col">
+ <p class="ch">Trabajadores con hijos menores de 12 años, de lunes a jueves</p>
+ <p class="cs">Minutos al día de cada tipo de obligación y porcentaje que se siente agobiado.</p>
+ <div class="lg"><span><i style="background:#d7263d"></i>Trabajo pagado</span><span><i style="background:#8e44ad"></i>Casa, compras y cuidados</span><span><i style="background:#6b717c"></i>Trayectos</span></div>
+ <div class="rows" id="par"></div>
+</figure></div>
+
+<div class="w"><div class="col story">
+ <p>La diferencia está en el cuándo. Por la mañana, padres y madres se parecen. A partir de las cinco de la tarde, mientras buena parte de ellos sigue en el trabajo, ellas ya están en el segundo turno: entre las siete y las siete y media, más de la mitad de las madres trabajadoras está haciendo tareas de casa o cuidando, frente a algo más de un tercio de los padres. Es la franja de recoger, bañar, cocinar y acostar, la que no se puede aplazar.</p>
+</div></div>
+
+<div class="w"><figure class="wide">
+ <p class="ch">El segundo turno</p>
+ <p class="cs">Porcentaje de padres y madres con empleo e hijos menores de 12 años que hace cada cosa a cada hora, de lunes a jueves.</p>
+ <div class="lg"><span><i style="background:var(--acc)"></i>Madres</span><span><i style="background:var(--men)"></i>Padres</span></div>
+ <div class="two"><div><p class="ch" style="font-size:15px">Trabajo pagado</p><svg id="fp" height="220" role="img" aria-label="Porcentaje trabajando a cada hora"></svg></div><div><p class="ch" style="font-size:15px">Casa, compras y cuidados</p><svg id="fn" height="220" role="img" aria-label="Porcentaje en tareas de casa y cuidados a cada hora"></svg></div></div>
+</figure></div>
+
+<div class="w"><div class="col story">
+ <h2>Ni con la misma carga</h2>
+ <p>Si se compara a hombres y mujeres que han tenido un día igual de cargado, la brecha no desaparece. Entre quienes acumularon más de 12 horas de obligaciones, se siente agobiado el 48% de las mujeres y el 34% de los hombres. Entre quienes apenas tuvieron dos horas, el 18% de ellas y el 9% de ellos. Entre los trabajadores sin hijos y menores de 45 años, el 34% frente al 22%.</p>
+</div></div>
+
+<div class="w"><figure class="col">
+ <p class="ch">A igual carga, más agobio entre ellas</p>
+ <p class="cs">Porcentaje de agobiados según las horas de obligaciones del día del diario (trabajo, estudios, casa, cuidados y trayectos), en horas.</p>
+ <svg id="load" height="280" role="img" aria-label="Gráfico de líneas: agobio según horas de obligaciones, mujeres y hombres"></svg>
+</figure></div>
+
+<div class="w"><div class="col story">
+ <p>El diario anota lo que cada persona hace cada diez minutos. No anota lo que lleva en la cabeza mientras lo hace. La investigadora Margarita Vega-Rapun, del Centro de Investigación sobre el Uso del Tiempo del University College de Londres, lo resumía en <a href="https://www.articulo14.es/economia/pobreza-de-tiempo-una-medida-de-la-desigualdad-que-afecta-mas-a-las-mujeres-20250531.html">Artículo14</a> en 2025:</p>
+</div></div>
+<div class="w"><blockquote class="col">«La pobreza del tiempo está feminizada».<cite>Margarita Vega-Rapun, Center for Time Use Research (UCL)</cite></blockquote></div>
+<div class="w"><div class="col story">
+ <p>En ese mismo reportaje, la socióloga de la Universitat Autònoma de Barcelona Sara Moreno Colom recordaba que durante la pandemia «ellas tuvieron que estar pendientes de todo lo que pasaba en el hogar». Estar pendiente no ocupa una casilla del diario, pero ocupa la cabeza. Cuando el INE pregunta cuál fue la actividad más estresante del día, una de cada cuatro madres con hijos menores de 12 años que nombra alguna señala el cuidado de los niños o los trayectos para llevarlos y traerlos. Entre los padres, una de cada seis. Para ellos, lo más estresante es, sobre todo, el trabajo.</p>
+
+ <h2>Lo que cuesta</h2>
+ <p>Quienes dicen vivir siempre agobiados tienen, en su diario, 51 minutos menos de sueño y más de dos horas y media menos de ocio que quienes nunca lo están. Parte de esa diferencia es la edad, porque entre los que nunca se agobian hay muchos jubilados. Pero el agobio viene acompañado: el 52% de los agobiados dice sentirse cansado o sin energía con frecuencia, frente al 16% del resto. El 32% duerme mal a menudo, frente al 14%.</p>
+</div></div>
+
+<div class="w"><figure class="col">
+ <p class="ch">El agobio viene acompañado</p>
+ <p class="cs">Porcentaje que siente cada cosa siempre o con frecuencia.</p>
+ <div class="lg"><span><i style="background:var(--acc)"></i>Agobiados por falta de tiempo</span><span><i style="background:var(--men)"></i>El resto</span></div>
+ <div class="rows" id="cost"></div>
+ <div class="ax" id="cax"></div>
+</figure></div>
+
+<div class="w"><div class="col story">
+ <h2>El agobio de los que tienen más</h2>
+ <p>Hay una paradoja en los datos. El agobio crece con los estudios y con el dinero: siente que le falta tiempo el 10% de quienes no pasaron de primaria y el 30% de los universitarios; el 18% de los hogares con menos ingresos y el 24% de los que más tienen. Son también quienes más trabajan y más responsabilidades acumulan. Entre los que echan más de 50 horas a la semana, la mitad está agobiada.</p>
+ <p>Pero la mayor diferencia no la marca ninguno de esos factores, sino cómo encaja el trabajo con el resto de la vida. Entre los ocupados que califican de muy buena la compatibilidad entre su trabajo y su vida familiar y personal, el 17% se siente agobiado. Entre los que la califican de muy mala, el 67%.</p>
+</div></div>
+
+<div class="w"><figure class="col">
+ <div class="two">
+  <div><p class="ch">Según la conciliación</p><p class="cs">Ocupados, según cómo de compatible es su trabajo con la vida familiar y personal.</p><div class="rows" id="conc"></div></div>
+  <div><p class="ch">Según las horas de trabajo</p><p class="cs">Ocupados, según las horas que trabajan habitualmente a la semana.</p><div class="rows" id="hrs"></div></div>
+ </div>
+ <figcaption>Porcentaje que se siente estresado por falta de tiempo siempre o con frecuencia.</figcaption>
+</figure></div>
+
+<div class="w"><div class="col story">
+ <p>Volvamos al hogar del principio. Él calificó de muy buena la compatibilidad entre su trabajo y su vida familiar. Ella, que trabaja a media jornada, la dejó en aceptable. Es la que se fue a dormir a las nueve sin un minuto para sí misma.</p>
+</div></div>
+
+<div class="w"><div class="col method">
+ <p><b>Cómo se ha hecho.</b> Datos de los microdatos de la Encuesta de Empleo del Tiempo 2024-2025 del INE: 32.246 personas de 15 años o más que respondieron a la pregunta «¿Con qué frecuencia se siente estresado/a por falta de horas para hacer todo lo que tiene que hacer?». Se considera agobiado a quien responde «siempre» o «frecuentemente». Todos los porcentajes y medias están ponderados con el factor de elevación de cada persona. Las horas de obligaciones salen del diario de un solo día de cada persona, en intervalos de diez minutos, y suman la actividad principal de trabajo pagado, estudios, tareas del hogar, compras, cuidados y trayectos. Los hijos se cuentan solo para la persona de referencia del hogar y su pareja, y solo si viven en el hogar.</p>
+ <p>La pareja del principio es un hogar real de la encuesta, anonimizado por el INE; se han omitido la comunidad y cualquier otro dato que pudiera identificarla. Que la pregunta mida una percepción explica parte de las diferencias: la encuesta no permite saber si ellas se agobian más o lo reconocen más. Los cruces muestran asociaciones, no causas.</p>
+ <p>Citas: Margarita Vega-Rapun y Sara Moreno Colom en <a href="https://www.articulo14.es/economia/pobreza-de-tiempo-una-medida-de-la-desigualdad-que-afecta-mas-a-las-mujeres-20250531.html">Artículo14</a> (mayo de 2025). Nota de prensa del <a href="https://www.ine.es/dyngs/Prensa/EET2025.htm">INE</a>.</p>
+</div></div>
+</main>
+<footer></footer>
+
+<script>
+{
+const D={"total":20.9,"sexo":{"h":16.7,"m":24.8},"dist":{"h":[5.0,11.7,25.2,19.3,38.8],"m":[8.6,16.2,27.2,16.0,32.0],"t":[6.9,14.0,26.2,17.6,35.3]},"edad":{"h":[[15,10.0,1077],[20,16.8,868],[25,21.0,794],[30,21.9,882],[35,25.3,957],[40,27.2,1218],[45,23.2,1489],[50,19.7,1467],[55,19.7,1451],[60,13.1,1328],[65,5.9,1164],[70,3.9,863],[75,3.4,679],[80,3.8,818]],"m":[[15,26.0,961],[20,31.7,864],[25,32.0,793],[30,34.4,924],[35,38.1,1123],[40,37.4,1416],[45,32.7,1716],[50,30.0,1689],[55,25.1,1701],[60,18.2,1530],[65,7.8,1327],[70,8.7,1033],[75,7.8,853],[80,8.5,1261]]},"hijos":{"h":{"0-2":[34.8,578],"12-17":[22.1,1048],"3-5":[23.8,556],"6-11":[27.5,1138],"sin":[13.9,11735]},"m":{"0-2":[46.5,670],"12-17":[32.9,1357],"3-5":[42.0,639],"6-11":[40.1,1387],"sin":[20.2,13138]}},"padres":{"h":{"carga":674,"trabajo":421,"ocio":149,"dormir":473,"nopag":162,"tray":89,"agob":29.4,"n":773},"m":{"carga":675,"trabajo":322,"ocio":134,"dormir":488,"nopag":258,"tray":87,"agob":50.2,"n":761}},"sinhijos":{"h":{"carga":568,"trabajo":410,"ocio":236,"dormir":497,"nopag":63,"agob":22.0,"n":1057},"m":{"carga":573,"trabajo":357,"ocio":209,"dormir":508,"nopag":103,"agob":34.3,"n":866}},"carga":{"h":[["0-2",8.9,3112],["2-4",10.5,2549],["4-6",15.4,2112],["6-8",17.1,1640],["8-10",21.3,2123],["10-12",22.8,2087],["12+",33.6,1432]],"m":[["0-2",17.6,1889],["2-4",17.1,2522],["4-6",18.2,3295],["6-8",22.5,2839],["8-10",28.1,2521],["10-12",33.7,2402],["12+",48.0,1723]]},"niveles":[{"carga":511,"trabajo":199,"ocio":260,"dormir":513,"nivel":1},{"carga":466,"trabajo":180,"ocio":290,"dormir":527,"nivel":2},{"carga":427,"trabajo":150,"ocio":320,"dormir":534,"nivel":3},{"carga":372,"trabajo":126,"ocio":358,"dormir":548,"nivel":4},{"carga":306,"trabajo":74,"ocio":413,"dormir":564,"nivel":5}],"CANSAN":{"0":16.3,"1":51.9},"INSOMN":{"0":14.2,"1":32.3},"PROCRAS":{"0":8.5,"1":36.0},"estudios":[["Primaria o menos",10.3,5588],["ESO",16.8,7476],["Bachillerato",21.5,7522],["FP superior",25.2,3651],["Universidad",29.7,8009]],"ingresos":[["1",18.2,5717],["2",19.3,5913],["3",20.7,6237],["4",23.6,6507],["5",23.8,7029]],"horas":[["Menos de 30",25.6,2355],["30-39",28.9,3610],["40",25.5,7755],["41-50",38.4,1748],["Más de 50",48.6,648]],"concilia":[[1,17.0,3254],[2,20.6,6534],[3,34.9,4934],[4,57.2,1403],[5,66.7,398]],"relact":{"1":[28.6,16122],"2":[16.2,2585],"3":[21.3,2892],"4":[5.4,7021],"5":[19.1,833],"6":[14.6,2313],"7":[30.5,32],"8":[26.0,448]},"tele":{"1":37.6,"6":26.6},"tele_univ":{"1":39.9,"6":33.5},"jovenes":{"h":{"carga":334,"trabajo":81,"ocio":389,"dormir":571,"estudio":145,"agob":13.2},"m":{"carga":384,"trabajo":56,"ocio":320,"dormir":572,"estudio":187,"agob":28.9}},"estud_jov":{"h":12.4,"m":28.4},"franjas":{"h":{"pag":[2.5,2.9,4.0,6.2,10.2,14.7,22.3,29.1,45.3,53.4,65.0,69.6,71.9,72.7,72.1,72.2,71.1,70.0,64.2,60.7,43.6,38.9,39.7,42.2,43.8,44.9,41.1,36.4,28.2,25.3,20.1,18.3,14.5,11.7,8.7,9.4,7.4,7.7,6.5,5.2,4.5,4.3,3.8,3.5,3.4,3.5,3.6,3.5],"nopag":[0.0,0.2,0.3,0.5,1.5,2.6,6.3,7.3,10.3,9.1,10.2,9.1,11.0,12.7,12.8,14.2,13.5,13.8,12.6,10.3,6.5,6.4,7.4,8.6,12.7,18.1,20.7,24.0,29.2,33.8,37.3,38.6,37.4,34.6,23.7,16.7,8.5,5.4,2.1,1.2,0.4,0.4,0.0,0.0,0.1,0.0,0.1,0.1]},"m":{"pag":[0.9,1.2,1.4,2.1,3.5,4.3,8.5,15.2,26.4,37.6,51.7,59.7,64.9,66.2,66.8,67.5,66.7,65.9,61.1,55.9,43.8,39.1,33.4,30.8,30.3,26.5,20.7,19.2,15.6,12.9,12.4,11.5,8.2,7.3,5.0,4.4,3.6,3.5,3.1,2.1,2.2,1.9,1.3,1.3,1.3,1.3,1.3,1.3],"nopag":[1.0,0.7,0.8,1.0,2.9,6.0,13.8,20.1,22.3,18.5,16.7,20.1,17.9,18.7,19.1,19.5,19.0,20.3,19.3,18.4,12.9,12.3,17.5,19.5,24.7,30.7,37.5,41.7,44.5,53.1,52.0,52.6,45.0,46.0,31.6,22.4,13.6,9.1,4.2,1.5,1.3,0.9,0.3,0.3,0.4,0.3,0.3,0.3]}},"pareja":{"m":"dddddddddddddddhccaahhhhffffffyyyttttttttttttttttttttttttttttttttttttyycccaaaahhhhhhccccccffffffffffffdddddddddddddddddddddddddddddddddddddddddd","h":"ddddddddayttttttttttttttttttttttttttttttttttttttttttttttttttyffyhhccchayyppppyyhvvvvxxxxxxxxxxxxxxxyhaccvvvvvvvvvvdddddddddddddddddddddddddddddd"}};
+const C={d:['Dormir','#c9cfe6'],c:['Comer','#e98a00'],a:['Aseo','#9fd3dc'],t:['Trabajo','#d7263d'],e:['Estudios','#d4a900'],h:['Casa','#8e44ad'],p:['Compras','#e0559a'],f:['Niños','#b5541c'],s:['Vida social','#0f9b6c'],x:['Deporte','#6aa621'],v:['Pantallas','#1f6fd6'],o:['Ocio','#9a8a55'],y:['Trayectos','#6b717c']};
+const $=i=>document.getElementById(i);
+const hm=m=>{const h=Math.floor(m/60),r=m%60;return h?(r?`${h} h ${r} min`:`${h} h`):`${r} min`};
+const fmt=v=>v.toLocaleString('es-ES',{maximumFractionDigits:1});
+// hero strips
+const runs=s=>{const o=[];for(const ch of s){const l=o[o.length-1];if(l&&l[0]===ch)l[1]++;else o.push([ch,1])}return o};
+const strip=(id,s)=>{const W=$(id).clientWidth;$(id).innerHTML=runs(s).map(([c,n])=>`<div style="width:${n/144*100}%;background:${C[c][1]};color:${c==='d'||c==='a'?'#223':'#fff'}" title="${C[c][0]}: ${hm(n*10)}">${n/144*W>C[c][0].length*7+8?C[c][0]:''}</div>`).join('')};
+const strips=()=>{strip('bm',D.pareja.m);strip('bh',D.pareja.h)};strips();addEventListener('resize',strips);
+const used=[...new Set(D.pareja.m+D.pareja.h)];
+$('hlg').innerHTML=Object.keys(C).filter(k=>used.includes(k)).map(k=>`<span><i style="background:${C[k][1]}"></i>${C[k][0]}</span>`).join('');
+// distribution
+const DL=['Siempre','Frecuentemente','A veces','Casi nunca','Nunca'],DC=['#8f1426','#d7263d','#e7a3ab','#cfcfcf','#ededed'],DT=['#fff','#fff','#111','#111','#111'];
+$('dlg').innerHTML=DL.map((l,i)=>`<span><i style="background:${DC[i]}"></i>${l}</span>`).join('');
+$('dist').innerHTML=[['Mujeres','m'],['Hombres','h'],['Total','t']].map(([l,k])=>`<div class="r"><span>${l}</span><div class="stk">${D.dist[k].map((v,i)=>`<div style="width:${v}%;background:${DC[i]};color:${DT[i]}">${v>=7?Math.round(v)+'%':''}</div>`).join('')}</div></div>`).join('');
+// kids dot plot
+const KO=[['0-2','Menos de 3 años'],['3-5','De 3 a 5'],['6-11','De 6 a 11'],['12-17','De 12 a 17'],['sin','Sin hijos menores']];
+const X=v=>v/50*100;
+const dotrow=(lab,a,b)=>{const lo=Math.min(a,b),hi=Math.max(a,b);return`<div class="r"><span>${lab}</span><div class="trk"><div class="ln" style="left:${X(lo)}%;width:${X(hi)-X(lo)}%"></div><div class="dot" style="left:${X(b)}%;background:var(--men)"></div><div class="dot" style="left:${X(a)}%;background:var(--acc)"></div><span class="dl" style="${X(a)>78?`right:calc(${100-X(a)}% + 10px);background:#fff;padding:0 3px`:`left:calc(${X(a)}% + 10px)`};color:var(--acc)">${fmt(a)}%</span><span class="dl" style="right:calc(${100-X(b)}% + 10px);color:#666">${fmt(b)}%</span></div></div>`};
+$('kids').innerHTML=KO.map(([k,l])=>dotrow(l,D.hijos.m[k][0],D.hijos.h[k][0])).join('');
+const axis=id=>{$(id).innerHTML=`<span></span><div>${[0,10,20,30,40,50].map(v=>`<span>${v}%</span>`).join('')}</div>`};
+axis('kax');
+// parents stacked
+const P=D.padres,mx=Math.max(P.m.trabajo+P.m.nopag+P.m.tray,P.h.trabajo+P.h.nopag+P.h.tray);
+$('par').innerHTML=[['Madres','m'],['Padres','h']].map(([l,k])=>{const p=P[k];return`<div class="r"><span>${l}<br><b style="font:700 20px var(--sf);color:${k==='m'?'var(--acc)':'var(--ink)'}">${Math.round(p.agob)}%</b> <small style="color:var(--mute)">agobiados</small></span><div class="stk" style="height:44px">${[['trabajo','#d7263d'],['nopag','#8e44ad'],['tray','#6b717c']].map(([c,col])=>`<div style="width:${p[c]/mx*100}%;background:${col};line-height:44px">${p[c]/mx>.12?hm(p[c]):''}</div>`).join('')}</div></div>`}).join('');
+// cost dot plot
+const CO=[['CANSAN','Cansancio o poca energía'],['INSOMN','Insomnio o problemas para dormir'],['PROCRAS','Dejar tareas para más tarde']];
+$('cost').innerHTML=CO.map(([k,l])=>dotrow(l,D[k][1],D[k][0])).join('');axis('cax');
+// hbars
+const hbars=(id,rows,max)=>{$(id).innerHTML=rows.map(([l,v])=>`<div class="r" style="grid-template-columns:minmax(80px,120px) minmax(0,1fr)"><span>${l}</span><div class="hr"><div class="hb" style="width:${v/max*80}%;background:${v>=45?'var(--acc)':'var(--ink)'}"></div><span class="hv">${fmt(v)}%</span></div></div>`).join('')};
+const CL={1:'Muy buena',2:'Buena',3:'Aceptable',4:'Mala',5:'Muy mala'};
+hbars('conc',D.concilia.map(([k,v])=>[CL[k],v]),70);
+hbars('hrs',D.horas.map(([k,v])=>[k==='40'?'40 horas':k,v]),70);
+// line chart helper
+const NS='http://www.w3.org/2000/svg';
+function lines(svg,series,o){
+ const W=svg.clientWidth,H=+svg.getAttribute('height'),m={l:34,r:o.rlab?70:14,t:12,b:26};
+ const xs=v=>m.l+(v-o.x0)/(o.x1-o.x0)*(W-m.l-m.r),ys=v=>H-m.b-v/o.y1*(H-m.t-m.b);
+ let g='';
+ for(let v=0;v<=o.y1;v+=o.ys)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${ys(v)}" y2="${ys(v)}" stroke="${v?'#eee':'#999'}"/><text x="${m.l-6}" y="${ys(v)+4}" text-anchor="end">${v}%</text>`;
+ o.xt.forEach(([v,l])=>g+=`<text x="${xs(v)}" y="${H-6}" text-anchor="middle">${l}</text>`);
+ series.forEach(s=>{g+=`<path d="${s.pts.map((p,i)=>(i?'L':'M')+xs(p[0]).toFixed(1)+','+ys(p[1]).toFixed(1)).join('')}" fill="none" stroke="${s.c}" stroke-width="2.6" stroke-linejoin="round"/>`;
+  if(o.rlab){const p=s.pts[s.pts.length-1];g+=`<text class="lab" x="${xs(p[0])+6}" y="${ys(p[1])+4+(s.dy||0)}" style="fill:${s.c}">${s.l}</text>`}
+  (s.ann||[]).forEach(([x,y,t,a,dy])=>g+=`<circle cx="${xs(x)}" cy="${ys(y)}" r="3.5" fill="${s.c}"/><text x="${xs(x)+(a==='start'?6:0)}" y="${ys(y)+(dy||-9)}" text-anchor="${a||'middle'}" style="fill:${s.c};font-weight:600">${t}</text>`)});
+ svg.innerHTML=g;
+}
+const draw=()=>{
+ const ag=k=>D.edad[k].map(([e,v])=>[e+2.5,v]);
+ lines($('age'),[{pts:ag('m'),c:'#d7263d',l:'Mujeres',ann:[[37.5,38.1,'38%'],[17.5,26,'26%','end']]},{pts:ag('h'),c:'#8a8a8a',l:'Hombres',ann:[[17.5,10,'10%','start',22],[42.5,27.2,'27%']],dy:6}],{x0:15,x1:85,y1:40,ys:10,rlab:1,xt:[[17.5,'15-19'],[27.5,'25'],[37.5,'35'],[47.5,'45'],[57.5,'55'],[67.5,'65'],[82.5,'80+']]});
+ const LB=['0-2','2-4','4-6','6-8','8-10','10-12','12+'];
+ const ld=k=>D.carga[k].map(([b,v],i)=>[i,v]);
+ lines($('load'),[{pts:ld('m'),c:'#d7263d',l:'Mujeres',ann:[[6,48,'48%','end']]},{pts:ld('h'),c:'#8a8a8a',l:'Hombres',ann:[[6,33.6,'34%','end']]}],{x0:0,x1:6,y1:50,ys:10,rlab:1,xt:LB.map((l,i)=>[i,l])});
+ const ft=k=>s=>D.franjas[s][k].map((v,i)=>[i/2+4,v]);
+ const xt=[[4,'4:00'],[8,'8:00'],[12,'12:00'],[16,'16:00'],[20,'20:00'],[24,'0:00'],[28,'4:00']];
+ lines($('fp'),[{pts:ft('pag')('h'),c:'#8a8a8a'},{pts:ft('pag')('m'),c:'#d7263d'}],{x0:4,x1:28,y1:80,ys:20,xt});
+ const n19=D.franjas.m.nopag[30],h19=D.franjas.h.nopag[30];
+ lines($('fn'),[{pts:ft('nopag')('h'),c:'#8a8a8a',ann:[[19.25,h19,Math.round(h19)+'%','start',18]]},{pts:ft('nopag')('m'),c:'#d7263d',ann:[[19.25,n19,Math.round(n19)+'% a las 19:00','end']]}],{x0:4,x1:28,y1:80,ys:20,xt});
+};
+const ro=new ResizeObserver(draw);document.querySelectorAll('svg').forEach(s=>ro.observe(s));
+}
+</script>
+</body>
+</html>
