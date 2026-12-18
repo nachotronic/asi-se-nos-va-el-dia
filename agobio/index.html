@@ -50,8 +50,13 @@ svg .lab{font-weight:700;font-size:13.5px}
 .dial .say{font:italic 600 clamp(17px,2vw,21px)/1.2 var(--sf)}
 .big{font:700 52px/1 var(--sf);fill:var(--ink)}
 .mid{font:600 19px var(--ss);fill:var(--mute)}
-.seg{opacity:0;transition:opacity .35s}
-.dials.go .seg{opacity:1}
+.seg{opacity:0;transition:opacity .25s}.seg.on{opacity:1}
+.dial .now{font:600 14px var(--ss);margin:2px 0 0;min-height:1.4em}
+.play{display:flex;align-items:center;gap:12px;margin:8px 0 4px;font:14px var(--ss)}
+.play button{font:600 14px var(--ss);color:var(--bg);background:var(--ink);border:0;border-radius:22px;min-height:44px;padding:0 18px;cursor:pointer}
+.play b{font:600 26px/1 var(--sf);font-variant-numeric:tabular-nums;min-width:3.2ch}
+.play input{flex:1;accent-color:var(--acc);min-height:44px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:22px 0 0}
 .tot div{border-top:2px solid var(--ink);padding-top:6px;font:13.5px/1.35 var(--ss);color:var(--mute)}
 .tot b{display:block;font:700 26px/1.1 var(--sf);color:var(--ink)}
@@ -96,6 +101,15 @@ svg .lab{font-weight:700;font-size:13.5px}
 .method{font:13.5px/1.55 var(--ss);color:var(--ink);border-top:2px solid var(--ink);padding-top:12px;margin:40px auto 0}
 .method h2{font:700 17px var(--ss);margin:0 0 8px}
 .method p{margin:0 0 10px}
+.you{background:var(--soft);padding:clamp(16px,3vw,32px);border-top:3px solid var(--acc)}
+.sent{font:400 clamp(20px,2.6vw,28px)/1.6 var(--sf);margin:0 0 18px}
+.sent select{font:600 1em var(--sf);color:var(--acc);background:transparent;border:0;border-bottom:2px solid var(--acc);border-radius:0;min-height:44px;padding:0 2px;cursor:pointer;max-width:100%}
+.yres{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px 36px;align-items:center}
+.ynum{font:700 clamp(56px,9vw,96px)/1 var(--sf);color:var(--acc)}
+.ytxt{font:17px/1.45 var(--sf);margin:6px 0 14px}
+.ycmp{font:14px/1.45 var(--ss);color:var(--mute)}
+.ycmp b{color:var(--ink)}
+@media(max-width:700px){.yres{grid-template-columns:minmax(0,1fr)}}
 footer{height:70px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:600px){.story p{font-size:18px}.r,.ax{grid-template-columns:minmax(80px,110px) minmax(0,1fr);gap:8px}.r{font-size:13px}.ppl{gap:1px}}
@@ -115,11 +129,12 @@ footer{height:70px}
 <div class="w">
  <figure class="wide">
   <p class="ch">Un día laborable en un mismo hogar</p>
-  <p class="cs">Diarios reales de una pareja con hijos de la encuesta del INE. Cada reloj recorre las 24 horas del día de cada uno, con la medianoche arriba.</p>
+  <p class="cs">Diarios reales de una pareja con hijos de la encuesta del INE. Cada reloj recorre las 24 horas del día de cada uno, con la medianoche arriba; los bloques que sobresalen son tiempo de ocio. Arrastra la barra para moverte por el día.</p>
   <div class="lg" id="hlg"></div>
+  <div class="play"><button id="pl" type="button">Pausa</button><b id="clk">4:00</b><input id="tm" type="range" min="0" max="144" step="0.25" value="0" aria-label="Hora del día"></div>
   <div class="dials" id="dials">
-   <div class="dial"><svg id="dm" viewBox="0 0 400 400" role="img" aria-label="Reloj de 24 horas del día de ella"></svg><p class="who">Ella, 45 años</p><p class="what">Operaria, media jornada</p><p class="say" style="color:var(--acc)">«Siempre» me falta tiempo</p></div>
-   <div class="dial"><svg id="dh" viewBox="0 0 400 400" role="img" aria-label="Reloj de 24 horas del día de él"></svg><p class="who">Él, 48 años</p><p class="what">Operario, jornada completa</p><p class="say">«Nunca» me falta tiempo</p></div>
+   <div class="dial"><svg id="dm" viewBox="0 0 400 400" role="img" aria-label="Reloj de 24 horas del día de ella"></svg><p class="who">Ella, 45 años</p><p class="what">Operaria, media jornada</p><p class="now" id="nm"></p><p class="say" style="color:var(--acc)">«Siempre» me falta tiempo</p></div>
+   <div class="dial"><svg id="dh" viewBox="0 0 400 400" role="img" aria-label="Reloj de 24 horas del día de él"></svg><p class="who">Él, 48 años</p><p class="what">Operario, jornada completa</p><p class="now" id="nh"></p><p class="say">«Nunca» me falta tiempo</p></div>
   </div>
   <div class="tot">
    <div class="a"><b>11 h 40 min</b>de obligaciones para ella: trabajo, casa, niños y trayectos</div>
@@ -151,9 +166,21 @@ footer{height:70px}
 </figure></div>
 
 <div class="w"><div class="col story">
+ <p>¿Y la gente como tú? Elige un perfil y mira cuántas personas parecidas se sienten así.</p>
+</div></div>
+<div class="w"><figure class="wide you" id="youf">
+ <p class="sent">Soy <select id="ys" aria-label="Sexo"><option value="m">una mujer</option><option value="h">un hombre</option></select> de <select id="ya" aria-label="Edad"><option value="15">15 a 24</option><option value="25">25 a 34</option><option value="35" selected>35 a 44</option><option value="45">45 a 54</option><option value="55">55 a 64</option><option value="65">65 o más</option></select> años, <select id="yk" aria-label="Hijos"><option value="n">sin hijos menores en casa</option><option value="p" selected>con un hijo de menos de 6 años</option><option value="g">con hijos de 6 a 17 años</option></select> y <select id="yt" aria-label="Trabajo"><option value="t">trabajo</option><option value="n">no trabajo</option></select>.</p>
+ <div class="yres">
+  <div><div class="ynum" id="yn"></div><p class="ytxt" id="yx"></p><p class="ycmp" id="yc"></p></div>
+  <div class="ppl" id="yp" aria-hidden="true"></div>
+ </div>
+ <figcaption>Porcentaje que se siente estresado por falta de tiempo siempre (rojo oscuro) o con frecuencia (rojo). Los hijos cuentan solo si viven en casa y la persona es la de referencia del hogar o su pareja. Con menos de 40 respuestas no se da la cifra.</figcaption>
+</figure></div>
+
+<div class="w"><div class="col story">
  <h2>La brecha empieza antes de los hijos</h2>
  <p>El agobio sigue la curva de la vida activa. Sube desde la adolescencia, toca techo entre los 35 y los 44 años y se desploma con la jubilación: a partir de los 65, menos de una de cada diez personas lo siente.</p>
- <p>Lo llamativo es dónde empieza la distancia entre ellas y ellos. Entre los 15 y los 19 años, cuando casi nadie tiene hijos ni hipoteca, el 26% de las chicas ya se siente agobiado por falta de tiempo. Entre los chicos, el 10%. Entre los menores de 25 años, ellas dedican de media tres cuartos de hora más que ellos a estudiar y una hora menos al ocio.</p>
+ <p>Lo llamativo es dónde empieza la distancia entre ellas y ellos. Entre los 15 y los 19 años, cuando casi nadie tiene hijos ni hipoteca, el 26% de las chicas ya se siente agobiado por falta de tiempo. Entre los chicos, el 10%. Entre los menores de 25 años, ellas dedican de media 40 minutos más que ellos a estudiar y una hora menos al ocio.</p>
 </div></div>
 
 <div class="w"><figure class="col anim" id="agef">
@@ -218,7 +245,7 @@ footer{height:70px}
 
 <div class="w"><div class="col story">
  <h2>Ni con la misma carga</h2>
- <p>Si se compara a hombres y mujeres que han tenido un día igual de cargado, la brecha no desaparece. Entre quienes acumularon más de 12 horas de obligaciones, se siente agobiado el 48% de las mujeres y el 34% de los hombres. Entre quienes apenas tuvieron dos horas, el 18% de ellas y el 9% de ellos. Entre los trabajadores sin hijos y menores de 45 años, el 34% frente al 22%.</p>
+ <p>Si se compara a hombres y mujeres que han tenido un día igual de cargado, la brecha no desaparece. Entre quienes acumularon más de 12 horas de obligaciones, se siente agobiado el 48% de las mujeres y el 34% de los hombres. Entre quienes apenas tuvieron dos horas, el 15% de ellas y el 9% de ellos. Entre los trabajadores sin hijos y menores de 45 años, el 34% frente al 22%.</p>
 </div></div>
 
 <div class="w"><figure class="col anim" id="loadf">
@@ -237,7 +264,7 @@ footer{height:70px}
  <p>La misma brecha aparece en otras encuestas. En la <a href="https://www.barcelona.cat/infobarcelona/ca/tema/feminismes-dona/la-pobresa-de-temps-es-femenina_1534719.html">Òmnibus municipal de Barcelona</a> de diciembre de 2024, el 59,6% de las mujeres decía sentir angustia por falta de tiempo, frente al 49,6% de los hombres.</p>
 
  <h2>Lo que cuesta</h2>
- <p>Quienes dicen vivir siempre agobiados tienen, en su diario, 51 minutos menos de sueño y más de dos horas y media menos de ocio que quienes nunca lo están. Parte de esa diferencia es la edad, porque entre los que nunca se agobian hay muchos jubilados. Pero el agobio viene acompañado: el 52% de los agobiados dice sentirse cansado o sin energía con frecuencia, frente al 16% del resto. El 32% duerme mal a menudo, frente al 14%.</p>
+ <p>Quienes dicen vivir siempre agobiados tienen, en su diario, 54 minutos menos de sueño y casi tres horas menos de ocio que quienes nunca lo están. Parte de esa diferencia es la edad, porque entre los que nunca se agobian hay muchos jubilados. Pero el agobio viene acompañado: el 52% de los agobiados dice sentirse cansado o sin energía con frecuencia, frente al 16% del resto. El 32% duerme mal a menudo, frente al 14%.</p>
 </div></div>
 
 <div class="w"><figure class="col">
@@ -271,7 +298,7 @@ footer{height:70px}
 
 <div class="w"><div class="col method">
  <h2>Cómo lo hemos hecho</h2>
- <p>Los datos son los microdatos de la Encuesta de Empleo del Tiempo 2024-2025 del INE: 32.246 personas de 15 años o más que respondieron a la pregunta «¿Con qué frecuencia se siente estresado/a por falta de horas para hacer todo lo que tiene que hacer?». Se considera agobiado a quien responde «siempre» o «frecuentemente». Todos los porcentajes y medias están ponderados con el factor de elevación de cada persona. Las horas de obligaciones salen del diario de un solo día de cada persona, en intervalos de diez minutos, y suman la actividad principal de trabajo pagado, estudios, tareas del hogar, compras, cuidados y trayectos. Los hijos se cuentan para la persona de referencia del hogar y su pareja, y solo si viven en el hogar.</p>
+ <p>Los datos son los microdatos de la Encuesta de Empleo del Tiempo 2024-2025 del INE: 32.246 personas de 15 años o más que respondieron a la pregunta «¿Con qué frecuencia se siente estresado/a por falta de horas para hacer todo lo que tiene que hacer?». Se considera agobiado a quien responde «siempre» o «frecuentemente». Todos los porcentajes y medias están ponderados con el factor de elevación de cada persona; en las cifras que salen del diario de todos los días de la semana, además, se da a los días de lunes a jueves el peso de cuatro séptimos y a viernes, sábado y domingo uno cada uno. Las horas de obligaciones salen del diario de un solo día de cada persona, en intervalos de diez minutos, y suman la actividad principal de trabajo pagado, estudios, tareas del hogar, compras, cuidados y trayectos. Los hijos se cuentan para la persona de referencia del hogar y su pareja, y solo si viven en el hogar.</p>
  <p>La comparación con 2002-2003 usa la pregunta «¿Piensa que tiene poco tiempo para lo que tiene que hacer?» (sí o no) de 43.791 personas de 15 años o más de aquella edición, ponderadas igual. Como las preguntas son distintas, solo se comparan la forma por edad y la razón entre mujeres y hombres, no los porcentajes. La encuesta de 2009-2010 solo permitía marcar el día del diario como inusual por agobiante, una pregunta que no es comparable.</p>
  <p>La pareja del principio es un hogar real de la encuesta, anonimizado por el INE; se han omitido la comunidad y cualquier otro dato que pudiera identificarla. Que la pregunta mida una percepción explica parte de las diferencias: la encuesta no permite saber si ellas se agobian más o lo reconocen más. Los cruces muestran asociaciones, no causas. Las citas de Liana Sayer y de Hamermesh y Lee están traducidas del inglés.</p>
 </div></div>
@@ -280,7 +307,7 @@ footer{height:70px}
 
 <script>
 {
-const D={"total":20.9,"sexo":{"h":16.7,"m":24.8},"dist":{"h":[5.0,11.7,25.2,19.3,38.8],"m":[8.6,16.2,27.2,16.0,32.0],"t":[6.9,14.0,26.2,17.6,35.3]},"edad":{"h":[[15,10.0,1077],[20,16.8,868],[25,21.0,794],[30,21.9,882],[35,25.3,957],[40,27.2,1218],[45,23.2,1489],[50,19.7,1467],[55,19.7,1451],[60,13.1,1328],[65,5.9,1164],[70,3.9,863],[75,3.4,679],[80,3.8,818]],"m":[[15,26.0,961],[20,31.7,864],[25,32.0,793],[30,34.4,924],[35,38.1,1123],[40,37.4,1416],[45,32.7,1716],[50,30.0,1689],[55,25.1,1701],[60,18.2,1530],[65,7.8,1327],[70,8.7,1033],[75,7.8,853],[80,8.5,1261]]},"hijos":{"h":{"0-2":[34.8,578],"12-17":[22.1,1048],"3-5":[23.8,556],"6-11":[27.5,1138],"sin":[13.9,11735]},"m":{"0-2":[46.5,670],"12-17":[32.9,1357],"3-5":[42.0,639],"6-11":[40.1,1387],"sin":[20.2,13138]}},"padres":{"h":{"carga":674,"trabajo":421,"ocio":149,"dormir":473,"nopag":162,"tray":89,"agob":29.4,"n":773},"m":{"carga":675,"trabajo":322,"ocio":134,"dormir":488,"nopag":258,"tray":87,"agob":50.2,"n":761}},"sinhijos":{"h":{"carga":568,"trabajo":410,"ocio":236,"dormir":497,"nopag":63,"agob":22.0,"n":1057},"m":{"carga":573,"trabajo":357,"ocio":209,"dormir":508,"nopag":103,"agob":34.3,"n":866}},"carga":{"h":[["0-2",8.9,3112],["2-4",10.5,2549],["4-6",15.4,2112],["6-8",17.1,1640],["8-10",21.3,2123],["10-12",22.8,2087],["12+",33.6,1432]],"m":[["0-2",17.6,1889],["2-4",17.1,2522],["4-6",18.2,3295],["6-8",22.5,2839],["8-10",28.1,2521],["10-12",33.7,2402],["12+",48.0,1723]]},"niveles":[{"carga":511,"trabajo":199,"ocio":260,"dormir":513,"nivel":1},{"carga":466,"trabajo":180,"ocio":290,"dormir":527,"nivel":2},{"carga":427,"trabajo":150,"ocio":320,"dormir":534,"nivel":3},{"carga":372,"trabajo":126,"ocio":358,"dormir":548,"nivel":4},{"carga":306,"trabajo":74,"ocio":413,"dormir":564,"nivel":5}],"CANSAN":{"0":16.3,"1":51.9},"INSOMN":{"0":14.2,"1":32.3},"PROCRAS":{"0":8.5,"1":36.0},"estudios":[["Primaria o menos",10.3,5588],["ESO",16.8,7476],["Bachillerato",21.5,7522],["FP superior",25.2,3651],["Universidad",29.7,8009]],"ingresos":[["1",18.2,5717],["2",19.3,5913],["3",20.7,6237],["4",23.6,6507],["5",23.8,7029]],"horas":[["Menos de 30",25.6,2355],["30-39",28.9,3610],["40",25.5,7755],["41-50",38.4,1748],["Más de 50",48.6,648]],"concilia":[[1,17.0,3254],[2,20.6,6534],[3,34.9,4934],[4,57.2,1403],[5,66.7,398]],"relact":{"1":[28.6,16122],"2":[16.2,2585],"3":[21.3,2892],"4":[5.4,7021],"5":[19.1,833],"6":[14.6,2313],"7":[30.5,32],"8":[26.0,448]},"tele":{"1":37.6,"6":26.6},"tele_univ":{"1":39.9,"6":33.5},"jovenes":{"h":{"carga":334,"trabajo":81,"ocio":389,"dormir":571,"estudio":145,"agob":13.2},"m":{"carga":384,"trabajo":56,"ocio":320,"dormir":572,"estudio":187,"agob":28.9}},"estud_jov":{"h":12.4,"m":28.4},"franjas":{"h":{"pag":[2.5,2.9,4.0,6.2,10.2,14.7,22.3,29.1,45.3,53.4,65.0,69.6,71.9,72.7,72.1,72.2,71.1,70.0,64.2,60.7,43.6,38.9,39.7,42.2,43.8,44.9,41.1,36.4,28.2,25.3,20.1,18.3,14.5,11.7,8.7,9.4,7.4,7.7,6.5,5.2,4.5,4.3,3.8,3.5,3.4,3.5,3.6,3.5],"nopag":[0.0,0.2,0.3,0.5,1.5,2.6,6.3,7.3,10.3,9.1,10.2,9.1,11.0,12.7,12.8,14.2,13.5,13.8,12.6,10.3,6.5,6.4,7.4,8.6,12.7,18.1,20.7,24.0,29.2,33.8,37.3,38.6,37.4,34.6,23.7,16.7,8.5,5.4,2.1,1.2,0.4,0.4,0.0,0.0,0.1,0.0,0.1,0.1]},"m":{"pag":[0.9,1.2,1.4,2.1,3.5,4.3,8.5,15.2,26.4,37.6,51.7,59.7,64.9,66.2,66.8,67.5,66.7,65.9,61.1,55.9,43.8,39.1,33.4,30.8,30.3,26.5,20.7,19.2,15.6,12.9,12.4,11.5,8.2,7.3,5.0,4.4,3.6,3.5,3.1,2.1,2.2,1.9,1.3,1.3,1.3,1.3,1.3,1.3],"nopag":[1.0,0.7,0.8,1.0,2.9,6.0,13.8,20.1,22.3,18.5,16.7,20.1,17.9,18.7,19.1,19.5,19.0,20.3,19.3,18.4,12.9,12.3,17.5,19.5,24.7,30.7,37.5,41.7,44.5,53.1,52.0,52.6,45.0,46.0,31.6,22.4,13.6,9.1,4.2,1.5,1.3,0.9,0.3,0.3,0.4,0.3,0.3,0.3]}},"pareja":{"m":"dddddddddddddddhccaahhhhffffffyyyttttttttttttttttttttttttttttttttttttyycccaaaahhhhhhccccccffffffffffffdddddddddddddddddddddddddddddddddddddddddd","h":"ddddddddayttttttttttttttttttttttttttttttttttttttttttttttttttyffyhhccchayyppppyyhvvvvxxxxxxxxxxxxxxxyhaccvvvvvvvvvvdddddddddddddddddddddddddddddd"},"hist":{"2002":[["15-24",32.5,25.3,1.29],["25-34",43.6,33.2,1.31],["35-44",47.5,38.1,1.25],["45-54",38.6,30.5,1.27],["55-64",24.0,20.4,1.18],["65+",9.5,5.7,1.68],["Total",32.3,26.3,1.23]],"2024":[["15-24",28.9,13.2,2.19],["25-34",33.3,21.5,1.55],["35-44",37.7,26.3,1.43],["45-54",31.4,21.5,1.46],["55-64",21.9,16.7,1.31],["65+",8.2,4.4,1.84],["Total",24.8,16.7,1.48]]}};
+const D={"total":20.9,"sexo":{"h":16.7,"m":24.8},"dist":{"h":[5.0,11.7,25.2,19.3,38.8],"m":[8.6,16.2,27.2,16.0,32.0],"t":[6.9,14.0,26.2,17.6,35.3]},"edad":{"h":[[15,10.0,1077],[20,16.8,868],[25,21.0,794],[30,21.9,882],[35,25.3,957],[40,27.2,1218],[45,23.2,1489],[50,19.7,1467],[55,19.7,1451],[60,13.1,1328],[65,5.9,1164],[70,3.9,863],[75,3.4,679],[80,3.8,818]],"m":[[15,26.0,961],[20,31.7,864],[25,32.0,793],[30,34.4,924],[35,38.1,1123],[40,37.4,1416],[45,32.7,1716],[50,30.0,1689],[55,25.1,1701],[60,18.2,1530],[65,7.8,1327],[70,8.7,1033],[75,7.8,853],[80,8.5,1261]]},"hijos":{"h":{"0-2":[34.8,578],"12-17":[22.1,1048],"3-5":[23.8,556],"6-11":[27.5,1138],"sin":[13.9,11735]},"m":{"0-2":[46.5,670],"12-17":[32.9,1357],"3-5":[42.0,639],"6-11":[40.1,1387],"sin":[20.2,13138]}},"padres":{"h":{"carga":674,"trabajo":421,"ocio":149,"dormir":473,"nopag":162,"tray":89,"agob":29.4,"n":773},"m":{"carga":675,"trabajo":322,"ocio":134,"dormir":488,"nopag":258,"tray":87,"agob":50.2,"n":761}},"sinhijos":{"h":{"carga":568,"trabajo":410,"ocio":236,"dormir":497,"nopag":63,"agob":22.0,"n":1057},"m":{"carga":573,"trabajo":357,"ocio":209,"dormir":508,"nopag":103,"agob":34.3,"n":866}},"carga":{"h":[["0-2",8.8,3112],["2-4",9.2,2549],["4-6",13.0,2112],["6-8",14.6,1640],["8-10",18.6,2123],["10-12",22.9,2087],["12+",33.7,1432]],"m":[["0-2",15.2,1889],["2-4",15.3,2522],["4-6",16.5,3295],["6-8",20.6,2839],["8-10",26.6,2521],["10-12",31.8,2402],["12+",47.9,1723]]},"niveles":[{"carga":511,"trabajo":199,"ocio":260,"dormir":513,"nivel":1},{"carga":466,"trabajo":180,"ocio":290,"dormir":527,"nivel":2},{"carga":427,"trabajo":150,"ocio":320,"dormir":534,"nivel":3},{"carga":372,"trabajo":126,"ocio":358,"dormir":548,"nivel":4},{"carga":306,"trabajo":74,"ocio":413,"dormir":564,"nivel":5}],"CANSAN":{"0":16.3,"1":51.9},"INSOMN":{"0":14.2,"1":32.3},"PROCRAS":{"0":8.5,"1":36.0},"estudios":[["Primaria o menos",10.3,5588],["ESO",16.8,7476],["Bachillerato",21.5,7522],["FP superior",25.2,3651],["Universidad",29.7,8009]],"ingresos":[["1",18.2,5717],["2",19.3,5913],["3",20.7,6237],["4",23.6,6507],["5",23.8,7029]],"horas":[["Menos de 30",25.6,2355],["30-39",28.9,3610],["40",25.5,7755],["41-50",38.4,1748],["Más de 50",48.6,648]],"concilia":[[1,17.0,3254],[2,20.6,6534],[3,34.9,4934],[4,57.2,1403],[5,66.7,398]],"relact":{"1":[28.6,16122],"2":[16.2,2585],"3":[21.3,2892],"4":[5.4,7021],"5":[19.1,833],"6":[14.6,2313],"7":[30.5,32],"8":[26.0,448]},"tele":{"1":37.6,"6":26.6},"tele_univ":{"1":39.9,"6":33.5},"jovenes":{"h":{"carga":334,"trabajo":81,"ocio":389,"dormir":571,"estudio":145,"agob":13.2},"m":{"carga":384,"trabajo":56,"ocio":320,"dormir":572,"estudio":187,"agob":28.9}},"estud_jov":{"h":12.4,"m":28.4},"franjas":{"h":{"pag":[2.5,2.9,4.0,6.2,10.2,14.7,22.3,29.1,45.3,53.4,65.0,69.6,71.9,72.7,72.1,72.2,71.1,70.0,64.2,60.7,43.6,38.9,39.7,42.2,43.8,44.9,41.1,36.4,28.2,25.3,20.1,18.3,14.5,11.7,8.7,9.4,7.4,7.7,6.5,5.2,4.5,4.3,3.8,3.5,3.4,3.5,3.6,3.5],"nopag":[0.0,0.2,0.3,0.5,1.5,2.6,6.3,7.3,10.3,9.1,10.2,9.1,11.0,12.7,12.8,14.2,13.5,13.8,12.6,10.3,6.5,6.4,7.4,8.6,12.7,18.1,20.7,24.0,29.2,33.8,37.3,38.6,37.4,34.6,23.7,16.7,8.5,5.4,2.1,1.2,0.4,0.4,0.0,0.0,0.1,0.0,0.1,0.1]},"m":{"pag":[0.9,1.2,1.4,2.1,3.5,4.3,8.5,15.2,26.4,37.6,51.7,59.7,64.9,66.2,66.8,67.5,66.7,65.9,61.1,55.9,43.8,39.1,33.4,30.8,30.3,26.5,20.7,19.2,15.6,12.9,12.4,11.5,8.2,7.3,5.0,4.4,3.6,3.5,3.1,2.1,2.2,1.9,1.3,1.3,1.3,1.3,1.3,1.3],"nopag":[1.0,0.7,0.8,1.0,2.9,6.0,13.8,20.1,22.3,18.5,16.7,20.1,17.9,18.7,19.1,19.5,19.0,20.3,19.3,18.4,12.9,12.3,17.5,19.5,24.7,30.7,37.5,41.7,44.5,53.1,52.0,52.6,45.0,46.0,31.6,22.4,13.6,9.1,4.2,1.5,1.3,0.9,0.3,0.3,0.4,0.3,0.3,0.3]}},"pareja":{"m":"dddddddddddddddhccaahhhhffffffyyyttttttttttttttttttttttttttttttttttttyycccaaaahhhhhhccccccffffffffffffdddddddddddddddddddddddddddddddddddddddddd","h":"ddddddddayttttttttttttttttttttttttttttttttttttttttttttttttttyffyhhccchayyppppyyhvvvvxxxxxxxxxxxxxxxyhaccvvvvvvvvvvdddddddddddddddddddddddddddddd"},"hist":{"2002":[["15-24",32.5,25.3,1.29],["25-34",43.6,33.2,1.31],["35-44",47.5,38.1,1.25],["45-54",38.6,30.5,1.27],["55-64",24.0,20.4,1.18],["65+",9.5,5.7,1.68],["Total",32.3,26.3,1.23]],"2024":[["15-24",28.9,13.2,2.19],["25-34",33.3,21.5,1.55],["35-44",37.7,26.3,1.43],["45-54",31.4,21.5,1.46],["55-64",21.9,16.7,1.31],["65+",8.2,4.4,1.84],["Total",24.8,16.7,1.48]]},"cube":{"h15nn":[12.1,1477,3.1],"h15nt":[16.5,460,4.4],"h15pn":[0.0,2,0.0],"h15pt":[15.6,6,0.0],"h25gn":[0.0,6,0.0],"h25gt":[18.9,25,6.4],"h25nn":[19.4,357,6.3],"h25nt":[21.2,1075,5.0],"h25pn":[0.0,20,0.0],"h25pt":[31.3,193,7.9],"h35gn":[17.3,47,8.3],"h35gt":[31.1,469,10.7],"h35nn":[9.6,184,2.0],"h35nt":[23.3,787,6.8],"h35pn":[28.4,81,9.2],"h35pt":[33.1,607,10.9],"h45gn":[13.4,137,4.3],"h45gt":[24.8,1166,7.2],"h45nn":[13.6,294,4.8],"h45nt":[21.5,1153,7.8],"h45pn":[16.9,32,8.5],"h45pt":[20.2,174,7.2],"h55gn":[12.1,58,2.4],"h55gt":[26.4,254,6.3],"h55nn":[7.8,834,2.9],"h55nt":[19.7,1616,5.8],"h55pn":[61.8,5,61.8],"h55pt":[43.9,12,0.0],"h65gn":[17.1,17,4.4],"h65gt":[16.2,7,0.0],"h65nn":[3.7,3331,1.2],"h65nt":[16.4,167,7.4],"h65pn":[0.0,2,0.0],"m15nn":[28.0,1467,8.0],"m15nt":[33.0,331,12.7],"m15pn":[11.9,19,8.3],"m15pt":[38.0,8,0.0],"m25gn":[10.7,43,3.2],"m25gt":[29.3,62,18.7],"m25nn":[26.2,323,8.1],"m25nt":[33.9,895,9.4],"m25pn":[23.2,163,4.9],"m25pt":[52.9,231,18.6],"m35gn":[24.5,207,11.0],"m35gt":[41.3,704,15.3],"m35nn":[18.4,176,8.1],"m35nt":[33.2,654,9.8],"m35pn":[30.8,196,13.6],"m35pt":[52.3,602,22.4],"m45gn":[33.2,365,11.7],"m45gt":[39.5,1217,12.5],"m45nn":[17.1,479,5.9],"m45nt":[27.5,1256,9.1],"m45pn":[38.4,27,27.6],"m45pt":[51.3,61,18.8],"m55gn":[24.0,49,5.0],"m55gt":[33.4,96,11.7],"m55nn":[15.4,1401,4.4],"m55nt":[26.7,1684,10.1],"m55pn":[0.0,1,0.0],"m65gn":[0.0,1,0.0],"m65nn":[8.0,4322,3.2],"m65nt":[13.3,150,4.1],"m65pn":[0.0,1,0.0]}};
 const C={d:['Dormir','#c9cfe6'],c:['Comer','#e98a00'],a:['Aseo','#9fd3dc'],t:['Trabajo','#d7263d'],e:['Estudios','#d4a900'],h:['Casa','#8e44ad'],p:['Compras','#e0559a'],f:['Niños','#b5541c'],s:['Vida social','#0f9b6c'],x:['Deporte','#6aa621'],v:['Pantallas','#1f6fd6'],o:['Ocio','#9a8a55'],y:['Trayectos','#6b717c']};
 const $=i=>document.getElementById(i);
 const hm=m=>{const h=Math.floor(m/60),r=m%60;return h?(r?`${h} h ${r} min`:`${h} h`):`${r} min`};
@@ -291,15 +318,32 @@ const runs=s=>{const o=[];let i=0;for(const ch of s){const l=o[o.length-1];if(l&
 const pol=(r,a)=>[200+r*Math.sin(a),200-r*Math.cos(a)];
 const arc=(r0,r1,a0,a1)=>{const L=a1-a0>Math.PI?1:0,[x0,y0]=pol(r1,a0),[x1,y1]=pol(r1,a1),[x2,y2]=pol(r0,a1),[x3,y3]=pol(r0,a0);return`M${x0},${y0}A${r1},${r1} 0 ${L} 1 ${x1},${y1}L${x2},${y2}A${r0},${r0} 0 ${L} 0 ${x3},${y3}Z`};
 const LEIS='sxvo';
-function dial(id,s,big,mid){
- let g='';const A=i=>((i/144)*24+4)%24/24*2*Math.PI;
- runs(s).forEach(([c,i,n],k)=>{const a0=A(i),a1=a0+n/144*2*Math.PI;const ls=LEIS.includes(c);
-  g+=`<path class="seg" style="transition-delay:${reduce?0:(i/144*1.6).toFixed(2)}s" d="${arc(ls?112:122,ls?196:186,a0,a1-0.004)}" fill="${C[c][1]}"><title>${C[c][0]}: ${hm(n*10)}</title></path>`});
+const A=i=>((i/144)*24+4)%24/24*2*Math.PI;
+function dial(id,s){
+ let g='';
+ runs(s).forEach(([c,i,n])=>{const a0=A(i),a1=a0+n/144*2*Math.PI;const ls=LEIS.includes(c);
+  g+=`<path class="seg" data-i="${i}" d="${arc(ls?112:122,ls?196:186,a0,a1-0.004)}" fill="${C[c][1]}"><title>${C[c][0]}: ${hm(n*10)}</title></path>`});
  [0,6,12,18].forEach(h=>{const a=h/24*2*Math.PI,[x,y]=pol(94,a);g+=`<text x="${x}" y="${y+4}" text-anchor="middle" style="font-size:17px">${h}:00</text>`});
- g+=`<text class="big" x="200" y="200" text-anchor="middle">${big}</text><text class="mid" x="200" y="232" text-anchor="middle">${mid}</text>`;
+ g+=`<line class="hand" x1="200" y1="200" x2="200" y2="6" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><text class="big" x="200" y="200" text-anchor="middle"></text><text class="mid" x="200" y="232" text-anchor="middle">de ocio</text>`;
  $(id).innerHTML=g;
 }
-dial('dm',D.pareja.m,'0 min','de ocio');dial('dh',D.pareja.h,'4 h 50','de ocio');
+dial('dm',D.pareja.m);dial('dh',D.pareja.h);
+const SV=[[$('dm'),D.pareja.m,$('nm')],[$('dh'),D.pareja.h,$('nh')]];
+const hhmm=t=>{const m=Math.round(t*10+240)%1440;return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')};
+const leisure=(s,t)=>{let n=0;for(let i=0;i<Math.min(144,Math.floor(t));i++)if(LEIS.includes(s[i]))n++;return n*10};
+function setT(t){
+ SV.forEach(([svg,s,now])=>{svg.querySelectorAll('.seg').forEach(p=>p.classList.toggle('on',+p.dataset.i<t));
+  const a=A(Math.min(t,143.99))*180/Math.PI;const h=svg.querySelector('.hand');h.setAttribute('transform',`rotate(${a} 200 200)`);h.style.opacity=t>=144?0:1;
+  const m=leisure(s,t);svg.querySelector('.big').textContent=m?(m>=60?hm(m).replace(' min',''):m+' min'):'0 min';
+  const c=s[Math.min(143,Math.floor(t))];now.innerHTML=t>=144?'&nbsp;':`<span style="color:${C[c][1]==='#c9cfe6'?'var(--mute)':C[c][1]}">● ${C[c][0]}</span>`});
+ $('clk').textContent=t>=144?'4:00':hhmm(t);$('tm').value=t;
+}
+let T=0,playing=false,last=0;
+const step=ts=>{if(!playing)return;const dt=last?ts-last:16;last=ts;T=Math.min(144,T+dt/1000*12);setT(T);if(T>=144){playing=false;$('pl').textContent='Repetir'}else requestAnimationFrame(step)};
+const play=()=>{if(T>=144)T=0;playing=true;last=0;$('pl').textContent='Pausa';requestAnimationFrame(step)};
+$('pl').addEventListener('click',()=>{if(playing){playing=false;$('pl').textContent='Seguir'}else play()});
+$('tm').addEventListener('input',e=>{playing=false;$('pl').textContent=T>=144?'Repetir':'Seguir';T=+e.target.value;setT(T)});
+if(reduce){T=144;setT(144);$('pl').textContent='Repetir'}else setT(0);
 const used=[...new Set(D.pareja.m+D.pareja.h)];
 $('hlg').innerHTML=Object.keys(C).filter(k=>used.includes(k)).map(k=>`<span><i style="background:${C[k][1]}"></i>${C[k][0]}${LEIS.includes(k)?' (ocio)':''}</span>`).join('');
 // ---- waffle of people
@@ -309,6 +353,20 @@ waffle('pm',D.dist.m);waffle('ph',D.dist.h);
 $('wm').textContent=Math.round(D.dist.m[0]+D.dist.m[1]);$('wh').textContent=Math.round(D.dist.h[0]+D.dist.h[1]);
 $('wmp').textContent=`${Math.round(D.dist.m[0])} siempre y ${Math.round(D.dist.m[1])} frecuentemente`;
 $('whp').textContent=`${Math.round(D.dist.h[0])} siempre y ${Math.round(D.dist.h[1])} frecuentemente`;
+
+// ---- personas como tú
+$('yp').innerHTML=Array.from({length:100},(_,i)=>PER.replace('<svg',`<svg style="transition-delay:${reduce?0:(i*0.008).toFixed(3)}s"`)).join('');
+const yfig=$('youf');yfig.classList.add('go');
+function you(){
+ const s=$('ys').value,a=$('ya').value,k=$('yk').value,t=$('yt').value,c=D.cube[s+a+k+t],o=D.cube[(s==='m'?'h':'m')+a+k+t];
+ const ok=c&&c[1]>=40;
+ $('yn').textContent=ok?Math.round(c[0])+'%':'—';
+ $('yx').textContent=ok?`De cada 100 personas como tú, ${Math.round(c[0])} se sienten agobiadas por falta de tiempo siempre o con frecuencia.`:'En la encuesta hay muy pocas personas con este perfil para dar una cifra fiable.';
+ $('yc').innerHTML=ok&&o&&o[1]>=40?`Con el mismo perfil, ${s==='m'?'un hombre':'una mujer'}: <b>${Math.round(o[0])}%</b>. Media de toda la población: <b>21%</b>. Respuestas de este perfil: ${c[1].toLocaleString('es-ES')}.`:`Media de toda la población: <b>21%</b>.`;
+ const s1=ok?Math.round(c[2]):0,s2=ok?Math.round(c[0]):0;
+ [...$('yp').children].forEach((e,i)=>e.setAttribute('class',i<s1?'s1':i<s2?'s2':''));
+}
+['ys','ya','yk','yt'].forEach(i=>$(i).addEventListener('change',you));you();
 // ---- dot rows
 const X=v=>v/60*100;
 const dotrow=(lab,a,b)=>{const lo=Math.min(a,b),hi=Math.max(a,b);return`<div class="r"><span>${lab}</span><div class="trk"><div class="ln" style="left:${X(lo)}%;width:${X(hi)-X(lo)}%"></div><div class="dot" style="left:${X(b)}%;background:var(--men)"></div><div class="dot" style="left:${X(a)}%;background:var(--acc)"></div><span class="dl" style="${X(a)>78?`right:calc(${100-X(a)}% + 11px)`:`left:calc(${X(a)}% + 11px)`};color:var(--acc)">${fmt(a)}%</span><span class="dl" style="right:calc(${100-X(b)}% + 11px);color:var(--mute)">${fmt(b)}%</span></div></div>`};
@@ -364,7 +422,7 @@ const draw=()=>{
 };
 const ro=new ResizeObserver(draw);document.querySelectorAll('svg[id]').forEach(s=>{if(s.getAttribute('height'))ro.observe(s)});
 // ---- reveal on scroll
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target)}}),{threshold:.25});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target);if(e.target.id==='dials'&&!reduce&&T===0)play()}}),{threshold:.25});
 ['dials','wf','agef','histf','parf','ff','loadf','concf'].forEach(i=>io.observe($(i)));
 }
 </script>
