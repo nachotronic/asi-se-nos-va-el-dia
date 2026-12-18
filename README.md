@@ -17,3 +17,11 @@ Es una página estática: abre `index.html` con un servidor local (`python3 -m h
 
 ## Fuente
 INE, Encuesta de Empleo del Tiempo 2024-2025 y 2009-2010, microdatos.
+
+## Reportajes
+Cada uno vive en su carpeta, con su página y los scripts de análisis en `scripts/`:
+- `agobio/`: Las que nunca llegan a todo
+- `teletrabajo/`: La hora que nos devolvió el teletrabajo
+- `soledad/`: Solos, una hora y media más al día
+- `jovenes/`: Del bar al gimnasio
+- `ingresos/`: Las mismas 24 horas, dos días distintos

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Las mismas 24 horas, dos días distintos</title>
+<meta name="claude:search" content="Reportaje de periodismo de datos sobre cómo cambia el uso del tiempo en España según los ingresos del hogar, con los microdatos de la Encuesta de Empleo del Tiempo 2024-2025 del INE. Compara a quienes viven en los hogares con menos y con más renta y cómo ha cambiado desde 2002: trabajo en fin de semana y a deshoras, ocio, deporte, tele, tareas domésticas, teletrabajo y estrés. Estilo de diario, con relojes radiales, personajitos y pequeños gráficos de evolución.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#111,#ececec);--mute:light-dark(#5a5a5a,#a5a5a5);--line:light-dark(#e3e3e3,#333);--acc:light-dark(#d7263d,#ff5a6e);--q5:light-dark(#111,#ececec);--soft:light-dark(#f1f1f1,#242424);--mid:light-dark(#c9c9c9,#555)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif}
+.band{padding-inline:max(4vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.col{max-width:680px;margin:0 auto}
+.wide{max-width:960px;margin:0 auto}
+header{border-top:6px solid var(--ink);padding-top:clamp(18px,3vw,34px)}
+.kick{font:700 14px "Libre Franklin",sans-serif;color:var(--acc);margin:0 0 10px}
+h1{font:700 clamp(34px,5vw,52px)/1.05 "Source Serif 4",Georgia,serif;margin:0 0 16px;letter-spacing:-.015em}
+.dek{font:400 clamp(19px,2.2vw,22px)/1.45 "Source Serif 4",Georgia,serif;margin:0 0 18px;color:var(--ink)}
+.by{font-size:14px;color:var(--mute);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin:0 0 28px}
+.story p{font:400 19px/1.65 "Source Serif 4",Georgia,serif;margin:0 0 20px}
+.drop::first-letter{float:left;font:700 64px/.85 "Source Serif 4",Georgia,serif;padding:6px 8px 0 0}
+.story a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+h2{font:700 clamp(25px,3vw,32px)/1.12 "Source Serif 4",Georgia,serif;margin:44px 0 16px}
+blockquote{margin:30px 0;padding:0 0 0 20px;border-left:3px solid var(--acc);font:italic 400 clamp(21px,2.6vw,25px)/1.4 "Source Serif 4",Georgia,serif}
+blockquote cite{display:block;font:500 14px/1.4 "Libre Franklin",sans-serif;font-style:normal;color:var(--mute);margin-top:8px}
+blockquote cite a{color:inherit}
+figure.wide{margin:34px auto 44px}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px}
+.ft{font:700 18px/1.3 "Libre Franklin",sans-serif;margin:0 0 4px}
+.fs{font-size:15px;color:var(--mute);margin:0 0 14px}
+.seg{display:flex;gap:0 18px;margin:0 0 6px;flex-wrap:wrap}
+.seg button{font:500 15px "Libre Franklin",sans-serif;color:var(--mute);background:none;border:0;border-bottom:3px solid transparent;min-height:44px;padding:0 2px;cursor:pointer}
+.seg button[aria-pressed=true]{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:0 0 6px}
+.key i{display:inline-block;width:18px;height:3px;vertical-align:4px;margin-right:6px}
+#line{display:block;width:100%;height:clamp(240px,40vw,360px)}
+#line text{font:13px "Libre Franklin",sans-serif;fill:var(--mute)}
+#line .lab{font-weight:700;font-size:14px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px 28px;margin:26px 0 8px;border-top:1px solid var(--line);padding-top:16px}
+.big b{display:block;font:700 clamp(30px,4vw,40px)/1 "Source Serif 4",Georgia,serif;font-variant-numeric:lining-nums}
+.big b span{color:var(--mute);font-weight:400;font-size:.6em}
+.big p{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.db{display:grid;gap:0}
+.dr{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 9.5em;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.dt{position:relative;height:20px}
+.dt s{position:absolute;top:9px;height:2px;background:var(--mid);text-decoration:none}
+.dt b{position:absolute;top:3px;width:14px;height:14px;border-radius:50%;margin-left:-7px}
+.dt .p{background:var(--acc)}.dt .r{background:var(--q5)}
+.dr em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+.dr em .p{color:var(--acc);font-weight:700}
+.dk{display:flex;gap:18px;font-size:14px;color:var(--mute);margin:0 0 6px;flex-wrap:wrap}
+.dk i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+@media(max-width:600px){.dr{grid-template-columns:minmax(0,1fr) 8.5em}.dt{grid-column:1/3;grid-row:2}}
+.st{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+@media(max-width:640px){.st{grid-template-columns:minmax(0,1fr)}}
+.sr{display:grid;grid-template-columns:5.2em minmax(0,1fr) 6.2em;gap:10px;align-items:center;font-size:14px;margin:5px 0}
+.sb{display:flex;height:22px;background:var(--soft)}
+.sb i{display:block;height:100%}
+.sr em{white-space:nowrap;font-style:normal;font-variant-numeric:tabular-nums;text-align:right;color:var(--mute)}
+.pa{background:var(--mid)}.un{background:var(--acc)}
+.qb{display:grid;gap:6px}
+.qr{display:grid;grid-template-columns:7em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px}
+.qr .t{height:20px;background:var(--soft)}
+.qr .t i{display:block;height:100%;background:var(--mid)}
+.qr.hi .t i{background:var(--acc)}
+.qr em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+@media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}}
+.three h3{font:700 15px/1.3 "Libre Franklin",sans-serif;margin:0 0 10px;min-height:2.6em}
+.notes{border-top:1px solid var(--line);margin-top:40px;padding-top:18px}
+.notes p{font-size:15px;color:var(--mute);margin:0 0 10px}
+.notes a{color:inherit}
+.back{display:block;border:1px solid var(--line);padding:16px 18px;margin:30px 0 60px;color:inherit;text-decoration:none}
+.back small{display:block;color:var(--mute);font-size:13px}
+.back strong{font:700 21px/1.2 "Source Serif 4",Georgia,serif}
+
+.clocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}
+@media(max-width:640px){.clocks{grid-template-columns:minmax(0,1fr)}}
+.clocks h3{font:700 16px/1.3 "Libre Franklin",sans-serif;margin:0;text-align:center}
+.clocks svg{display:block;width:100%;height:auto;max-width:440px;margin:0 auto}
+.clocks text{font:12px "Libre Franklin",sans-serif;fill:var(--mute)}
+.clocks .hr{font-weight:700;fill:var(--ink);font-size:13px}
+.sm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 30px}
+@media(max-width:860px){.sm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.sm{grid-template-columns:minmax(0,1fr)}}
+.sm h3{font:700 15px/1.3 "Libre Franklin",sans-serif;margin:0 0 2px;min-height:2.6em}
+.sm p{font-size:13px;color:var(--mute);margin:0 0 4px}
+.sm svg{display:block;width:100%;height:170px;overflow:visible}
+.sm text{font:12px "Libre Franklin",sans-serif;fill:var(--mute)}
+.sm .v{font-weight:700;font-size:13px}
+.ppl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+@media(max-width:760px){.ppl{grid-template-columns:minmax(0,1fr)}}
+.ppl h3{font:700 15px/1.3 "Libre Franklin",sans-serif;margin:0 0 10px;min-height:2.6em}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.pg div{font-size:13px;color:var(--mute)}
+.pg b{display:block;font:700 26px/1.1 "Source Serif 4",Georgia,serif;color:var(--ink)}
+.pg .lo b{color:var(--acc)}
+.pg svg{display:block;width:100%;height:auto;margin-top:6px}
+
+.ctl{display:flex;align-items:center;gap:12px;margin:14px auto 4px;max-width:900px}
+.ctl button{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font:700 15px "Libre Franklin",sans-serif;cursor:pointer;flex:none}
+.ctl input{flex:1;accent-color:var(--acc);height:28px}
+.ctl b{font:700 26px/1 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums lining-nums;min-width:3.2em;text-align:right}
+.rd{display:flex;justify-content:center;gap:18px;font-size:15px;margin-top:4px;flex-wrap:wrap}
+.rd .a{color:var(--acc);font-weight:700}.rd .z{font-weight:700}
+.clocks svg{cursor:crosshair;touch-action:none}
+@media (prefers-reduced-motion:reduce){.pf{transition:none!important}}
+.pf{transition:fill .25s}
+</style>
+</head>
+<body>
+<header class="band"><div class="col">
+<p class="kick">Uso del tiempo y desigualdad</p>
+<h1>Las mismas 24 horas, dos días distintos</h1>
+<p class="dek">El dinero no compra horas, pero decide cuáles son de uno. Los diarios de 34.000 personas muestran que en los hogares con menos ingresos se trabaja el sábado y a deshoras, se friega más y se ve más la tele. En los de más renta se hace deporte, se viaja y, curiosamente, se vive más estresado. Y en veinte años la distancia no se ha cerrado: en algunas cosas, ha crecido.</p>
+<p class="by">Análisis de los microdatos de las Encuestas de Empleo del Tiempo 2002-2003, 2009-2010 y 2024-2025 (INE). Personas de 25 a 64 años.</p>
+</div></header>
+
+<main class="band">
+<div class="col story">
+<p class="drop">Sábado, doce del mediodía. En los hogares españoles con menos ingresos, casi tres de cada diez personas con empleo están trabajando a esa hora. En los hogares más acomodados, una de cada diez. De lunes a viernes, en cambio, apenas hay diferencia entre unos y otros: los dos grupos echan casi siete horas al día. La brecha está en los bordes del reloj, en las primeras horas de la mañana, en las noches y en los fines de semana.</p>
+<p>El Instituto Nacional de Estadística pidió a miles de hogares que anotaran, en intervalos de diez minutos, qué hacía cada uno durante un día entero. El resultado es un retrato minucioso de cómo se reparte el tiempo en España. Cruzado con los ingresos del hogar, ese retrato se parte en dos.</p>
+<p>A un lado está la quinta parte de la población que vive en los hogares con menos renta por persona. Al otro, la quinta parte con más. No viven en días distintos, pero lo parecen. Los primeros pasan casi dos horas más al día en casa, una hora más solos y media hora más delante del televisor. Los segundos duplican el tiempo de deporte, cuadruplican el que pasan en hoteles y casi duplican el que pasan en bares y restaurantes.</p>
+</div>
+
+<figure class="wide">
+<p class="ft">El reloj del trabajo</p>
+<p class="fs">Porcentaje de ocupados de 25 a 64 años que están trabajando a cada hora del día. Cuanto más lejos del centro, más gente trabajando. La aguja recorre el día; puedes pararla, arrastrarla o tocar el reloj.</p>
+<div class="key"><span><i style="background:var(--acc)"></i>20% con menos ingresos</span><span><i style="background:var(--q5)"></i>20% con más ingresos</span></div>
+<div class="clocks"><div><h3>De lunes a viernes</h3><svg id="cLab" viewBox="0 0 440 440" role="img" aria-label="Reloj radial del porcentaje de ocupados trabajando a cada hora de lunes a viernes"></svg><div class="rd" id="rLab"></div></div><div><h3>Sábado y domingo</h3><svg id="cFin" viewBox="0 0 440 440" role="img" aria-label="Reloj radial del porcentaje de ocupados trabajando a cada hora el fin de semana"></svg><div class="rd" id="rFin"></div></div></div>
+<div class="ctl"><button id="play" aria-label="Pausar">❚❚</button><input id="tt" type="range" min="0" max="47" step="1" value="16" aria-label="Hora del día"><b id="tb">12.00</b></div>
+<div class="big">
+<div><b>36% <span>vs 19%</span></b><p>trabaja algún rato el sábado o el domingo</p></div>
+<div><b>26% <span>vs 14%</span></b><p>sigue trabajando después de las 20.00 en un día laborable</p></div>
+<div><b>15% <span>vs 7%</span></b><p>ya trabaja antes de las 7.00 en un día laborable</p></div>
+</div>
+<figcaption>Primer dato: quintil con menos ingresos. Segundo: quintil con más ingresos. Ocupados de 25 a 64 años.</figcaption>
+</figure>
+
+<div class="col story"><h2>El fin de semana lo trabajan los de abajo</h2>
+<p>Entre quienes tienen empleo, el 36% de los que viven en los hogares más pobres trabajó en algún momento del sábado o el domingo en que rellenó su diario. En los más ricos, el 19%. Los días laborables, la jornada de los primeros empieza antes y acaba más tarde: a las siete de la mañana ya trabaja uno de cada cinco, el doble que en el otro extremo; a las siete de la tarde siguen tres de cada diez.</p>
+<p>No es una rareza española, pero aquí pesa más. España está entre los países de la Unión Europea donde más empleados trabajan habitualmente en fin de semana, <a href="https://theobjective.com/sociedad/2025-05-11/empleados-espanoles-trabajan-fines-europa/">según datos de Eurostat de 2023</a>. Y la tendencia venía de lejos: entre 2006 y 2018, el número de personas que trabajaban al menos un domingo al mes creció un 30%, hasta 4,3 millones, <a href="https://www.eldiario.es/economia/domingo-dia-descanso-garantizado-trabajadores_1_1630441.amp.html">contaba elDiario.es</a> con datos de la EPA.</p>
+<blockquote>«Se está avanzando en la laboralización del fin de semana.»<cite>Luiz Zarapuz, gabinete económico de CCOO. <a href="https://www.eldiario.es/economia/domingo-dia-descanso-garantizado-trabajadores_1_1630441.amp.html">elDiario.es, 2019</a></cite></blockquote>
+<p>La explicación no está solo en el sueldo, sino en quién vive en cada extremo. En el quintil más pobre solo el 55% de los adultos de 25 a 64 años tiene empleo, frente al 86% del más rico. Allí hay más extranjeros (36% frente a 8%), muchas menos personas con estudios universitarios (14% frente a 63%) y seis veces más familias monoparentales.</p>
+<blockquote>«Disponen de más recursos para contratar servicios para realizar determinadas actividades.»<cite>Lucía Artazcoz, sobre por qué la pobreza de tiempo es menos frecuente en los grupos más favorecidos. <a href="https://www.eldiario.es/opinion/pobreza-tiempo_129_10155982.amp.html">elDiario.es, 2023</a></cite></blockquote>
+</div>
+
+<div class="col story"><h2>Más tele en un lado, más gimnasio en el otro</h2>
+<p>El tiempo libre tampoco se gasta igual. Los adultos de los hogares con menos ingresos ven media hora más de televisión al día. Los de más renta hacen el doble de deporte, casi triplican el tiempo dedicado a la cultura, leen más libros y pasan bastante más rato en bares y restaurantes. Hay una sola pantalla que iguala a todos: las plataformas de series y películas, a las que unos y otros dedican exactamente lo mismo, 53 minutos al día.</p>
+</div>
+
+<figure class="wide">
+<p class="ft">Minutos al día, de media</p>
+<p class="fs">Personas de 25 a 64 años, con o sin empleo. Media de todos los días de la semana.</p>
+<div class="dk"><span><i style="background:var(--acc)"></i>20% con menos ingresos</span><span><i style="background:var(--q5)"></i>20% con más ingresos</span></div>
+<div class="db" id="db"></div>
+</figure>
+
+<div class="col story">
+<p>Las horas en casa son el reverso de todo lo anterior. Quien vive en un hogar del quintil más bajo pasa de media 17 horas y media entre sus paredes, contando la noche. En el más alto, 15 horas y 37 minutos. Y está solo, despierto, casi una hora más al día: 7 horas y 23 minutos frente a 6 horas y 28. La soledad, al menos la que se puede medir en minutos, también tiene clase social.</p>
+</div>
+
+<div class="col story"><h2>Veinte años después, la misma frontera</h2>
+<p>El INE ya hizo esta encuesta en 2002-2003 y en 2009-2010. Entonces no preguntaba los ingresos de la misma manera, sino por tramos de euros, pero con ellos se pueden reconstruir de forma aproximada los mismos cinco grupos. La comparación deja tres historias.</p>
+<p>La primera es la del reloj. En 2002, trabajar después de las ocho de la tarde era igual de común arriba que abajo: algo más de una de cada cuatro personas ocupadas lo hacía en ambos extremos. Hoy los de arriba lo hacen la mitad que entonces, mientras que los de abajo siguen casi igual. Con el fin de semana pasa algo parecido: la distancia era de diez puntos y ahora es de diecisiete. Los horarios se han racionalizado, pero sobre todo para quienes podían permitírselo.</p>
+<p>La segunda es la del ocio. El deporte se ha disparado en todas partes, pero la proporción no se ha movido: los más ricos siguen haciendo el doble que los más pobres, como hace dos décadas. La tercera es la de las mujeres, en la sección siguiente.</p>
+</div>
+
+<figure class="wide">
+<p class="ft">Cómo ha cambiado la distancia entre los dos extremos</p>
+<p class="fs">Quintil con menos ingresos y con más, personas de 25 a 64 años. Los quintiles de 2002 y 2009 son una aproximación a partir de tramos de ingresos del hogar.</p>
+<div class="key"><span><i style="background:var(--acc)"></i>20% con menos ingresos</span><span><i style="background:var(--q5)"></i>20% con más ingresos</span></div>
+<div class="sm" id="sm"></div>
+</figure>
+
+<div class="col story"><h2>Ellas: menos casa, pero no para todas igual</h2>
+<p>Entre las mujeres, la diferencia no está tanto en cuánto trabajan, sino en qué. Una mujer de 25 a 64 años del quintil más pobre dedica 4 horas y media al día a las tareas del hogar, los cuidados y las compras. Una del quintil más rico, 2 horas y 56 minutos. La segunda, a cambio, pasa casi dos horas más en su empleo. Sumando las dos cosas, la jornada total apenas cambia: 6 horas y 36 minutos frente a 6 horas y 56.</p>
+<p>Los hombres, en cambio, dedican al trabajo de casa más o menos lo mismo sea cual sea su renta, unas dos horas. Por eso la brecha entre hombres y mujeres se reduce a menos de la mitad al subir en la escala de ingresos: de 2 horas y 22 minutos diarios en los hogares más pobres a una hora en los más ricos. Parte de esa hora no desaparece, se contrata: el 12% de los hogares del quintil superior paga a alguien por las tareas domésticas, frente al 1% del inferior.</p>
+<p>En 2002 la carga era mucho mayor para todas. Las mujeres de los hogares más pobres dedicaban más de seis horas diarias a la casa y los cuidados; hoy, una hora y tres cuartos menos. Es el mayor cambio de todo el periodo, y ha estrechado la distancia con las mujeres de los hogares ricos. Pero no la ha borrado.</p>
+<blockquote>«La pobreza del tiempo está feminizada.»<cite>Margarita Vega-Rapun, investigadora del Centre for Time Use Research (UCL). <a href="https://www.articulo14.es/economia/pobreza-de-tiempo-una-medida-de-la-desigualdad-que-afecta-mas-a-las-mujeres-20250531.html">Artículo 14, 2025</a></cite></blockquote>
+</div>
+
+<figure class="wide">
+<p class="ft">Horas al día de trabajo pagado y no pagado</p>
+<p class="fs">Por quintil de ingresos del hogar, de menos (1) a más (5). Personas de 25 a 64 años. <span style="color:var(--acc);font-weight:700">■</span> Tareas del hogar, cuidados y compras <span style="color:var(--mid);font-weight:700">■</span> Empleo</p>
+<div class="st"><div><p class="ft">Mujeres</p><div id="stM"></div></div><div><p class="ft">Hombres</p><div id="stH"></div></div></div>
+</figure>
+
+<div class="col story"><h2>El teletrabajo es cosa de arriba</h2>
+<p>La gran conquista de la pandemia se ha quedado en un piso del edificio. Teletrabaja, aunque sea parte de la semana, uno de cada tres ocupados que viven en los hogares con más ingresos. En el quintil más bajo, menos de uno de cada diez. Algo parecido pasa con las vacaciones pagadas, que tiene el 84% de los trabajadores más acomodados y el 58% de los que menos ingresan.</p>
+</div>
+
+<figure class="wide">
+<p class="fs">Cada figura representa a una de cada cien personas.</p>
+<div class="ppl" id="ppl"></div>
+<figcaption>Teletrabajo y vacaciones: porcentaje de ocupados de 25 a 64 años. Servicio doméstico: personas de 25 a 64 años que viven en hogares que pagan a alguien por las tareas de la casa.</figcaption>
+</figure>
+
+<div class="col story"><h2>La paradoja del estrés</h2>
+<p>Con más deporte, más viajes y más tardes libres, cabría esperar que los de arriba vivieran más tranquilos. No es así. El 30% de los adultos de los hogares más ricos dice sentirse estresado siempre o con frecuencia por no tener horas para todo lo que tiene que hacer, frente al 22% de los más pobres. Es el estrés de quien tiene la agenda llena, no el de quien no llega a fin de mes, que esta pregunta no mide.</p>
+<p>No es un hallazgo nuevo. Los economistas Daniel Hamermesh y Jungmin Lee lo documentaron en cinco países hace dos décadas y lo bautizaron con una pregunta: si era una falta real de tiempo o una «queja de yuppie». El sociólogo Jonathan Gershuny fue más lejos y sostuvo que, a diferencia de la vieja clase ociosa, las élites de hoy exhiben el estar ocupadas como una insignia.</p>
+<blockquote>«El estrés por falta de tiempo será más frecuente en los hogares con más ingresos.»<cite>Daniel S. Hamermesh y Jungmin Lee, <a href="https://www.nber.org/papers/w10186">«Stressed Out on Four Continents: Time Crunch or Yuppie Kvetch?»</a>, NBER (traducción propia)</cite></blockquote>
+<blockquote>«El trabajo, no el ocio, es ahora el signo del estatus social dominante.»<cite>Jonathan Gershuny, <a href="https://www.iser.essex.ac.uk/research/publications/publication-507659">«Busyness as the badge of honour for the new superordinate working class»</a>, Universidad de Essex, 2005 (traducción propia)</cite></blockquote>
+<p>Los diarios españoles matizan esa idea. Los ricos se sienten más ocupados, pero entre los hombres con empleo no son ellos quienes más horas trabajan, sino los de los hogares más pobres. Y cuando se les pregunta por el día concreto que acaban de anotar, la balanza vuelve a su sitio: el 77% de los más acomodados lo califica de agradable o muy agradable, frente al 69% de los que menos tienen. La salud marca la mayor distancia de todas. Uno de cada cuatro adultos del quintil más pobre dice que su salud es regular, mala o muy mala; en el más rico, uno de cada ocho.</p>
+</div>
+
+<figure class="wide">
+<div class="three">
+<div><h3>Se siente estresado por falta de tiempo (%)</h3><div class="qb" id="q4"></div></div>
+<div><h3>Valora su día como agradable (%)</h3><div class="qb" id="q5"></div></div>
+<div><h3>Salud regular, mala o muy mala (%)</h3><div class="qb" id="q6"></div></div>
+</div>
+<figcaption>Personas de 25 a 64 años.</figcaption>
+</figure>
+
+<div class="col notes">
+<p><strong>Cómo lo hemos hecho.</strong> Datos de los microdatos de la <a href="https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&amp;cid=1254736176815&amp;menu=resultados&amp;idp=1254735976608">Encuesta de Empleo del Tiempo del INE</a>: 34.319 diarios en 2024-2025, 19.295 en 2009-2010 y 46.774 en 2002-2003, cada uno de un día completo en intervalos de diez minutos. Para 2024-2025 se usa el quintil de ingresos mensuales netos del hogar por unidad de consumo que facilita el INE (se excluyen 885 diarios sin dato). Las ediciones anteriores solo recogían tramos de ingresos del hogar (cuatro en 2009 y ocho en 2002); se ha tomado el punto medio de cada tramo, se ha dividido por las unidades de consumo de la escala de la OCDE modificada y se ha ordenado a la población en cinco grupos de igual tamaño. Es una aproximación, sobre todo en 2009, cuando un 18% de los hogares no dio sus ingresos.</p>
+<p>Los resultados están ponderados con el factor de elevación y se refieren a la población de 25 a 64 años; los de horario de trabajo, solo a quienes tenían empleo. Los minutos son medias de un día cualquiera de la semana (de lunes a jueves pesan cuatro séptimos), incluidos los días en que no se hizo la actividad. La televisión de 2024 incluye las plataformas de series y películas, para comparar con lo que entonces era ver la tele y el vídeo. La pregunta sobre servicio doméstico cambia algo de redacción entre ediciones.</p>
+<p>Las diferencias describen a cada grupo, no prueban que la renta las cause: en el quintil más bajo hay más desempleo, más población extranjera y menos estudios superiores, y todo eso influye en cómo se usa el tiempo. «Estresado» corresponde a quienes responden «siempre» o «frecuentemente» a la pregunta del INE sobre estrés por falta de horas.</p>
+</div>
+<div class="col"><a class="back" href="https://claude.ai/artifact/UzwKRSgo1od7dkKtPTdxBi"><small>Volver a la pieza principal</small><strong>Así se nos va el día</strong></a></div>
+</main>
+<script>
+{
+const H={"lab":{"1":[1.0,1.7,2.9,5.3,9.8,12.0,20.1,25.9,40.4,49.0,60.4,64.7,69.8,72.2,72.4,73.0,71.3,70.4,63.6,57.2,39.0,37.4,37.5,38.1,39.7,40.8,39.7,38.3,35.0,34.4,29.9,27.1,20.7,16.6,12.9,11.4,7.8,7.2,6.3,4.5,2.4,2.1,1.2,1.0,1.0,1.0,1.0,0.9],"2":[2.2,2.4,3.3,5.6,9.6,12.8,20.3,29.7,46.9,53.5,63.7,68.1,72.3,73.3,72.7,73.0,72.5,72.4,66.4,60.9,40.4,36.9,39.3,41.2,41.4,41.1,36.5,34.2,27.3,24.5,21.5,19.5,15.4,13.5,10.1,8.7,6.0,5.6,4.8,3.8,3.1,2.7,2.7,2.6,2.4,2.4,2.5,2.5],"3":[2.0,2.2,3.0,4.3,8.2,11.1,20.0,28.5,45.7,53.9,64.7,68.8,72.1,72.9,72.7,73.1,72.6,72.4,67.2,62.6,46.4,42.2,37.5,37.8,38.6,38.4,34.9,32.5,25.7,24.1,19.7,19.0,14.9,12.9,10.3,9.5,6.4,5.7,4.3,3.7,2.7,2.6,2.2,2.0,1.8,1.8,1.8,1.7],"4":[2.2,2.4,2.8,4.1,6.7,8.9,15.8,24.5,42.4,52.4,65.2,69.5,72.8,73.7,74.1,74.7,73.9,73.6,67.4,64.0,48.3,42.8,39.2,40.6,40.6,40.1,35.3,33.0,25.4,22.1,17.4,15.7,11.7,10.4,8.3,8.0,5.5,5.6,4.6,3.9,3.1,2.8,2.1,2.2,2.0,2.1,2.0,2.0],"5":[1.2,1.2,1.6,2.3,3.4,4.9,10.8,19.3,40.8,54.2,69.6,74.9,77.8,78.9,79.2,79.4,79.3,78.4,72.4,67.7,51.5,46.1,41.9,44.1,46.6,46.3,41.7,36.8,25.9,22.3,17.3,15.2,10.4,8.2,5.8,5.4,3.9,3.6,2.4,2.2,2.0,1.9,1.8,1.7,1.6,1.6,1.7,1.7]},"fin":{"1":[0.8,0.8,0.9,1.5,3.0,3.8,6.9,8.9,13.3,16.7,20.1,21.4,25.3,26.3,27.2,28.2,28.7,28.0,25.1,23.7,17.1,15.3,13.6,13.6,13.2,13.6,13.2,13.7,11.9,11.2,10.5,10.9,9.1,8.6,7.3,7.3,5.7,5.1,4.0,3.8,3.1,3.1,2.5,2.0,1.9,1.7,1.4,1.4],"2":[1.4,1.4,1.5,1.3,1.9,3.2,5.4,6.8,8.9,11.1,13.7,14.2,16.9,19.2,20.1,20.0,20.2,20.7,19.7,18.7,13.9,12.1,13.1,13.7,13.4,12.9,11.9,11.8,9.6,9.8,10.8,10.6,9.9,8.7,8.5,8.4,6.6,6.0,4.2,3.6,1.9,1.8,1.5,1.6,1.4,1.4,1.4,1.4],"3":[2.5,2.5,2.5,3.0,3.8,4.9,6.2,8.5,10.5,11.6,13.0,13.8,16.7,18.1,18.3,18.7,18.8,18.8,17.4,16.5,12.4,11.6,10.4,10.6,7.6,7.5,8.0,7.6,7.3,7.1,7.1,7.1,5.9,5.6,5.4,5.0,4.8,4.9,4.4,4.1,2.6,2.4,2.3,2.1,2.3,2.3,2.2,2.2],"4":[1.6,1.6,1.8,2.1,2.8,3.0,3.5,4.8,6.7,7.2,8.5,9.0,10.6,10.6,10.9,11.2,11.0,10.8,9.7,8.7,6.5,6.1,5.3,5.8,6.9,7.1,7.4,7.5,7.9,8.0,7.3,7.1,5.4,5.5,5.3,5.3,3.7,3.5,2.9,2.9,2.2,2.1,2.0,2.0,2.0,2.0,2.0,2.0],"5":[0.9,0.9,0.9,1.2,1.7,2.2,2.6,3.8,5.3,7.1,8.7,9.4,10.2,11.2,11.8,11.7,10.9,10.6,9.7,9.4,6.4,5.4,4.4,4.7,5.5,6.4,7.5,8.5,8.0,7.4,6.0,5.2,4.4,3.8,2.5,2.0,2.8,2.3,2.3,2.2,1.9,1.5,1.3,1.3,1.3,1.3,1.3,1.3]}};
+const hm=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return h?(r?`${h} h ${r} min`:`${h} h`):`${r} min`};
+const NS='http://www.w3.org/2000/svg';
+// relojes radiales: 48 tramos de 30 min desde las 04.00
+function clock(id,d,max,rings){
+  const s=document.getElementById(id),C=220,R0=34,R1=178;
+  const ang=i=>((4+i/2)/24)*2*Math.PI-Math.PI/2; // medianoche arriba
+  const rad=v=>R0+(R1-R0)*Math.min(v,max)/max;
+  const pt=(i,v)=>[C+rad(v)*Math.cos(ang(i)),C+rad(v)*Math.sin(ang(i))];
+  let g='';
+  for(const r of rings){g+=`<circle cx="${C}" cy="${C}" r="${rad(r)}" fill="none" stroke="var(--line)"/><text x="${C+4}" y="${C-rad(r)-3}">${r}%</text>`}
+  for(let h=0;h<24;h+=3){const a=(h/24)*2*Math.PI-Math.PI/2,x=C+(R1+22)*Math.cos(a),y=C+(R1+22)*Math.sin(a);
+    g+=`<line x1="${C+R0*Math.cos(a)}" y1="${C+R0*Math.sin(a)}" x2="${C+(R1+6)*Math.cos(a)}" y2="${C+(R1+6)*Math.sin(a)}" stroke="var(--line)"/><text class="hr" x="${x}" y="${y+4}" text-anchor="middle">${h}h</text>`}
+  const path=a=>a.map((v,i)=>(i?'L':'M')+pt(i,v).map(n=>n.toFixed(1)).join(','))+'Z';
+  g+=`<path d="${path(d['1'])}" fill="var(--acc)" fill-opacity=".22" stroke="var(--acc)" stroke-width="2.6" stroke-linejoin="round"/>`;
+  g+=`<path d="${path(d['5'])}" fill="none" stroke="var(--q5)" stroke-width="2.4" stroke-linejoin="round"/>`;
+  g+=`<g class="hand"><line stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 3"/><circle r="6" fill="var(--acc)" stroke="var(--bg)" stroke-width="2" class="h1"/><circle r="6" fill="var(--q5)" stroke="var(--bg)" stroke-width="2" class="h5"/></g>`;
+  s.innerHTML=g;
+  const hand=s.querySelector('.hand'),ln=hand.querySelector('line'),c1=hand.querySelector('.h1'),c5=hand.querySelector('.h5');
+  s.setHand=i=>{const a=ang(i),[x1,y1]=pt(i,d['1'][i]),[x5,y5]=pt(i,d['5'][i]);
+    ln.setAttribute('x1',C+R0*Math.cos(a));ln.setAttribute('y1',C+R0*Math.sin(a));ln.setAttribute('x2',C+(R1+6)*Math.cos(a));ln.setAttribute('y2',C+(R1+6)*Math.sin(a));
+    c1.setAttribute('cx',x1);c1.setAttribute('cy',y1);c5.setAttribute('cx',x5);c5.setAttribute('cy',y5);};
+  s.slot=e=>{const r=s.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*440-C,y=(e.clientY-r.top)/r.height*440-C;
+    let h=(Math.atan2(y,x)+Math.PI/2)/(2*Math.PI)*24;h=(h+24)%24;return Math.round(((h-4+24)%24)*2)%48};
+  return s;
+}
+const CL=[[clock('cLab',H.lab,85,[20,40,60,80]),H.lab,'rLab'],[clock('cFin',H.fin,32,[10,20,30]),H.fin,'rFin']];
+const tt=document.getElementById('tt'),tb=document.getElementById('tb'),pb=document.getElementById('play');
+const lbl=i=>{const m=(4*60+i*30)%1440;return `${Math.floor(m/60)}.${String(m%60).padStart(2,'0')}`};
+function setT(i){tt.value=i;tb.textContent=lbl(i);for(const [s,d,r] of CL){s.setHand(i);document.getElementById(r).innerHTML=`<span class="a">${Math.round(d['1'][i])}%</span><span>frente a</span><span class="z">${Math.round(d['5'][i])}%</span>`}}
+let cur=16,run=!matchMedia('(prefers-reduced-motion: reduce)').matches,last=0;
+function setRun(v){run=v;pb.textContent=v?'❚❚':'▶';pb.setAttribute('aria-label',v?'Pausar':'Reproducir')}
+setRun(run);
+pb.addEventListener('click',()=>setRun(!run));
+tt.addEventListener('input',()=>{setRun(false);cur=+tt.value;setT(cur)});
+for(const [s] of CL){const go=e=>{setRun(false);cur=s.slot(e);setT(cur)};
+  s.addEventListener('pointerdown',e=>{s.setPointerCapture(e.pointerId);go(e)});
+  s.addEventListener('pointermove',e=>{if(e.buttons)go(e)});}
+let vis=true;const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting});io.observe(document.getElementById('cLab'));
+function tick(t){if(run&&vis&&t-last>450){last=t;cur=(cur+1)%48;setT(cur)}requestAnimationFrame(tick)}
+setT(cur);requestAnimationFrame(tick);
+// dumbbells
+const DB=[["Ver la televisión",83,53],["Plataformas de series y cine",53,53],["Tareas del hogar",149,102],["Deporte (sin contar pasear)",12,26],["Cultura y espectáculos",4,11],["Leer libros",9,14],["En bares y restaurantes",16,29],["En hoteles y alojamientos",6,25]];
+document.getElementById('db').innerHTML=DB.map(([l,a,b])=>{const mx=160,pa=a/mx*100,pb=b/mx*100,lo=Math.min(pa,pb),w=Math.abs(pa-pb);
+  return `<div class="dr"><span>${l}</span><div class="dt"><s style="left:${lo}%;width:${w}%"></s><b class="r" style="left:${pb}%"></b><b class="p" style="left:${pa}%"></b></div><em><span class="p">${hm(a)}</span> · ${hm(b)}</em></div>`}).join('');
+// evolución
+const YR=['2002','2009','2024'];
+const SM=[
+ ["Trabaja algún rato el fin de semana","% de ocupados",[34,40,36],[23,24,19],'%'],
+ ["Trabaja después de las 20.00 un día laborable","% de ocupados que trabajan ese día",[28,30,26],[26,26,14],'%'],
+ ["Ve la televisión, vídeo o plataformas","minutos al día",[124,152,135],[84,88,106],''],
+ ["Hace deporte","minutos al día, sin contar pasear",[5,6,12],[11,15,26],''],
+ ["Mujeres: casa, cuidados y compras","minutos al día",[375,344,271],[241,227,177],''],
+ ["Hogares con servicio doméstico pagado","% de personas",[2,1,1],[26,25,12],'%']];
+const smEl=document.getElementById('sm');
+smEl.innerHTML=SM.map((x,i)=>`<div><h3>${x[0]}</h3><p>${x[1]}</p><svg id="sm${i}"></svg></div>`).join('');
+function drawSM(){
+  SM.forEach((x,i)=>{const s=document.getElementById('sm'+i),W=s.clientWidth,Hh=170,ml=30,mr=34,mt=14,mb=22;
+    const all=x[2].concat(x[3]),mx=Math.max(...all)*1.12;
+    const X=j=>ml+j/2*(W-ml-mr),Y=v=>mt+(1-v/mx)*(Hh-mt-mb);
+    let g=`<line x1="${ml}" x2="${W-mr}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)"/>`;
+    YR.forEach((y,j)=>{g+=`<text x="${X(j)}" y="${Hh-4}" text-anchor="middle">${y}</text>`});
+    for(const [arr,col] of [[x[2],'var(--acc)'],[x[3],'var(--q5)']]){
+      g+=`<polyline points="${arr.map((v,j)=>X(j)+','+Y(v)).join(' ')}" fill="none" stroke="${col}" stroke-width="2.6"/>`;
+      arr.forEach((v,j)=>{g+=`<circle cx="${X(j)}" cy="${Y(v)}" r="4" fill="${col}"/>`});
+      const other=arr===x[2]?x[3]:x[2],up=j=>arr[j]>=other[j]?-1:1,dy=j=>Math.abs(Y(arr[j])-Y(other[j]))<16?up(j)*8:0;
+      g+=`<text class="v" x="${X(2)+7}" y="${Y(arr[2])+4+dy(2)}" style="fill:${col}">${arr[2]}${x[4]}</text><text class="v" x="${X(0)-7}" y="${Y(arr[0])+4+dy(0)}" text-anchor="end" style="fill:${col}">${arr[0]}${x[4]}</text>`;
+    }
+    s.innerHTML=g;});
+}
+const ro=new ResizeObserver(drawSM);ro.observe(smEl);drawSM();
+// personajitos
+const fig=(x,y,c)=>`<g class="pf" data-c="${c}" transform="translate(${x},${y})" fill="var(--mid)"><circle cx="5" cy="3" r="2.6"/><path d="M1.2 15.5V9.2Q1.2 6.4 4 6.4H6Q8.8 6.4 8.8 9.2V15.5Z"/></g>`;
+function people(p,col){let g='';for(let i=0;i<100;i++){const r=Math.floor(i/10),c=i%10;g+=fig(c*11,r*18,i<Math.round(p)?col:'var(--mid)')}return `<svg viewBox="0 0 110 180" aria-hidden="true">${g}</svg>`}
+const PP=[["Teletrabaja algún día",8.8,34.2],["Tiene vacaciones pagadas",57.8,84.1],["Paga servicio doméstico",1.2,12.0]];
+const pplEl=document.getElementById('ppl');pplEl.innerHTML=PP.map(([t,a,b])=>`<div><h3>${t}</h3><div class="pg"><div class="lo"><b>${Math.round(a)}%</b>Menos ingresos${people(a,'var(--acc)')}</div><div><b>${Math.round(b)}%</b>Más ingresos${people(b,'var(--q5)')}</div></div></div>`).join('');
+
+{const gs=[...pplEl.querySelectorAll('svg')];const io2=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;io2.unobserve(e.target);
+  const f=[...e.target.querySelectorAll('.pf')].filter(g=>g.dataset.c!=='var(--mid)');
+  const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  f.forEach((g,i)=>red?g.setAttribute('fill',g.dataset.c):setTimeout(()=>g.setAttribute('fill',g.dataset.c),i*25))}},{threshold:.4});
+  gs.forEach(g=>io2.observe(g));}
+// pagado / no pagado (media semanal con pesos por día)
+const ST={M:{pa:[126,168,212,217,240],un:[270,249,215,203,176]},H:{pa:[231,287,274,277,276],un:[128,123,133,130,115]}};
+for(const k of ['M','H']){const d=ST[k],mx=460;
+  document.getElementById('st'+k).innerHTML=d.pa.map((p,i)=>{const u=d.un[i];
+    return `<div class="sr"><span>Quintil ${i+1}</span><div class="sb"><i class="un" style="width:${u/mx*100}%" title="No pagado ${hm(u)}"></i><i class="pa" style="width:${p/mx*100}%" title="Empleo ${hm(p)}"></i></div><em>${hm(p+u)}</em></div>`}).join('');}
+const Q={q4:[21.8,23.8,25.4,30.9,30.6],q5:[69.2,70.3,70.9,74.4,77.2],q6:[25.0,21.2,19.6,17.6,12.8]};
+for(const id in Q){const v=Q[id],mx=Math.max(...v);
+  document.getElementById(id).innerHTML=v.map((x,i)=>`<div class="qr${i===0?' lo':i===4?' hi':''}"><span>Quintil ${i+1}</span><div class="t"><i style="width:${x/mx*100}%"></i></div><em>${Math.round(x)}%</em></div>`).join('');}
+}
+</script>
+</body>
+</html>

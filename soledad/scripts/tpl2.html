@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solos, una hora y media más al día</title>
+<meta name="claude:search" content="Reportaje de periodismo de datos sobre el tiempo que los españoles pasan solos a lo largo del día, con los diarios de la Encuesta de Empleo del Tiempo del INE de 2002-03, 2009-10 y 2024-25. Se lee de arriba abajo: un reloj de 24 horas animado, el diario de una mujer mayor que vive sola, gráficos por edad y por compañía, y citas de investigadores y medios enlazadas. Estilo de periódico, blanco y negro con acento rojo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#111,#ececec);--mute:light-dark(#5a5a5a,#a8a8a8);--line:light-dark(#e3e3e3,#333);--soft:light-dark(#f4f4f2,#1d1d1d);--acc:light-dark(#d7263d,#ff5a6c);--old:light-dark(#9a9a9a,#777);--older:light-dark(#c9c9c9,#555);--comp:light-dark(#2b6cb0,#6aa8e8);--out:light-dark(#e9b949,#d9a838)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Source Serif 4",Georgia,serif;overflow-x:clip}
+figcaption,.dek,.by,h2,.keys,.note,.card,.kick,.stat,.ages,.hb,.src{font-family:"Libre Franklin",Helvetica,Arial,sans-serif}
+.top{max-width:1180px;margin:0 auto;padding:36px 20px 10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px 48px;align-items:center}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+.kick{font-size:14px;font-weight:700;color:var(--acc);margin:0 0 14px}
+.kick a{color:inherit;text-decoration:none}
+h1{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:clamp(38px,6vw,66px);line-height:1.03;margin:0 0 18px;letter-spacing:-.012em}
+.dek{font-size:clamp(18px,2vw,21px);line-height:1.45;color:var(--mute);margin:0 0 18px}
+.by{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px;margin-top:22px}
+figure{margin:0}
+#clock{width:100%;max-width:560px;aspect-ratio:1;display:block;margin:0 auto;touch-action:pan-y}
+#clock text{font-family:"Libre Franklin",sans-serif}
+.clockcap{text-align:center;max-width:520px;margin:6px auto 0}
+.keys{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;font-weight:500;margin:14px 0 6px}
+.keys span{display:flex;align-items:center;gap:8px}
+.keys i{display:inline-block;width:22px;height:3px;border-radius:2px}
+.keys i.sq{width:14px;height:12px;border-radius:2px}
+.clockcap .keys{justify-content:center}
+.seg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0 2px}
+.seg button{font:600 14px "Libre Franklin",sans-serif;min-height:40px;padding:0 14px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:20px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+figcaption{font-size:13px;color:var(--mute);line-height:1.45;margin-top:8px;max-width:72ch}
+article{max-width:660px;margin:0 auto;padding:12px 20px 30px}
+article p{margin:0 0 1.15em}
+article p.lead::first-letter{float:left;font-size:4.1em;line-height:.82;font-weight:700;padding:6px 10px 0 0}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.15;font-weight:800;margin:2em 0 .6em;letter-spacing:-.01em}
+.wide{max-width:1000px;margin:30px auto;padding:0 20px}
+.chart{width:100%;display:block;overflow:visible}
+.chart text{font-family:"Libre Franklin",sans-serif}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:18px;margin:30px 0;border-top:3px solid var(--ink);padding-top:16px}
+.stat b{display:block;white-space:nowrap;font-size:clamp(30px,4.4vw,40px);line-height:1;font-weight:800;color:var(--acc)}
+.stat span{display:block;font-size:14px;line-height:1.35;color:var(--mute);margin-top:6px}
+blockquote{margin:1.8em 0;padding:0;font-size:clamp(24px,3.2vw,31px);line-height:1.25;font-weight:600}
+blockquote::before{content:"";display:block;width:48px;height:4px;background:var(--acc);margin-bottom:16px}
+blockquote cite{display:block;font:400 14px/1.45 "Libre Franklin",sans-serif;color:var(--mute);margin-top:10px;font-style:normal}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+.diary{margin:26px 0 8px}
+.strip{display:grid;grid-template-columns:repeat(144,minmax(0,1fr));height:58px}
+.strip i{display:block;background:var(--soft);transition:background-color .25s}
+.strip.on i.s{background:var(--old)}.strip.on i.c{background:var(--acc)}
+.ticks{position:relative;height:20px;font:12px "Libre Franklin",sans-serif;color:var(--mute)}
+.ticks span{position:absolute;transform:translateX(-50%);top:4px}
+.dlog{font:14px/1.5 "Libre Franklin",sans-serif;margin:14px 0 0;padding:0;list-style:none;border-left:2px solid var(--line)}
+.dlog li{padding:3px 0 3px 14px;display:grid;grid-template-columns:3.4em 1fr;gap:8px}
+.dlog time{font-weight:700;font-variant-numeric:tabular-nums}
+.dlog .c{color:var(--acc);font-weight:700}
+.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:700px){.panels{grid-template-columns:minmax(0,1fr)}}
+.panels h3{font:800 20px "Libre Franklin",sans-serif;margin:0 0 2px}
+.panels p{font:13px/1.4 "Libre Franklin",sans-serif;color:var(--mute);margin:0 0 6px}
+.slope{max-width:760px;margin:0 auto}
+.ages .row{display:grid;grid-template-columns:4.2em 1fr 5.2em;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}
+.ages .bar{position:relative;height:18px}
+.ages .bar i{position:absolute;top:8px;height:2px;background:var(--line)}
+.ages .bar b{position:absolute;top:2px;width:14px;height:14px;border-radius:50%;transform:translateX(-50%)}
+.ages .bar b.o{background:var(--bg);border:2.5px solid var(--old)}
+.ages .bar b.n{background:var(--acc)}
+.ages .d{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.ages .d.hi{color:var(--acc)}
+.ages .axis{display:grid;grid-template-columns:4.2em 1fr 5.2em;gap:10px;color:var(--mute);font-size:12px;padding-top:6px}
+.ages .axis div{display:flex;justify-content:space-between}
+.plates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:30px;margin:26px 0}
+.hb h3{font-size:15px;margin:0 0 12px;font-weight:700;line-height:1.3}
+.hb .r{display:grid;grid-template-columns:4.6em 1fr;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.hb .r div{min-width:3.2em;height:28px;background:var(--older);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:13px;width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.hb .r.m div{background:var(--old)}
+.hb .r.n div{background:var(--acc)}
+.dots{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;max-width:420px;margin:18px 0 6px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--line);transition:background-color .3s}
+.dots.on i.k{background:var(--acc)}
+figure.dfig{margin-bottom:1.6em}
+.aside{background:var(--soft);padding:20px 22px;margin:30px 0;border-top:3px solid var(--ink);font:15px/1.55 "Libre Franklin",sans-serif}
+.aside h3{margin:0 0 8px;font-size:17px}
+.aside p{margin:0 0 .7em}
+.big{font:800 clamp(44px,7vw,72px)/1 "Libre Franklin",sans-serif;color:var(--acc);display:block;margin:4px 0 6px}
+.note{font-size:14px;line-height:1.55;color:var(--mute);border-top:1px solid var(--line);margin-top:3em;padding-top:1em}
+.note h2,.src h2{font-size:16px;margin:0 0 .6em;color:var(--ink)}
+.note p{margin:0 0 .8em}
+.src{font-size:13px;line-height:1.5;color:var(--mute);margin-top:1.6em}
+.src ul{padding-left:1.1em;margin:0}
+.src li{margin:0 0 .45em}
+.card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin:36px 0 10px;padding:20px;background:var(--soft);text-decoration:none;color:var(--ink);border-top:3px solid var(--acc)}
+.card small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}
+.card strong{font:700 21px/1.2 "Source Serif 4",serif}
+.card span.go{font-size:26px;color:var(--acc)}
+.tip{font:600 12px "Libre Franklin",sans-serif}
+@media(max-width:600px){body{font-size:17px}.dlog{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top">
+<header>
+<p class="kick"><a href="https://claude.ai/artifact/UzwKRSgo1od7dkKtPTdxBi">Así se nos va el día</a> · La soledad</p>
+<h1>Solos, una hora y media más al día</h1>
+<p class="dek">Durante años, los diarios del INE apenas cambiaron. Ahora, los españoles pasan sin compañía 6 horas y 36 minutos de las que están despiertos, 84 minutos más que en 2009. El salto es mayor entre los jóvenes que entre los mayores.</p>
+<p class="by">Elaboración propia con los microdatos de la Encuesta de Empleo del Tiempo (INE), 2002-03, 2009-10 y 2024-25 · Diciembre de 2026</p>
+</header>
+<figure>
+<svg id="clock" viewBox="0 0 560 560" role="img" aria-label="Reloj de 24 horas: porcentaje de las personas despiertas que están solas en cada franja de 10 minutos, 2024-25 frente a 2009-10"></svg>
+<div class="clockcap">
+<div class="seg" id="seg"><button aria-pressed="true" data-g="h24">Todos</button><button aria-pressed="false" data-g="h24_65s">Mayores que viven solos</button><button aria-pressed="false" data-g="h24_65a">Mayores acompañados</button></div>
+<div class="keys"><span><i class="sq" style="background:var(--acc)"></i>Solos en 2024-25</span><span><i style="background:var(--ink)"></i>Nivel de 2009-10</span></div>
+<figcaption>Cada barra es una franja de 10 minutos, de 6:00 a 2:00, y su largo, el porcentaje de las personas despiertas que están solas. Pasa el dedo o el ratón por el reloj y cambia de grupo con los botones. La línea de 2009-10 solo se muestra para el total.</figcaption>
+</div>
+</figure>
+</div>
+
+<article>
+<p class="lead">El día de esta mujer empieza a las ocho. Tiene 76 años, es viuda y vive sola en una ciudad. Se asea, desayuna y a las nueve baja a la compra. Vuelve a las diez y media, ordena papeles y a mediodía se pone a cocinar. Todo eso lo anota en un diario, en casillas de diez minutos, para el Instituto Nacional de Estadística. Y en cada casilla marca la misma respuesta a la pregunta de con quién estaba: sola.</p>
+<p>A las dos de la tarde llega alguien de su familia. Es la única hora del día en la que la casilla cambia. A las tres, la visita se ha ido y ella friega los platos. Después limpia la casa, enciende la televisión a las cinco y cena a las nueve. A las once y media se acuesta.</p>
+
+<figure class="diary">
+<div class="strip" id="strip" role="img" aria-label="Diario de una mujer de 76 años: dormida, sola o acompañada en cada franja de 10 minutos"></div>
+<div class="ticks" id="ticks"></div>
+<div class="keys"><span><i class="sq" style="background:var(--old)"></i>Sola</span><span><i class="sq" style="background:var(--acc)"></i>Acompañada</span><span><i class="sq" style="background:var(--soft);outline:1px solid var(--line)"></i>Dormida</span></div>
+<ol class="dlog">
+<li><time>8:00</time><span>Se asea y desayuna</span></li>
+<li><time>9:00</time><span>Va a la compra</span></li>
+<li><time>11:00</time><span>Papeles y gestiones de la casa</span></li>
+<li><time>12:00</time><span>Prepara la comida</span></li>
+<li><time>14:00</time><span class="c">Recibe una visita de la familia</span></li>
+<li><time>15:00</time><span>Friega, limpia la casa</span></li>
+<li><time>17:00</time><span>Ve la televisión</span></li>
+<li><time>21:10</time><span>Cena</span></li>
+<li><time>23:30</time><span>Se acuesta</span></li>
+</ol>
+<figcaption>Un diario real de la encuesta 2024-25, descrito sin datos que permitan identificar a la persona. Un día entre semana: de 15 horas y media despierta, 14 horas y media sola.</figcaption>
+</figure>
+
+<p>Su día no es una rareza. Una de cada cuatro personas mayores de 65 años que viven solas no pasó ni diez minutos acompañada el día en que rellenó el diario. En 2009 era una de cada seis.</p>
+
+<div class="stat">
+<div><b>6 h 36</b><span>al día solos, despiertos, en 2024-25 (44 % del tiempo despierto)</span></div>
+<div><b>+84 min</b><span>respecto a 2009-10, cuando eran 5 h 12 min (34 %)</span></div>
+<div><b>5 %</b><span>de la población no pasa acompañada ni un minuto del día. En 2009, el 1,4 %</span></div>
+</div>
+
+<p>Lo que cuentan los diarios va más allá de los mayores. Los españoles de 10 años o más pasan solos, de media, seis horas y media de las quince que están despiertos. En 2009 eran poco más de cinco. La soledad ha crecido en todas las edades, en todos los tipos de hogar y a casi todas las horas del día.</p>
+
+<p>No se explica solo porque haya más gente mayor o más gente que vive sola, aunque las dos cosas han pasado. Las personas que viven solas han pasado del 9 % al 14 % de la población de 10 años o más en la encuesta. Pero si la sociedad de hoy tuviera la misma composición por edad y tipo de hogar que la de 2009, el tiempo en soledad habría subido casi igual: solo catorce de los 84 minutos se deben a ese cambio. Lo que ha cambiado es la manera de pasar el día de cada grupo.</p>
+
+<blockquote>«Estar solo no es lo mismo que sentirse solo».<cite>Elvira Lara, profesora de Psicología Clínica en la Universidad Complutense de Madrid, en <a href="https://sciencemediacentre.es/soledad-no-deseada-datos-evidencias-y-conceptos-para-informar-sobre-un-problema-de-salud-publica">Science Media Centre España</a></cite></blockquote>
+
+<p>La encuesta del INE no pregunta cómo se siente nadie. Mide algo más sencillo y más frío: si había alguien al lado. Una tarde leyendo a solas puede ser un lujo. Los investigadores distinguen entre ese aislamiento, que se puede contar, y la soledad no deseada, que es una vivencia. Según el <a href="https://sciencemediacentre.es/soledad-no-deseada-datos-evidencias-y-conceptos-para-informar-sobre-un-problema-de-salud-publica">Barómetro de la soledad no deseada</a> de 2024, la sufre el 20 % de la población, y el 34,6 % de los jóvenes de 18 a 24 años.</p>
+
+<p>Las dos cosas están conectadas. El metaanálisis más citado sobre el tema, de <a href="https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1000316">Julianne Holt-Lunstad y sus colegas</a> en PLoS Medicine en 2010, reunió 148 estudios con más de 300.000 personas. Quienes tenían relaciones sociales más sólidas tenían un 50 % más de probabilidades de seguir vivos al final del seguimiento, un efecto comparable al de dejar de fumar. En España, el observatorio SoledadES calculó en 2023 que la soledad no deseada <a href="https://psiquiatria.com/psicologia-general/la-soledad-no-deseada-genera-un-coste-superior-a-los-14-000-millones-de-euros-anuales-en-espana/">cuesta más de 14.000 millones de euros al año</a>, el 1,17 % del PIB.</p>
+
+<h2>Veinte años de diarios: nada, y de repente todo</h2>
+
+<p>El INE ha hecho esta encuesta tres veces, en 2002-03, 2009-10 y 2024-25, con el mismo modelo europeo. Entre las dos primeras, la soledad apenas se movió: el 36 % del tiempo libre de trabajo se pasaba sin nadie en ambas. En la tercera, el 45 %. Para comparar las tres hay que dejar fuera las horas de trabajo, porque en 2002 casi nadie anotó con quién estaba mientras trabajaba.</p>
+</article>
+
+<figure class="wide">
+<div class="keys" style="justify-content:flex-start"><span><i class="sq" style="background:var(--acc)"></i>Solo</span><span><i class="sq" style="background:var(--comp)"></i>Solo con gente de su casa</span><span><i class="sq" style="background:var(--out)"></i>Con gente de fuera de casa</span></div>
+<div class="panels" id="panels"></div>
+<figcaption>Con quién está la gente despierta en cada franja de 10 minutos, de 6:00 a 2:00, sin contar el tiempo de trabajo. «Con gente de fuera de casa» incluye amigos, conocidos y familia que vive en otro hogar, haya o no alguien de casa.</figcaption>
+</figure>
+
+<article>
+<p>La franja roja engorda en 2024 a todas las horas, y sobre todo de noche. A las once, en 2009, el 30 % de quienes seguían despiertos estaba solo. Hoy es el 45 %. Lo que antes era la sobremesa o la tele en el salón es ahora, cada vez más, una pantalla en el dormitorio.</p>
+</article>
+
+<figure class="wide slope">
+<svg class="chart" id="slope" role="img" aria-label="Porcentaje del tiempo despierto no laboral que se pasa solo por grupo, en 2002-03, 2009-10 y 2024-25"></svg>
+<figcaption>Porcentaje del tiempo despierto, sin contar el trabajo, que se pasa solo. Encuestas de 2002-03, 2009-10 y 2024-25.</figcaption>
+</figure>
+
+<article>
+<h2>Las siete de la mañana, la hora más sola</h2>
+
+<p>La soledad tiene un horario. A las siete de la mañana, casi siete de cada diez personas que ya se han levantado están solas: es el café antes de que se despierte el resto de la casa y el trayecto al trabajo. La curva baja durante la mañana, cae a la hora de comer y toca fondo a las nueve y veinte de la noche, cuando los hogares se juntan para cenar. A esa hora solo un tercio de quienes están despiertos está sin nadie.</p>
+
+<p>Para los mayores que viven solos, el horario es el contrario. Comida y cena, los momentos más acompañados para los demás, son para ellos de los más solitarios. A las nueve de la noche, el 80 % de los mayores que viven solos está sin nadie. Entre los que viven con alguien, el 24 %. Su única tregua es la tarde, entre las cinco y las ocho, la hora de salir de casa.</p>
+</article>
+
+<figure class="wide">
+<div class="keys"><span><i style="background:var(--acc)"></i>Mayores de 65 que viven solos</span><span><i style="background:var(--comp)"></i>Mayores de 65 que viven acompañados</span><span><i style="background:var(--old)"></i>Toda la población</span></div>
+<svg class="chart" id="old" role="img" aria-label="Porcentaje de personas despiertas que están solas por hora: mayores que viven solos, mayores acompañados y total"></svg>
+<figcaption>Porcentaje de las personas despiertas que están solas, por franja de 10 minutos. 2024-25.</figcaption>
+</figure>
+
+<article>
+<blockquote>«Es más importante que salgas a tomarte una cerveza o a pasear con tus amigos».<cite>Javier Yanguas, director científico del programa de Personas Mayores de la Fundación «la Caixa», en una <a href="https://www.diaridetarragona.com/tarragona/241104/preocuparse-relaciones-importante-vejez-comer-platanos-bio.html">entrevista en el Diari de Tarragona</a> (2025)</cite></blockquote>
+
+<p>Otra mujer de la encuesta, de 82 años, apunta que de siete a nueve de la tarde mantuvo una videollamada. En la casilla de compañía marca «sola», porque nadie estaba con ella en la habitación. El diario del INE, como el de toda Europa, solo cuenta como compañía a quien está presente. Las llamadas, los mensajes y las redes no cambian la casilla. De las seis horas y media que pasamos solos, tres son con un móvil, una tableta o un ordenador en la mano.</p>
+
+<h2>Los que más soledad han ganado son los jóvenes</h2>
+
+<p>La sorpresa está en la edad. Los mayores siguen siendo los que más tiempo pasan solos, pero su cifra apenas se ha movido: los de 75 a 84 años han ganado 37 minutos al día desde 2009 y los de más de 85, tres. Los que más han cambiado son los jóvenes y los adultos de treinta y pocos. Un chaval de 15 a 19 años pasa ahora solo casi seis horas al día, hora y media más que en 2009. Entre los 30 y los 34 años el aumento es de dos horas y media: de 4 h 18 min a 6 h 47 min.</p>
+</article>
+
+<figure class="wide" style="max-width:860px">
+<div class="keys"><span><i class="sq" style="background:var(--bg);outline:2.5px solid var(--old);border-radius:50%;width:11px;height:11px"></i>2009-10</span><span><i class="sq" style="background:var(--acc);border-radius:50%;width:12px;height:12px"></i>2024-25</span></div>
+<div class="ages" id="ages"></div>
+<figcaption>Minutos al día que se pasan solos, despiertos, por edad (incluye el trabajo). La última columna es la diferencia entre ambas encuestas.</figcaption>
+</figure>
+
+<article>
+<p>Sus diarios dicen dónde se ha ido ese tiempo. Entre los 25 y los 34 años, el trabajo a solas ha pasado de 53 a 88 minutos al día, las comidas a solas de 19 a 33 y las tareas de casa sin nadie de 39 a 59. Entre los 15 y los 24, el estudio en solitario casi se ha duplicado, de 45 a 82 minutos. Al mismo tiempo ha caído el tiempo con amigos y con familia de fuera de casa: de 284 minutos al día a 242 en el conjunto de la población. Los jóvenes de 15 a 24 años han perdido casi una hora diaria con ellos.</p>
+
+<p>No es un fenómeno solo español. En Estados Unidos, <a href="https://doaj.org/article/3100f3470fc54783b7f16ba023874f47">Viji Diane Kannan y Peter Veazie</a> analizaron en SSM Population Health (2023) la encuesta de uso del tiempo de 2003 a 2020 y encontraron el mismo patrón: más tiempo en aislamiento para todos y las mayores caídas de compañía entre los jóvenes. El tiempo diario pasado solo subió de 285 a 333 minutos, y el tiempo con amigos cayó de una hora a veinte minutos, según los datos que recogió el <a href="https://www.hhs.gov/sites/default/files/surgeon-general-social-connection-advisory.pdf">informe del Cirujano General</a> de 2023.</p>
+
+<blockquote>«Estamos en plena era de un siglo antisocial».<cite>Derek Thompson, periodista de The Atlantic, en <a href="https://www.npr.org/2025/01/29/nx-s1-5276197/loneliness-isolation-derek-thompson-atlantic">una entrevista con NPR</a> (2025). Traducido del inglés.</cite></blockquote>
+
+<p>En España, los psicólogos José Pedro Espada y Jonatan Molina, de la Universidad Miguel Hernández, recogían en <a href="https://www.publico.es/ciencias/cada-vez-solos-adolescentes.html">un artículo de 2024</a> que los más jóvenes «se sienten más solos incluso que los mayores», y que tener solo relaciones a distancia o por internet duplica la probabilidad de sentirse solo.</p>
+
+<h2>Comer solo</h2>
+
+<p>Ningún dato resume mejor el cambio que la mesa. En 2002 y en 2009, entre el 16 % y el 18 % del tiempo que se dedicaba a comer se pasaba a solas. Ahora es el 29 %. Entre quienes viven solos, comer en compañía casi ha desaparecido: el 83 % de su tiempo en la mesa es sin nadie.</p>
+
+<div class="plates" id="plates"></div>
+
+<h2>Viudas, divorciados y una brecha que se abre con los años</h2>
+
+<p>Hasta los cincuenta, son ellos los que pasan más tiempo solos, sobre todo entre los 20 y los 34 años. A partir de los 55 la relación se invierte, y la distancia crece con cada década. Las mujeres de 75 a 84 años pasan solas el 56 % del tiempo que están despiertas, frente al 44 % de los hombres de su edad. El 11 % de ellas no ve a nadie en todo el día. Entre ellos, el 6 %.</p>
+
+<p>Detrás está la viudedad, que pesa más que el sexo. Los casados pasan solos el 38 % de su tiempo despiertos; los viudos, el 64 %; los separados y divorciados, en torno al 60 %. Uno de cada seis divorciados no tiene compañía en ningún momento del día.</p>
+
+<figure class="dfig">
+<div class="dots" id="dots" role="img" aria-label="20 de 80 puntos destacados: uno de cada cuatro mayores que viven solos"></div>
+<figcaption>Uno de cada cuatro mayores de 65 años que viven solos (24,9 %) no pasó ningún momento del día acompañado. En 2009-10, el 16 %.</figcaption>
+</figure>
+
+<p>La renta también influye, aunque menos. En los hogares del quintil de ingresos más bajo se pasa solo el 48 % del día; en los del más alto, el 42 %. El 7 % de los más pobres no tiene compañía en todo el día, casi el doble que los más ricos. La mala salud empuja en la misma dirección. Lo que no importa es el tamaño del municipio: en una capital y en un pueblo de menos de 10.000 habitantes, la proporción de tiempo en soledad es la misma, el 43-44 %.</p>
+
+<blockquote>«La soledad no es solo “estar triste”, sino un factor que empeora la salud mental y física».<cite>Carolina Chabrera, doctora en enfermería y profesora de la Universidad Pompeu Fabra, en <a href="https://www.eldiario.es/consumoclaro/tu-mejor-yo/ciencia-soledad-evitarla-aumentar-longevidad-salud_1_12789641.html">elDiario.es</a> (2025)</cite></blockquote>
+
+<div class="aside">
+<h3>Cada vez más hogares de una persona</h3>
+<span class="big">29 %</span>
+<p>de los hogares españoles son de una sola persona, por debajo del 37 % de la media europea, según un análisis de <a href="https://www.esade.edu/ecpol/es/vivir-solo-en-europa/">EsadeEcPol</a> con datos de Eurostat (2026). El INE proyecta que uno de cada tres hogares será unipersonal en 2039. «Vivir solo ya no es la excepción», resume el informe.</p>
+</div>
+
+<p>La mujer de 76 años no anotó en su diario cómo se sentía. Solo anotó qué hacía y con quién. Durante una hora, entre las dos y las tres de la tarde, la respuesta fue distinta.</p>
+
+<a class="card" href="https://claude.ai/artifact/UzwKRSgo1od7dkKtPTdxBi"><div><small>Vuelve a la pieza principal</small><strong>Así se nos va el día: un día de 34.000 personas, minuto a minuto</strong></div><span class="go">→</span></a>
+
+<div class="note">
+<h2>Cómo lo hemos hecho</h2>
+<p>Los datos son los microdatos de la Encuesta de Empleo del Tiempo del INE de 2002-03 (unos 46.000 diarios), 2009-10 (19.295) y 2024-25 (34.319). Cada persona de 10 años o más rellena un diario de un día con 144 franjas de 10 minutos. En cada una indica qué hacía, dónde y con quién: sola, con gente de su hogar o con otras personas conocidas.</p>
+<p>«Solo» significa que la persona marcó que no estaba con nadie conocido; puede haber desconocidos alrededor y no cuentan las llamadas ni los mensajes. El sueño no tiene registro de compañía en 2002 y 2009 y en 2024 se codifica siempre como «solo», así que todas las cifras se refieren al tiempo despierto. En 2002-03 la mayoría no anotó con quién estaba mientras trabajaba, así que la comparación de las tres encuestas excluye el trabajo; las cifras de 2009 frente a 2024 lo incluyen. Los resultados están ponderados con el factor de elevación de cada persona y equilibran los días de la semana: cuatro séptimos de lunes a jueves y un séptimo para viernes, sábado y domingo.</p>
+<p>Las tres ediciones siguen el modelo europeo HETUS. En 2024 parte de los diarios se rellenaron por internet; con la misma edad, quienes lo hicieron así no declaran más soledad que los entrevistados en persona. Aun así, las comparaciones deben leerse como tendencia y no como medida exacta. Las citas en inglés están traducidas. Los diarios citados son reales y se describen sin datos que permitan identificar a nadie.</p>
+</div>
+<div class="src">
+<h2>Fuentes</h2>
+<ul>
+<li>INE, Encuesta de Empleo del Tiempo 2002-03, 2009-10 y 2024-25, microdatos.</li>
+<li>Holt-Lunstad, J., Smith, T. B. y Layton, J. B. (2010). <a href="https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1000316">Social Relationships and Mortality Risk: A Meta-analytic Review</a>. PLoS Medicine.</li>
+<li>Kannan, V. D. y Veazie, P. J. (2023). <a href="https://doaj.org/article/3100f3470fc54783b7f16ba023874f47">US trends in social isolation, social engagement, and companionship, 2003–2020</a>. SSM Population Health, 21.</li>
+<li>U.S. Surgeon General (2023). <a href="https://www.hhs.gov/sites/default/files/surgeon-general-social-connection-advisory.pdf">Our Epidemic of Loneliness and Isolation</a>.</li>
+<li>Science Media Centre España. <a href="https://sciencemediacentre.es/soledad-no-deseada-datos-evidencias-y-conceptos-para-informar-sobre-un-problema-de-salud-publica">Soledad no deseada: datos, evidencias y conceptos</a> (incluye el Barómetro de la soledad no deseada 2024).</li>
+<li>SoledadES, coste de la soledad no deseada en España, recogido por <a href="https://psiquiatria.com/psicologia-general/la-soledad-no-deseada-genera-un-coste-superior-a-los-14-000-millones-de-euros-anuales-en-espana/">psiquiatria.com</a> (2023).</li>
+<li>Espada, J. P. y Molina Torres, J. (2024). <a href="https://www.publico.es/ciencias/cada-vez-solos-adolescentes.html">¿Están cada vez más solos los adolescentes?</a> The Conversation / Público.</li>
+<li>NPR (2025). <a href="https://www.npr.org/2025/01/29/nx-s1-5276197/loneliness-isolation-derek-thompson-atlantic">Entrevista a Derek Thompson</a>.</li>
+<li>Pescador, D. (2025). <a href="https://www.eldiario.es/consumoclaro/tu-mejor-yo/ciencia-soledad-evitarla-aumentar-longevidad-salud_1_12789641.html">La ciencia de la soledad</a>. elDiario.es.</li>
+<li>Muñoz, N. (2025). <a href="https://www.diaridetarragona.com/tarragona/241104/preocuparse-relaciones-importante-vejez-comer-platanos-bio.html">Entrevista a Javier Yanguas</a>. Diari de Tarragona.</li>
+<li>EsadeEcPol (2026). <a href="https://www.esade.edu/ecpol/es/vivir-solo-en-europa/">Vivir solo en Europa</a>.</li>
+</ul>
+</div>
+</article>
+
+<script>
+{
+const D=__DATA__;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lab=i=>{const t=240+i*10;return `${Math.floor(t/60)%24}:${String(t%60).padStart(2,'0')}`};
+const S0=12,S1=133;
+/* ---------- Reloj ---------- */
+const clock=document.getElementById('clock');
+let clockI=S1,anim=null,G='h24';
+function drawClock(cur,upto=S1){
+  const C=280,r0=92,r1=238,ang=i=>(i/144)*2*Math.PI-Math.PI/2+(4/24)*2*Math.PI; /* 0h arriba */
+  const R=v=>r0+(r1-r0)*v/100,P=(r,a)=>[C+r*Math.cos(a),C+r*Math.sin(a)];
+  let g='';
+  for(const v of [25,50,75,100])g+=`<circle cx="${C}" cy="${C}" r="${R(v)}" fill="none" stroke="${css('--line')}" stroke-width="1"/>`;
+  for(const v of [50,100]){const [lx,ly]=P(R(v),ang(1));g+=`<text x="${lx}" y="${ly}" text-anchor="middle" font-size="10" fill="${css('--mute')}">${v} %</text>`}
+  for(let h=0;h<24;h+=3){const i=((h-4+24)%24)*6,[x,y]=P(r1+20,ang(i));g+=`<text x="${x}" y="${y+4}" text-anchor="middle" font-size="12" font-weight="${h%6?400:700}" fill="${css('--mute')}">${h}h</text>`}
+  const da=2*Math.PI/144*0.42;
+  for(let i=S0;i<=upto;i++){const a=ang(i),v=D[G][i],[x1,y1]=P(r0,a-da),[x2,y2]=P(R(v),a-da),[x3,y3]=P(R(v),a+da),[x4,y4]=P(r0,a+da);
+    g+=`<path d="M${x1},${y1}L${x2},${y2}L${x3},${y3}L${x4},${y4}Z" fill="${css('--acc')}" opacity="${i==cur?1:.82}"/>`}
+  let p='';if(G=='h24')for(let i=S0;i<=upto;i++){const [x,y]=P(R(D.h09[i]),ang(i));p+=`${i==S0?'M':'L'}${x.toFixed(1)},${y.toFixed(1)}`}
+  if(p)g+=`<path d="${p}" fill="none" stroke="${css('--ink')}" stroke-width="1.6" stroke-linejoin="round"/>`;
+  const [ax,ay]=P(r0-6,ang(4)),[bx,by]=P(r1,ang(S0-0.5)),[cx,cy]=P(r1,ang(S1+0.5));
+  const [nx,ny]=P(r0+40,ang(138));g+=`<text x="${nx}" y="${ny}" text-anchor="middle" font-size="11" fill="${css('--mute')}">la mayoría</text><text x="${nx}" y="${ny+13}" text-anchor="middle" font-size="11" fill="${css('--mute')}">duerme</text>`;
+  const i=Math.max(S0,Math.min(S1,cur)),[hx,hy]=P(r1+2,ang(i)),[ix,iy]=P(r0-4,ang(i));
+  g+=`<line x1="${ix}" y1="${iy}" x2="${hx}" y2="${hy}" stroke="${css('--ink')}" stroke-width="1.2"/>`;
+  g+=`<text x="${C}" y="${C-26}" text-anchor="middle" font-size="17" font-weight="700" fill="${css('--ink')}">${lab(i)}</text>`;
+  g+=`<text x="${C}" y="${C+16}" text-anchor="middle" font-size="44" font-weight="800" fill="${css('--acc')}">${Math.round(D[G][i])} %</text>`;
+  g+=`<text x="${C}" y="${C+38}" text-anchor="middle" font-size="12" fill="${css('--mute')}">${G=='h24'?'solos · en 2009: '+Math.round(D.h09[i])+' %':'solos · 2024-25'}</text>`;
+  clock.innerHTML=g;
+}
+function play(){if(reduce){drawClock(18);return}let i=S0;const step=()=>{if(anim===-1)return;drawClock(i,i);i+=1;if(i<=S1)anim=requestAnimationFrame(()=>setTimeout(step,22));else{clockI=18;anim=-1;setTimeout(()=>drawClock(18),700)}};step()}
+clock.addEventListener('pointermove',e=>{cancelAnimationFrame(anim);anim=-1;const r=clock.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*560-280,y=(e.clientY-r.top)/r.height*560-280;let a=Math.atan2(y,x)+Math.PI/2;if(a<0)a+=2*Math.PI;let i=Math.round(a/(2*Math.PI)*144-24);i=(i+144)%144;if(i>=S0&&i<=S1){clockI=i;drawClock(i)}});
+/* ---------- Líneas ---------- */
+function line(svg,series,opts){
+  const W=svg.clientWidth||600,H=opts.h(W),m={t:14,r:14,b:28,l:34},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
+  const x=i=>m.l+(i-S0)/(S1-S0)*iw,y=v=>m.t+ih-v/100*ih;
+  let g='';
+  for(const v of [0,25,50,75,100])g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${css('--line')}"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="${css('--mute')}">${v}${v==100?' %':''}</text>`;
+  const step=W<500?4:2;
+  for(let h=6;h<=26;h+=step){const i=(h-4)*6;g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="${css('--mute')}">${h%24}h</text>`}
+  for(const s of series){let p='';for(let i=S0;i<=S1;i++)p+=`${i==S0?'M':'L'}${x(i).toFixed(1)},${y(s.d[i]).toFixed(1)}`;g+=`<path d="${p}" fill="none" stroke="${css(s.c)}" stroke-width="${s.w||2.5}" stroke-linejoin="round"/>`}
+  for(const a of opts.ann||[]){const X=x(a.i),Y=y(series[a.s].d[a.i]);g+=`<circle cx="${X}" cy="${Y}" r="4" fill="${css(series[a.s].c)}"/><text x="${X}" y="${Y+(a.dy||-10)}" text-anchor="middle" font-size="12" font-weight="700" fill="${css('--ink')}">${a.t}</text>`}
+  g+=`<line class="cur" y1="${m.t}" y2="${m.t+ih}" stroke="${css('--ink')}" stroke-width="1" opacity="0"/><g class="tp"></g>`;
+  svg.innerHTML=g;
+  svg.onpointermove=e=>{const r=svg.getBoundingClientRect(),i=Math.max(S0,Math.min(S1,Math.round(S0+(e.clientX-r.left-m.l)/iw*(S1-S0))));const c=svg.querySelector('.cur');c.setAttribute('x1',x(i));c.setAttribute('x2',x(i));c.setAttribute('opacity',.35);
+    const L=x(i)>W*0.6,tx=x(i)+(L?-8:8),an=L?'end':'start';let t=`<text class="tip" x="${tx}" y="${m.t+12}" text-anchor="${an}" fill="${css('--ink')}">${lab(i)}</text>`;
+    series.forEach((s,k)=>t+=`<text class="tip" x="${tx}" y="${m.t+28+k*15}" text-anchor="${an}" fill="${css(s.c)}">${s.n}: ${Math.round(s.d[i])} %</text>`);svg.querySelector('.tp').innerHTML=t};
+  svg.onpointerleave=()=>{svg.querySelector('.cur').setAttribute('opacity',0);svg.querySelector('.tp').innerHTML=''};
+}
+const old=document.getElementById('old');
+const drawOld=()=>line(old,[{d:D.h24_65s,c:'--acc',n:'Viven solos',w:3},{d:D.h24_65a,c:'--comp',n:'Acompañados'},{d:D.h24,c:'--old',n:'Todos',w:1.5}],{h:W=>Math.max(240,Math.min(380,W*.42)),ann:[{i:102,s:0,t:'21:00 · 80 %',dy:-12},{i:102,s:1,t:'24 %',dy:20}]});
+/* ---------- Paneles apilados ---------- */
+const panels=document.getElementById('panels');
+const PY=[['2002','2002-03'],['2009','2009-10'],['2024','2024-25']];
+panels.innerHTML=PY.map(([k,t])=>`<div><h3>${t}</h3><p>Solo: ${D.tot[k].toString().replace('.',',')} % del tiempo</p><svg class="chart" data-k="${k}"></svg></div>`).join('');
+function drawPanels(){for(const svg of panels.querySelectorAll('svg')){const k=svg.dataset.k,s=D.stack[k],W=svg.clientWidth||300,H=Math.round(Math.max(170,Math.min(230,W*.7))),m={t:6,r:6,b:22,l:6},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
+  const x=i=>m.l+(i-S0)/(S1-S0)*iw,y=v=>m.t+v/100*ih;
+  const band=(lo,hi,c)=>{let p='';for(let i=S0;i<=S1;i++)p+=`${i==S0?'M':'L'}${x(i).toFixed(1)},${y(lo(i)).toFixed(1)}`;for(let i=S1;i>=S0;i--)p+=`L${x(i).toFixed(1)},${y(hi(i)).toFixed(1)}`;return `<path d="${p}Z" fill="${css(c)}"/>`};
+  const tot=i=>s.S[i]+s.H[i]+s.O[i];
+  let g=band(i=>0,i=>100*s.S[i]/tot(i),'--acc')+band(i=>100*s.S[i]/tot(i),i=>100*(s.S[i]+s.H[i])/tot(i),'--comp')+band(i=>100*(s.S[i]+s.H[i])/tot(i),i=>100,'--out');
+  g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(50)}" y2="${y(50)}" stroke="#fff" stroke-dasharray="2 3" opacity=".7"/>`;
+  for(const h of [6,12,18,24]){const i=(h-4)*6;g+=`<text x="${Math.min(W-12,Math.max(10,x(i)))}" y="${H-6}" text-anchor="middle" font-size="11" fill="${css('--mute')}">${h%24}h</text>`}
+  svg.innerHTML=g;}}
+/* ---------- Pendientes ---------- */
+const slope=document.getElementById('slope');
+function drawSlope(){const W=slope.clientWidth||700,H=Math.max(320,Math.min(420,W*.6)),m={t:30,r:W<520?150:190,b:16,l:W<520?40:70},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  slope.setAttribute('viewBox',`0 0 ${W} ${H}`);slope.setAttribute('height',H);
+  const xs=[0,7/22,1].map(f=>m.l+f*iw),lo=25,hi=80,y=v=>m.t+ih-(v-lo)/(hi-lo)*ih;
+  const G=[['Viven solos','--acc',3],['65+','--ink',2],['45-64','--old',2],['25-44','--old',2],['10-24','--acc',3],['No viven solos','--comp',2]];
+  const name={'10-24':'10 a 24 años','25-44':'25 a 44 años','45-64':'45 a 64 años','65+':'65 años o más','Viven solos':'Viven solos','No viven solos':'Viven acompañados'};
+  let g='';(W<520?['2002','2009','2024']:['2002-03','2009-10','2024-25']).forEach((t,j)=>g+=`<text x="${xs[j]}" y="14" text-anchor="middle" font-size="13" font-weight="700" fill="${css('--ink')}">${t}</text><line x1="${xs[j]}" x2="${xs[j]}" y1="${m.t-6}" y2="${H-m.b}" stroke="${css('--line')}"/>`);
+  const usedL=[],ends=G.map(([k])=>y(D.grp['2024'][k])+4).map((v,i)=>[v,i]).sort((a,b)=>a[0]-b[0]),LY=[];let last=-99;for(const [v,i] of ends){last=Math.max(v,last+15);LY[i]=last}
+  for(const [gi,[k,c,w]] of G.entries()){const v=['2002','2009','2024'].map(e=>D.grp[e][k]);let p='';v.forEach((u,j)=>p+=`${j?'L':'M'}${xs[j]},${y(u)}`);
+    g+=`<path d="${p}" fill="none" stroke="${css(c)}" stroke-width="${w}"/>`+v.map((u,j)=>`<circle cx="${xs[j]}" cy="${y(u)}" r="${w+1.5}" fill="${css(c)}"/>`).join('');
+    const ly=LY[gi];
+    g+=`<text x="${xs[2]+10}" y="${ly}" font-size="13" fill="${css(c)}" font-weight="700">${Math.round(v[2])} %<tspan font-weight="400" fill="${css('--ink')}"> ${name[k]}</tspan></text>`;
+    if(W>=520&&!usedL.some(u=>Math.abs(u-y(v[0]))<13)&&usedL.push(y(v[0])))g+=`<text x="${xs[0]-10}" y="${y(v[0])+4}" text-anchor="end" font-size="12" fill="${css('--mute')}">${Math.round(v[0])} %</text>`}
+  slope.innerHTML=g}
+/* ---------- Diario, edades, platos, puntos ---------- */
+const strip=document.getElementById('strip');
+strip.innerHTML=[...D.diary].map((c,i)=>`<i class="${c}" title="${lab(i)}" style="transition-delay:${reduce?0:i*12}ms"></i>`).join('');
+document.getElementById('ticks').innerHTML=[4,8,12,16,20,24].map(h=>`<span style="left:${(h-4)/24*100}%${h==4?';transform:none':''}">${h%24}h</span>`).join('');
+const mx=480;
+document.getElementById('ages').innerHTML=D.ages.map(a=>{const df=a.a24-a.a09;return `<div class="row"><span>${a.g}</span><div class="bar"><i style="left:${a.a09/mx*100}%;width:${df/mx*100}%"></i><b class="o" style="left:${a.a09/mx*100}%" title="2009-10: ${a.a09} min"></b><b class="n" style="left:${a.a24/mx*100}%" title="2024-25: ${a.a24} min"></b></div><span class="d${df>=100?' hi':''}">+${df} min</span></div>`}).join('')+`<div class="axis"><span></span><div><span>0</span><span>2 h</span><span>4 h</span><span>6 h</span><span>8 h</span></div><span></span></div>`;
+const PL=[['Tiempo de comidas que se pasa solo',''],['Lo mismo, entre quienes viven solos','s']];
+document.getElementById('plates').innerHTML=PL.map(([t,s])=>`<div class="hb"><h3>${t}</h3>${PY.map(([k,lb],j)=>`<div class="r ${['o','m','n'][j]}"><span>${lb}</span><div data-w="${D.meals[k+s]}">${Math.round(D.meals[k+s])} %</div></div>`).join('')}</div>`).join('');
+document.getElementById('dots').innerHTML=Array.from({length:80},(_,i)=>`<i class="${i<20?'k':''}" style="transition-delay:${reduce?0:i*25}ms"></i>`).join('');
+/* ---------- Entrada en pantalla ---------- */
+const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const t=e.target;
+  if(t.id=='clock'){play()}
+  if(t.id=='strip'||t.id=='dots')t.classList.add('on');
+  if(t.id=='plates')t.querySelectorAll('[data-w]').forEach(d=>d.style.width=d.dataset.w+'%');
+  io.unobserve(t)}},{threshold:.35});
+for(const id of ['clock','strip','dots','plates'])io.observe(document.getElementById(id));
+document.getElementById('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;G=b.dataset.g;anim=-1;document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawClock(clockI)});
+const all=()=>{drawClock(clockI);drawOld();drawPanels();drawSlope()};
+drawClock(S0,S0);
+const ro=new ResizeObserver(()=>{drawOld();drawPanels();drawSlope()});for(const el of [old,panels,slope])ro.observe(el);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',all);
+new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+</body>
+</html>

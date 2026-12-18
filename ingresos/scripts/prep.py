@@ -1,0 +1,67 @@
+import pandas as pd, numpy as np
+D='/tmp/eet/raw/x/CSV/'
+rd=lambda f,**k: pd.read_csv(D+f,sep='\t',encoding='latin1',dtype=str,**k)
+d2=rd('EETdiario2_2425.tab',usecols=['IDHOGAR','NPERS','DDIASEM','INTERVALO','LUGAR','APRIN','ASECU','D_SOLO','D_PAREJA','D_MENOR18','D_OTROS','D_FLIAOTRHOG','DISPO','FACTORF'])
+a=d2.APRIN.fillna('').str.strip()
+a=pd.to_numeric(a,errors='coerce').fillna(-1).astype(int)
+L=pd.to_numeric(d2.LUGAR,errors='coerce').fillna(-1).astype(int)
+f={}
+f['dormir']=a==11
+f['comer']=a==21
+f['trabajo']=(a>=100)&(a<200)
+f['estudios']=(a>=200)&(a<300)
+f['cocinar']=(a>=311)&(a<=314)
+f['limpiar']=((a>=321)&(a<=339))
+f['hogar']=(a>=300)&(a<380)&~((a>=360)&(a<370))
+f['ninos']=(a>=381)&(a<=389)
+f['cuidar_adultos']=(a>=391)&(a<=394)
+f['voluntariado']=(a==411)|((a>=421)&(a<=429))
+f['vida_social']=(a>=510)&(a<=513)
+f['redes_mensajes']=(a>=514)&(a<=516)
+f['cultura']=(a>=521)&(a<=529)
+f['descanso']=a==531
+f['pasear']=a==611
+f['deporte']=(a>=612)&(a<=619)
+f['tv']=a==821
+f['plataformas']=a==822
+f['videos_internet']=a==823
+f['videojuegos']=(a>=733)&(a<=735)
+f['internet_info']=(a>=721)&(a<=729)
+f['leer_libros']=a==812
+f['leer_prensa']=a==811
+f['radio']=a==831
+f['trayectos']=(a>=900)&(a<1000)
+f['trayecto_trabajo']=a==910
+f['compras']=(a>=361)&(a<=369)
+f['aseo']=(a>=31)&(a<=39)
+f['enfermo']=a==12
+f['pantallas']=((a>=720)&(a<740))|((a>=821)&(a<=823))
+f['solo']=d2.D_SOLO=='1'
+f['con_pareja']=d2.D_PAREJA=='1'
+f['con_amigos']=d2.D_OTROS=='1'
+f['con_menores']=d2.D_MENOR18=='1'
+f['dispositivo']=d2.DISPO=='1'
+f['en_casa']=L==10
+f['coche']=L==23
+f['transp_publico']=L==22
+f['a_pie']=L==21
+f['bici']=L==26
+f['bar_rest']=L==34
+f['segunda_res']=L==36
+f['hotel']=L==37
+f['playa_campo']=L==38
+f['solo_despierto']=(d2.D_SOLO=='1')&(a!=11)
+X=pd.DataFrame({k:v.astype(np.int16)*10 for k,v in f.items()})
+X['IDHOGAR']=d2.IDHOGAR;X['NPERS']=d2.NPERS
+P=X.groupby(['IDHOGAR','NPERS']).sum()
+m=d2.groupby(['IDHOGAR','NPERS']).first()[['DDIASEM','FACTORF']]
+P=P.join(m)
+mh=rd('EETmhogar_2425.tab').set_index(['IDHOGAR','NPERS'])[['SEXO','EDAD','NACIONAL']]
+ci=rd('EETcindiv_2425.tab').set_index(['IDHOGAR','NPERS']).drop(columns=['FACTORF'])
+d1=rd('EETdiario1_2425.tab').set_index(['IDHOGAR','NPERS']).drop(columns=['FACTORF'])
+P=P.join(mh).join(ci).join(d1)
+dh=rd('EETdhogar_2425.tab').set_index('IDHOGAR').drop(columns=['FACTOR_hogar'])
+P=P.reset_index().merge(dh,on='IDHOGAR',how='left')
+P['w']=P.FACTORF.astype(float); P['EDAD']=P.EDAD.astype(int)
+P.to_pickle('/tmp/an/P.pkl')
+print(P.shape); print(P.INGRESOSH.value_counts())

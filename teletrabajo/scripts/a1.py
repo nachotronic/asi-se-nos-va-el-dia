@@ -1,0 +1,5 @@
+exec(open('/tmp/tt/base.py').read())
+print(pd.crosstab(B.IRELACTIV.fillna('NA'),B.TELETRAB.fillna('NA')))
+print(pd.crosstab(B.TRABAJO.fillna('NA'),B.TELETRAB.fillna('NA')))
+print(pd.crosstab(B.TELETRAB.fillna('NA'),B.JOR_TELETRAB.fillna('NA')))
+print(pd.crosstab(B.TELETRAB.fillna('NA'),B.TRABCASA.fillna('NA')))
